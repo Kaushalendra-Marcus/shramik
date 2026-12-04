@@ -1,4 +1,6 @@
-const API = "/api";
+// Same-origin /api works for FastAPI and the Vite dev proxy. Split deployments
+// (Vercel frontend + Render backend) set VITE_API_BASE to the backend URL.
+const API = (import.meta.env.VITE_API_BASE || "/api").replace(/\/$/, "");
 
 export async function api(path, options = {}) {
   const opts = { ...options };

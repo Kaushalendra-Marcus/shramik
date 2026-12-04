@@ -12,3 +12,6 @@ data/
 project-info/
 frontend/node_modules/
 frontend/.vite/
+frontend/dist/
+frontend/.env
+.vercel/

@@ -25,6 +25,13 @@ APP_TAGLINE = "आपका AI कल्याण सहायक"
 APP_VERSION = "1.0.0"
 
 STAFF_KEY = os.getenv("SHRAMIK_STAFF_KEY", "demo-staff")
+# Browser origins allowed to call the API from another site. The default allows
+# the split Vercel frontend; set this to a comma-separated allowlist to tighten.
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "*").split(",")
+    if origin.strip()
+]
 WHATSAPP_VERIFY_TOKEN = os.getenv("WHATSAPP_VERIFY_TOKEN", "shramik-demo-verify")
 WHATSAPP_TOKEN = os.getenv("WHATSAPP_TOKEN", "")
 WHATSAPP_PHONE_NUMBER_ID = os.getenv("WHATSAPP_PHONE_NUMBER_ID", "")

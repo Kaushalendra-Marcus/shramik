@@ -6,10 +6,11 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.config import APP_NAME, APP_TAGLINE, APP_VERSION, STATIC_DIR
+from backend.config import APP_NAME, APP_TAGLINE, APP_VERSION, CORS_ORIGINS, STATIC_DIR
 from backend.database import SessionLocal, init_db
 from backend.routers import chat, demo, schemes, staff, whatsapp, workers
 from backend.services import seed
@@ -32,6 +33,13 @@ app = FastAPI(
     description=APP_TAGLINE,
     version=APP_VERSION,
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORS_ORIGINS,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 for router in (chat.router, workers.router, schemes.router, staff.router, whatsapp.router, demo.router):
