@@ -178,6 +178,8 @@ On bootstrap, `memory.returning_context()` finds the open application, checks re
 
 All JSON endpoints are under `/api`. Staff endpoints require `X-Staff-Key` (or `?key=`).
 
+For the full production integration inventory — government APIs, WhatsApp, SMS/IVR, AI, storage, queues, search, maps and partner access — see [`docs/API_CATALOG.md`](docs/API_CATALOG.md).
+
 | Method | Path | Purpose |
 | --- | --- | --- |
 | `GET` | `/api/bootstrap?worker_id=` | Worker, transcript, greeting/recap, demo workers |
