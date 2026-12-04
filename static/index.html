@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f3d2e">
+  <meta name="description" content="श्रमिक साथी AI — उत्तर प्रदेश के निर्माण श्रमिकों के लिए योजनाएँ, पात्रता, दस्तावेज़ और आवेदन मार्गदर्शन।">
+  <title>श्रमिक साथी AI — आपका कल्याण सहायक</title>
+  <link rel="icon" href="/static/assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
+
+  <header class="app-header">
+    <button class="brand" data-view-target="chat" aria-label="श्रमिक साथी AI होम">
+      <span class="brand-mark" aria-hidden="true">श</span>
+      <span class="brand-copy">
+        <span class="brand-name">श्रमिक साथी <em>AI</em></span>
+        <span class="brand-tag">आपका AI कल्याण सहायक</span>
+      </span>
+    </button>
+
+    <nav class="main-nav" aria-label="मुख्य नेविगेशन">
+      <button class="nav-btn is-active" data-view-target="chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-4.2 3.36A.75.75 0 0 1 3.6 18.7V5.5Z"/></svg>
+        <span>सहायक</span>
+      </button>
+      <button class="nav-btn" data-view-target="schemes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm3 .5v11.2c.47-.13.97-.2 1.5-.2H18V6H7Z"/></svg>
+        <span>योजनाएँ</span>
+      </button>
+      <button class="nav-btn" data-view-target="staff">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7.5 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20a7 7 0 0 1 14 0v1H2v-1Zm15.3-5.4A6.97 6.97 0 0 1 22 20v1h-3v-1a8.9 8.9 0 0 0-2.5-6.2c.26-.1.53-.17.8-.2Z"/></svg>
+        <span>स्टाफ़</span>
+      </button>
+      <button class="nav-btn" data-view-target="about">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM10.8 10h2.4v8h-2.4v-8Z"/></svg>
+        <span>जानकारी</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="langToggle" class="icon-btn lang-btn" type="button" aria-label="भाषा बदलें" title="Switch language">
+        <span id="langLabel">EN</span>
+      </button>
+      <button id="workerMenuBtn" class="worker-chip" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="avatar avatar--sm" id="headerAvatar">रा</span>
+        <span class="worker-chip-copy">
+          <strong id="headerWorkerName">राम सिंह</strong>
+          <small id="headerWorkerMeta">कानपुर · 14 दिन बाद</small>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5H7Z"/></svg>
+      </button>
+      <div id="workerMenu" class="dropdown" hidden>
+        <p class="dropdown-title">डेमो प्रोफ़ाइल चुनें</p>
+        <div id="workerMenuList"></div>
+        <div class="dropdown-sep"></div>
+        <button type="button" class="dropdown-action" id="newWorkerBtn">＋ नई श्रमिक शुरुआत</button>
+        <button type="button" class="dropdown-action" id="resetDemoBtn">↺ डेमो डेटा रीसेट करें</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- CHAT -->
+    <section id="view-chat" class="view is-active" data-view="chat" aria-label="सहायक चैट">
+      <div class="chat-layout">
+        <div class="chat-panel">
+          <div class="chat-topbar">
+            <div class="chat-identity">
+              <span class="avatar" id="chatAvatar">रा</span>
+              <div>
+                <strong id="chatName">राम सिंह</strong>
+                <p><span class="status-dot"></span> <span id="chatSub">लौटते श्रमिक · कानपुर</span></p>
+              </div>
+            </div>
+            <div class="chat-topbar-actions">
+              <span class="trust-chip" title="नियम-आधारित पात्रता, AI केवल समझने और समझाने में मदद करता है">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 15-4-4 1.4-1.4L11 14.2l4.6-4.6L17 11l-6 6Z"/></svg>
+                नियम-आधारित
+              </span>
+              <button class="icon-btn" id="voiceHelpBtn" type="button" title="आवाज़ से बात करें" aria-label="आवाज़ सहायता">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6 9a6 6 0 0 0 12 0h2a8 8 0 0 1-7 7.93V22h-2v-2.07A8 8 0 0 1 4 12h2Z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="chat-scroll" id="chatScroll">
+            <div class="chat-intro" id="chatIntro">
+              <p class="eyebrow">श्रमिक साथी AI</p>
+              <h1>सरकारी योजनाएँ,<br><span>आपकी भाषा में।</span></h1>
+              <p>पात्रता, दस्तावेज़ और आवेदन की हर जानकारी — बिना भटके।</p>
+            </div>
+            <div id="messageList" class="message-list" aria-live="polite"></div>
+            <div id="typing" class="typing" hidden>
+              <span class="avatar avatar--sm">श</span>
+              <span class="typing-bubble"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <div id="suggestions" class="suggestions" aria-label="सुझाए गए सवाल"></div>
+            <form id="composer" class="composer" autocomplete="off">
+              <button type="button" class="mic-btn" id="micBtn" aria-label="आवाज़ से बोलें" title="आवाज़ से बोलें">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6 9a6 6 0 0 0 12 0h2a8 8 0 0 1-7 7.93V22h-2v-2.07A8 8 0 0 1 4 12h2Z"/></svg>
+              </button>
+              <textarea id="messageInput" rows="1" maxlength="1000" placeholder="अपना सवाल लिखें… जैसे: मेरे लिए कौन-सी योजना है?" aria-label="संदेश"></textarea>
+              <button type="submit" class="send-btn" id="sendBtn" aria-label="संदेश भेजें">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12 2-12 2 .1 6.4Z"/></svg>
+                <span>भेजें</span>
+              </button>
+            </form>
+            <p class="composer-hint" id="composerHint">हिंदी या English में लिखें · 🎤 से बोलें · शुरुआती पात्रता जाँच, अंतिम स्वीकृति नहीं</p>
+          </div>
+        </div>
+
+        <aside class="journey-rail" aria-label="आपकी यात्रा">
+          <div id="journeyRail"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCHEMES -->
+    <section id="view-schemes" class="view" data-view="schemes" aria-label="योजना पुस्तकालय" hidden>
+      <div class="page-shell">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">योजना पुस्तकालय</p>
+            <h1>छह सत्यापित UPBOCW योजनाएँ</h1>
+            <p class="page-lead">हर योजना के नियम JSON में संस्करणबद्ध हैं। नीचे की जाँच आपकी प्रोफ़ाइल से जोड़कर दिखाई गई है।</p>
+          </div>
+          <div class="page-head-meta">
+            <span class="pill pill--soft" id="schemeVersionPill">v1.0 · 04 दिसंबर 2026</span>
+            <button class="btn btn--ghost" id="askSchemesBtn" type="button">सहायक से पूछें</button>
+          </div>
+        </header>
+        <div class="filter-row" id="schemeFilters" role="group" aria-label="श्रेणी फ़िल्टर"></div>
+        <div id="schemeGrid" class="scheme-grid" aria-live="polite"></div>
+        <div class="callout callout--warm">
+          <strong>ज़रूरी बात:</strong> यह शुरुआती पात्रता जाँच है। अंतिम स्वीकृति विभाग की सत्यापन प्रक्रिया पर निर्भर करती है। श्रमिक साथी स्वयं कोई सरकारी आवेदन जमा नहीं करता।
+        </div>
+      </div>
+    </section>
+
+    <!-- STAFF -->
+    <section id="view-staff" class="view" data-view="staff" aria-label="स्टाफ़ केसवर्क" hidden>
+      <div class="page-shell">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">स्टाफ़ केसवर्क</p>
+            <h1>सत्यापन और सहायता डेस्क</h1>
+            <p class="page-lead">श्रमिक द्वारा भेजे गए दस्तावेज़ों की जाँच करें, आवेदन आगे बढ़ाएँ और केस नोट्स रखें।</p>
+          </div>
+          <div class="page-head-meta" id="staffSessionMeta" hidden>
+            <span class="pill pill--good">स्टाफ़ सत्र सक्रिय</span>
+            <button class="btn btn--ghost" id="staffLogoutBtn" type="button">लॉग आउट</button>
+          </div>
+        </header>
+
+        <div id="staffLogin" class="staff-login">
+          <div class="staff-login-art" aria-hidden="true">
+            <span>✓</span><span>✓</span><span>?</span>
+          </div>
+          <div>
+            <h2>स्टाफ़ डेमो में प्रवेश</h2>
+            <p>डेमो स्टाफ़ कुंजी: <code>demo-staff</code></p>
+            <form id="staffLoginForm" class="inline-form">
+              <label class="sr-only" for="staffKeyInput">स्टाफ़ कुंजी</label>
+              <input id="staffKeyInput" type="password" placeholder="स्टाफ़ कुंजी" autocomplete="current-password">
+              <button class="btn btn--primary" type="submit">प्रवेश करें</button>
+            </form>
+            <p class="form-error" id="staffLoginError" role="alert"></p>
+          </div>
+        </div>
+
+        <div id="staffDashboard" hidden>
+          <div class="stat-grid" id="staffStats"></div>
+          <div class="panel panel--table">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.8 4.7 1.4-1.4-4.7-4.8A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+                <input id="caseSearch" type="search" placeholder="नाम, जिला या फ़ोन खोजें">
+              </div>
+              <select id="caseStatusFilter" aria-label="आवेदन स्थिति फ़िल्टर">
+                <option value="all">सभी केस</option>
+                <option value="documents_pending">दस्तावेज़ बाकी</option>
+                <option value="ready_to_apply">आवेदन के लिए तैयार</option>
+                <option value="submitted">जमा</option>
+                <option value="approved">स्वीकृत</option>
+              </select>
+              <button class="btn btn--ghost" id="refreshCasesBtn" type="button">रीफ़्रेश</button>
+            </div>
+            <div class="table-wrap">
+              <table class="cases-table">
+                <thead>
+                  <tr>
+                    <th>श्रमिक</th>
+                    <th>स्थान</th>
+                    <th>शीर्ष योजना</th>
+                    <th>आवेदन</th>
+                    <th>दस्तावेज़</th>
+                    <th>अंतिम सक्रियता</th>
+                    <th><span class="sr-only">कार्रवाई</span></th>
+                  </tr>
+                </thead>
+                <tbody id="casesBody"></tbody>
+              </table>
+            </div>
+            <p class="empty-state" id="casesEmpty" hidden>कोई केस नहीं मिला।</p>
+          </div>
+          <p class="table-note">स्वयं-घोषित दस्तावेज़ “जाँच बाकी” दिखते हैं। सत्यापन के बाद ही वे “उपलब्ध” बनते हैं।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="view-about" class="view" data-view="about" aria-label="परियोजना जानकारी" hidden>
+      <div class="page-shell about-shell">
+        <div class="about-hero">
+          <p class="eyebrow">परियोजना के बारे में</p>
+          <h1>AI समझता है।<br><span>नियम निर्णय लेते हैं।</span></h1>
+          <p class="page-lead">श्रमिक साथी AI उत्तर प्रदेश के निर्माण श्रमिकों के लिए एक द्विभाषी कल्याण सहायक है। पात्रता का हर फ़ैसला पारदर्शी, संस्करणबद्ध JSON नियमों से होता है — भाषा मॉडल से नहीं।</p>
+          <div class="hero-actions">
+            <button class="btn btn--primary" data-view-target="chat" type="button">सहायक से बात करें</button>
+            <a class="btn btn--ghost" href="#sources">योजना स्रोत देखें</a>
+          </div>
+        </div>
+
+        <div class="principle-grid">
+          <article class="principle-card">
+            <span class="principle-icon">01</span>
+            <h3>तीन-अवस्था पात्रता</h3>
+            <p>हर शर्त <strong>पूरी</strong>, <strong>पूरी नहीं</strong> या <strong>जानकारी बाकी</strong> होती है। जानकारी बाकी को कभी पूरा नहीं माना जाता।</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-icon">02</span>
+            <h3>स्पष्ट दस्तावेज़ अंतराल</h3>
+            <p>कौन-सा कागज़ बाकी है, कहाँ से मिलेगा और न मिले तो विकल्प क्या है — हर कदम पर साफ़।</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-icon">03</span>
+            <h3>लौटते श्रमिक की स्मृति</h3>
+            <p>बातचीत, आवेदन की स्थिति और बाकी दस्तावेज़ सुरक्षित रहते हैं, ताकि अगली बार वहीं से शुरू हो सके।</p>
+          </article>
+        </div>
+
+        <h2 class="section-title">सिस्टम कैसे चलता है</h2>
+        <div class="arch-flow" aria-label="सिस्टम प्रवाह">
+          <div class="arch-node"><span>चैनल</span><strong>WhatsApp · Web · Voice</strong><small>हिंदी / English</small></div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node arch-node--accent"><span>LangGraph एजेंट</span><strong>समझना · स्लॉट भरना · उत्तर</strong><small>वैकल्पिक LLM केवल भाषा के लिए</small></div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node"><span>नियम इंजन</span><strong>पात्रता % · दस्तावेज़ · कदम</strong><small>शुद्ध Python, संस्करणबद्ध JSON</small></div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node"><span>डेटा</span><strong>PostgreSQL / SQLite</strong><small>प्रोफ़ाइल · स्मृति · आवेदन</small></div>
+        </div>
+
+        <h2 class="section-title" id="sources">योजना स्रोत और संस्करण</h2>
+        <div id="aboutSchemes" class="source-list"></div>
+
+        <h2 class="section-title">ईमानदार उपयोग की सीमाएँ</h2>
+        <div class="notice-grid">
+          <article class="notice-card">
+            <h3>सरकारी संबद्धता नहीं</h3>
+            <p>यह एक डेमो परियोजना है। इसका किसी सरकारी विभाग, UPBOCW या UPLMIS से कोई आधिकारिक संबंध नहीं है।</p>
+          </article>
+          <article class="notice-card">
+            <h3>कोई स्वतः जमा नहीं</h3>
+            <p>सहायक सरकारी पोर्टल पर आपकी ओर से फ़ॉर्म जमा नहीं करता। वह कदम, दस्तावेज़ और आधिकारिक लिंक देता है।</p>
+          </article>
+          <article class="notice-card">
+            <h3>सिंथेटिक डेमो डेटा</h3>
+            <p>राम सिंह और अन्य प्रोफ़ाइल काल्पनिक हैं। असली नागरिक डेटा का उपयोग न करें; डेमो रीसेट उपलब्ध है।</p>
+          </article>
+          <article class="notice-card">
+            <h3>प्रारंभिक पात्रता</h3>
+            <p>योजना नियम सार्वजनिक स्रोतों से लिए गए हैं, पर अंतिम पात्रता और राशि की पुष्टि संबंधित विभाग से करें।</p>
+          </article>
+        </div>
+
+        <div class="tech-strip">
+          <span>FastAPI</span><span>LangGraph</span><span>PostgreSQL</span><span>WhatsApp Cloud API</span><span>Web Speech</span><span>JSON नियम v1.0</span>
+        </div>
+        <p class="about-foot">संस्करण <span id="aboutVersion">1.0.0</span> · अंतिम सत्यापन 04 दिसंबर 2026 · डेमो स्टाफ़ कुंजी <code>demo-staff</code></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p><strong>श्रमिक साथी AI</strong> · डेमो परियोजना, कोई सरकारी संबद्धता नहीं</p>
+    <p>पात्रता नियम संस्करणबद्ध JSON · अंतिम स्वीकृति विभाग पर निर्भर</p>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <input type="file" id="docFileInput" accept="image/*,.pdf" hidden>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

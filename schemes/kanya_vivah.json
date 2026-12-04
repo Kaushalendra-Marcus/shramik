@@ -1,0 +1,128 @@
+{
+  "id": "kanya_vivah",
+  "name_hi": "कन्या विवाह सहायता योजना",
+  "name_en": "Kanya Vivah Sahayata Yojana",
+  "short_hi": "बेटी की शादी के लिए आर्थिक सहायता",
+  "short_en": "Financial assistance for a daughter's marriage",
+  "category": "marriage",
+  "icon": "heart",
+  "priority": 20,
+  "benefit_hi": "सामान्य विवाह पर ₹55,000, अंतरजातीय विवाह पर ₹61,000 और सामूहिक विवाह में ₹65,000 तक सहायता। योजना अधिकतम दो बच्चों तक उपलब्ध है।",
+  "benefit_en": "₹55,000 for a regular marriage, ₹61,000 for an inter-caste marriage and up to ₹65,000 for a mass marriage. The benefit is limited to two children.",
+  "description_hi": "UPBOCW में पंजीकृत श्रमिकों की बेटियों के विवाह के लिए सहायता। बेटी की आयु 18 वर्ष और वर की आयु 21 वर्ष पूरी होनी चाहिए। विवाह के 1 वर्ष के भीतर आवेदन; सामूहिक विवाह में तिथि से 15 दिन पहले।",
+  "description_en": "Assistance for the marriage of daughters of UPBOCW-registered workers. The bride must be 18+ and the groom 21+. Apply within one year of marriage; for mass marriages, 15 days before the date.",
+  "official_url": "https://www.uplmis.in/Guest/frm_CreateLogin.aspx?type=2",
+  "source_url": "https://web.umang.gov.in/landing/scheme/detail/kanya-vivah-sahayta-yojana_kvsy.html",
+  "source_label": "UMANG, Government of India",
+  "last_verified": "2026-12-04",
+  "version": "1.0",
+  "eligibility": [
+    {
+      "id": "up_resident",
+      "field": "up_resident",
+      "op": "eq",
+      "value": true,
+      "label_hi": "उत्तर प्रदेश में निवास",
+      "label_en": "Residence in Uttar Pradesh",
+      "required": true
+    },
+    {
+      "id": "construction_worker",
+      "field": "is_construction_worker",
+      "op": "eq",
+      "value": true,
+      "label_hi": "निर्माण कार्य में लगे श्रमिक",
+      "label_en": "Working as a construction worker",
+      "required": true
+    },
+    {
+      "id": "registered_active",
+      "field": "registered_active",
+      "op": "eq",
+      "value": true,
+      "label_hi": "UPBOCW श्रमिक कार्ड सक्रिय और अपडेटेड",
+      "label_en": "Active and updated UPBOCW labour card",
+      "required": true
+    },
+    {
+      "id": "membership_365",
+      "field": "membership_days",
+      "op": "gte",
+      "value": 365,
+      "label_hi": "पंजीकरण के बाद कम से कम 1 वर्ष (365 दिन) की सदस्यता",
+      "label_en": "At least 1 year (365 days) of membership after registration",
+      "required": true,
+      "format": "days"
+    },
+    {
+      "id": "days_90",
+      "field": "days_worked_12m",
+      "op": "gte",
+      "value": 90,
+      "label_hi": "पिछले 12 महीनों में 90 दिन निर्माण कार्य",
+      "label_en": "90 days of construction work in the last 12 months",
+      "required": true,
+      "format": "days"
+    },
+    {
+      "id": "daughter_18",
+      "field": "has_daughter_18_plus",
+      "op": "eq",
+      "value": true,
+      "label_hi": "विवाह योग्य बेटी (18 वर्ष या अधिक)",
+      "label_en": "A daughter of marriageable age (18+)",
+      "required": true,
+      "unknown_hint_hi": "क्या आपकी बेटी की उम्र 18 वर्ष या अधिक है?",
+      "unknown_hint_en": "Is your daughter 18 years or older?"
+    }
+  ],
+  "required_documents": [
+    "labour_card",
+    "aadhaar",
+    "bank_passbook",
+    "daughter_age_proof",
+    "marriage_card",
+    "passport_photo",
+    "self_declaration"
+  ],
+  "supporting_documents": [],
+  "application_steps": [
+    {
+      "key": "documents",
+      "title_hi": "दस्तावेज़ तैयार करें",
+      "title_en": "Prepare documents",
+      "detail_hi": "बेटी की आयु का प्रमाण, विवाह कार्ड, श्रमिक कार्ड, आधार, बैंक पासबुक और फोटो तैयार रखें।",
+      "detail_en": "Keep the daughter's age proof, marriage card, labour card, Aadhaar, bank passbook and photographs ready."
+    },
+    {
+      "key": "portal",
+      "title_hi": "UPLMIS/लोक सेवा केंद्र पर आवेदन खोलें",
+      "title_en": "Open the application on UPLMIS/CSC",
+      "detail_hi": "UPLMIS पोर्टल या नज़दीकी लोक सेवा केंद्र पर कन्या विवाह सहायता योजना चुनें।",
+      "detail_en": "Select Kanya Vivah Sahayata Yojana on UPLMIS or at a nearby CSC."
+    },
+    {
+      "key": "upload",
+      "title_hi": "विवाह प्रमाण और फॉर्म जमा करें",
+      "title_en": "Submit the marriage proof and form",
+      "detail_hi": "विवाह कार्ड/प्रमाण और बेटी-वर के दस्तावेज़ अपलोड करें। विवाह के 1 वर्ष के भीतर आवेदन करें।",
+      "detail_en": "Upload the marriage card/proof and the bride-groom documents. Apply within one year of the marriage."
+    },
+    {
+      "key": "verify",
+      "title_hi": "स्थानीय सत्यापन कराएँ",
+      "title_en": "Get local verification",
+      "detail_hi": "विवाह कार्ड ग्राम प्रधान/तहसीलदार/पार्षद से सत्यापित कराएँ, अगर पोर्टल ने कहा हो।",
+      "detail_en": "Get the marriage card verified by the village head/tehsildar/councillor if the portal asks."
+    },
+    {
+      "key": "track",
+      "title_hi": "स्थिति देखें और सहायता प्राप्त करें",
+      "title_en": "Track status and receive assistance",
+      "detail_hi": "UPLMIS पर आवेदन की स्थिति देखें। राशि श्रमिक के बैंक खाते में आएगी।",
+      "detail_en": "Track the application on UPLMIS. The amount is credited to the worker's bank account."
+    }
+  ],
+  "application_note_hi": "विवाह के 1 वर्ष के भीतर आवेदन करें। सामूहिक विवाह में निर्धारित तिथि से 15 दिन पहले आवेदन करना होता है।",
+  "application_note_en": "Apply within one year of marriage. For mass marriages, apply 15 days before the scheduled date."
+}

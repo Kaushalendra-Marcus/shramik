@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="18" fill="#0f3d2e"/>
+  <circle cx="52" cy="12" r="6" fill="#f59e0b" stroke="#fcfaf5" stroke-width="2"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Noto Sans Devanagari, Mangal, sans-serif" font-size="34" font-weight="700" fill="#f7e6bf">श</text>
+</svg>

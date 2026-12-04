@@ -1,0 +1,18 @@
+{
+  "name": "Shramik Saathi AI — श्रमिक साथी",
+  "short_name": "Shramik Saathi",
+  "description": "AI welfare assistant for Uttar Pradesh construction workers: schemes, eligibility, documents and application guidance in Hindi and English.",
+  "lang": "hi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfaf5",
+  "theme_color": "#0f3d2e",
+  "icons": [
+    {
+      "src": "/static/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

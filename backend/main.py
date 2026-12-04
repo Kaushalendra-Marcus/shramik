@@ -1,0 +1,59 @@
+"""FastAPI application entry point for Shramik Saathi AI."""
+
+from __future__ import annotations
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from backend.config import APP_NAME, APP_TAGLINE, APP_VERSION, STATIC_DIR
+from backend.database import SessionLocal, init_db
+from backend.routers import chat, demo, schemes, staff, whatsapp, workers
+from backend.services import seed
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    with SessionLocal() as db:
+        seed.seed(db)
+    logger.info("Shramik Saathi AI ready")
+    yield
+
+
+app = FastAPI(
+    title=APP_NAME,
+    description=APP_TAGLINE,
+    version=APP_VERSION,
+    lifespan=lifespan,
+)
+
+for router in (chat.router, workers.router, schemes.router, staff.router, whatsapp.router, demo.router):
+    app.include_router(router, prefix="/api")
+
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def spa_fallback(full_path: str):
+    if full_path.startswith("api/"):
+        raise HTTPException(status_code=404, detail="not found")
+    candidate = (STATIC_DIR / full_path).resolve()
+    try:
+        candidate.relative_to(STATIC_DIR.resolve())
+    except ValueError:
+        raise HTTPException(status_code=404, detail="not found") from None
+    if full_path and candidate.is_file():
+        return FileResponse(candidate)
+    return FileResponse(STATIC_DIR / "index.html")

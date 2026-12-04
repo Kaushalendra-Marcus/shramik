@@ -1,0 +1,218 @@
+{
+  "labour_card": {
+    "name_hi": "UPBOCW श्रमिक कार्ड",
+    "name_en": "UPBOCW labour card",
+    "where_hi": "अगर कार्ड नहीं है तो UPBOCW पोर्टल (upbocw.in) या नज़दीकी श्रम कार्यालय / CSC पर पंजीकरण करें। पुराना कार्ड हो तो उसे नवीनीकृत (renew) कराएँ।",
+    "where_en": "If you do not have a card, register at upbocw.in or your nearest labour office / CSC. If it has lapsed, renew it.",
+    "fallback_hi": "पंजीकरण के समय मिली रसीद और श्रमिक पंजीकरण संख्या भी काम आ सकती है।",
+    "fallback_en": "The registration receipt and worker registration number can be used while the card is being issued.",
+    "official_url": "https://upbocw.in/"
+  },
+  "aadhaar": {
+    "name_hi": "आधार कार्ड",
+    "name_en": "Aadhaar card",
+    "where_hi": "नज़दीकी CSC / आधार सेवा केंद्र जाएँ, या uidai.gov.in से e-Aadhaar डाउनलोड करें।",
+    "where_en": "Visit a CSC / Aadhaar Seva Kendra, or download e-Aadhaar from uidai.gov.in.",
+    "fallback_hi": "e-Aadhaar की प्रिंट कॉपी चलेगी। नाम और जन्मतिथि सभी कागज़ों में एक जैसी रखें।",
+    "fallback_en": "A printed e-Aadhaar is accepted. Keep your name and date of birth consistent across documents.",
+    "official_url": "https://uidai.gov.in/"
+  },
+  "child_aadhaar": {
+    "name_hi": "बच्चे का आधार",
+    "name_en": "Child's Aadhaar",
+    "where_hi": "नज़दीकी आधार सेवा केंद्र पर बच्चे का बायोमेट्रिक अपडेट/नामांकन कराएँ।",
+    "where_en": "Complete the child's biometric enrolment/update at an Aadhaar centre.",
+    "fallback_hi": "आधार नहीं है तो जन्म प्रमाण पत्र और स्कूल का बोनाफाइड ले जाएँ; अंतिम मान्यता विभाग पर निर्भर है।",
+    "fallback_en": "If Aadhaar is unavailable, carry the birth certificate and school bonafide; final acceptance depends on the department.",
+    "official_url": "https://uidai.gov.in/"
+  },
+  "bank_passbook": {
+    "name_hi": "बैंक पासबुक / खाता विवरण",
+    "name_en": "Bank passbook / account details",
+    "where_hi": "अपनी बैंक शाखा से पहला पन्ना और IFSC कोड लेकर आएँ। खाता श्रमिक के अपने नाम पर हो।",
+    "where_en": "Get the first page and IFSC code from your bank branch. The account should be in the worker's own name.",
+    "fallback_hi": "रद्द चेक (cancelled cheque) या बैंक स्टेटमेंट की कॉपी भी चलेगी।",
+    "fallback_en": "A cancelled cheque or bank statement copy can also work.",
+    "official_url": ""
+  },
+  "passport_photo": {
+    "name_hi": "पासपोर्ट साइज़ फोटो",
+    "name_en": "Passport-size photograph",
+    "where_hi": "नज़दीकी फोटो स्टूडियो या CSC पर सफेद बैकग्राउंड वाली हाल की फोटो बनवाएँ।",
+    "where_en": "Get a recent passport-size photo with a light background at a nearby studio or CSC.",
+    "fallback_hi": "मोबाइल से साफ प्रकाश में खींची गई फोटो भी अपलोड की जा सकती है।",
+    "fallback_en": "A clear photo taken in good light with a phone can also be uploaded.",
+    "official_url": ""
+  },
+  "school_certificate": {
+    "name_hi": "बच्चे का स्कूल प्रमाण पत्र (बोनाफाइड)",
+    "name_en": "Child's school certificate / bonafide",
+    "where_hi": "बच्चे के स्कूल के प्रधानाचार्य या स्कूल कार्यालय से बोनाफाइड/स्टडी सर्टिफिकेट लें। इसमें नाम, कक्षा और सत्र साफ लिखा हो।",
+    "where_en": "Ask the child's school principal or office for a bonafide/study certificate showing name, class and session.",
+    "fallback_hi": "अगर स्कूल प्रमाण पत्र न मिले तो मार्कशीट + एडमिशन रसीद + अभिभावक का स्व-घोषणा पत्र ले जाएँ। अंतिम स्वीकृति विभाग पर निर्भर है।",
+    "fallback_en": "If the school does not issue it, carry the marksheet + admission receipt + a parent's self-declaration. Final acceptance depends on the department.",
+    "official_url": ""
+  },
+  "marksheet": {
+    "name_hi": "पिछली परीक्षा की मार्कशीट",
+    "name_en": "Last exam marksheet",
+    "where_hi": "स्कूल/कॉलेज से अंतिम पास की गई कक्षा की मार्कशीट या अंकतालिका लें।",
+    "where_en": "Get the marksheet for the last passed class from the school/college.",
+    "fallback_hi": "डिजिटल मार्कशीट/रिजल्ट की प्रिंट कॉपी भी चलेगी।",
+    "fallback_en": "A printed copy of the digital marksheet/result can also work.",
+    "official_url": ""
+  },
+  "daughter_age_proof": {
+    "name_hi": "बेटी की आयु का प्रमाण",
+    "name_en": "Daughter's age proof",
+    "where_hi": "जन्म प्रमाण पत्र, स्कूल लीविंग सर्टिफिकेट या परिवार रजिस्टर (family register) से बेटी की आयु का प्रमाण लें।",
+    "where_en": "Use a birth certificate, school leaving certificate or family register to prove the daughter's age.",
+    "fallback_hi": "आधार/मार्कशीट में जन्मतिथि हो तो उसकी कॉपी लगाएँ।",
+    "fallback_en": "If Aadhaar or a marksheet shows the date of birth, attach that copy.",
+    "official_url": ""
+  },
+  "marriage_card": {
+    "name_hi": "विवाह कार्ड / विवाह प्रमाण",
+    "name_en": "Marriage card / proof",
+    "where_hi": "विवाह कार्ड ग्राम प्रधान / तहसीलदार / पार्षद से सत्यापित कराएँ। सामूहिक विवाह में निर्धारित तिथि से 15 दिन पहले आवेदन करें।",
+    "where_en": "Get the marriage card verified by the village head / tehsildar / councillor. For mass marriages, apply 15 days before the date.",
+    "fallback_hi": "विवाह पंजीकरण प्रमाण पत्र या निकट संबंधी का शपथ पत्र भी सहायक हो सकता है।",
+    "fallback_en": "A marriage registration certificate or an affidavit from a close relative can also help.",
+    "official_url": ""
+  },
+  "self_declaration": {
+    "name_hi": "स्व-घोषणा पत्र",
+    "name_en": "Self-declaration",
+    "where_hi": "योजना के निर्धारित प्रारूप पर स्व-घोषणा लिखें कि आपने इसी प्रकार की सरकारी सहायता पहले नहीं ली है।",
+    "where_en": "Use the scheme's prescribed format to declare that you have not received similar government assistance before.",
+    "fallback_hi": "श्रम कार्यालय/CSC पर मौजूद प्रारूप भरवाया जा सकता है।",
+    "fallback_en": "The labour office/CSC can help fill the available format.",
+    "official_url": ""
+  },
+  "medical_certificate": {
+    "name_hi": "डॉक्टर का प्रमाण पत्र",
+    "name_en": "Doctor's certificate",
+    "where_hi": "सरकारी या सूचीबद्ध (empanelled) अस्पताल के डॉक्टर से निर्धारित प्रारूप पर बीमारी/इलाज का प्रमाण पत्र लें।",
+    "where_en": "Get a certificate in the prescribed format from a doctor at a government or empanelled hospital.",
+    "fallback_hi": "डिस्चार्ज समरी और अस्पताल की पर्ची साथ रखें।",
+    "fallback_en": "Keep the discharge summary and hospital prescription with you.",
+    "official_url": ""
+  },
+  "hospital_estimate": {
+    "name_hi": "अस्पताल का अनुमान / एस्टिमेट",
+    "name_en": "Hospital estimate",
+    "where_hi": "इलाज शुरू होने से पहले अस्पताल से लिखित अनुमान (estimate) लें, जिसमें इलाज और खर्च साफ हों।",
+    "where_en": "Before treatment starts, obtain a written estimate from the hospital showing the treatment and cost.",
+    "fallback_hi": "योजना में कुछ मामलों में अस्पताल को अग्रिम भुगतान की सुविधा है; श्रम कार्यालय से पुष्टि करें।",
+    "fallback_en": "Some cases allow advance payment to the hospital; confirm with the labour office.",
+    "official_url": ""
+  },
+  "hospital_bill": {
+    "name_hi": "अस्पताल के बिल / रसीदें",
+    "name_en": "Hospital bills / receipts",
+    "where_hi": "इलाज के सभी मूल बिल, दवा की रसीदें और भुगतान प्रमाण अस्पताल से लें।",
+    "where_en": "Collect all original bills, medicine receipts and payment proofs from the hospital.",
+    "fallback_hi": "मूल बिल न मिलें तो अस्पताल से डुप्लिकेट प्रमाणित कॉपी माँगें।",
+    "fallback_en": "If originals are unavailable, request certified duplicates from the hospital.",
+    "official_url": ""
+  },
+  "discharge_summary": {
+    "name_hi": "डिस्चार्ज समरी",
+    "name_en": "Discharge summary",
+    "where_hi": "प्रसव के बाद अस्पताल से डिस्चार्ज समरी और माँ-बच्चे का विवरण लें।",
+    "where_en": "After delivery, get the discharge summary and mother-child details from the hospital.",
+    "fallback_hi": "अस्पताल ने समरी न दी हो तो माँ की पर्ची, जाँच रिपोर्ट और टीकाकरण कार्ड साथ रखें।",
+    "fallback_en": "If no summary is available, keep the mother's prescription, test reports and immunisation card.",
+    "official_url": ""
+  },
+  "birth_certificate": {
+    "name_hi": "बच्चे का जन्म प्रमाण पत्र",
+    "name_en": "Child's birth certificate",
+    "where_hi": "जन्म के 21 दिन के भीतर नगर निगम/नगर पालिका/ग्राम पंचायत में पंजीकरण कराएँ, या अस्पताल से जन्म रिपोर्ट लें।",
+    "where_en": "Register the birth within 21 days at the municipal body/gram panchayat, or obtain the birth report from the hospital.",
+    "fallback_hi": "देर होने पर देरी शुल्क के साथ पंजीकरण हो सकता है; अस्पताल की जन्म रिपोर्ट भी साथ रखें।",
+    "fallback_en": "Late registration may be possible with a fee; keep the hospital birth report as well.",
+    "official_url": ""
+  },
+  "maternal_card": {
+    "name_hi": "माँ-बच्चे का टीकाकरण/एमसीपी कार्ड",
+    "name_en": "Mother-child (MCP) card",
+    "where_hi": "आँगनवाड़ी कार्यकर्ता या नज़दीकी स्वास्थ्य केंद्र से माँ-बच्चे का टीकाकरण कार्ड लें।",
+    "where_en": "Get the mother-child immunisation card from the Anganwadi worker or nearest health centre.",
+    "fallback_hi": "टीकाकरण की पर्ची या आँगनवाड़ी की पंजी प्रविष्टि भी सहायक है।",
+    "fallback_en": "An immunisation slip or Anganwadi register entry can also help.",
+    "official_url": ""
+  },
+  "death_certificate": {
+    "name_hi": "मृत्यु प्रमाण पत्र",
+    "name_en": "Death certificate",
+    "where_hi": "मृत्यु के बाद नगर निगम/पंचायत से मृत्यु प्रमाण पत्र लें। दुर्घटना की स्थिति में पुलिस रिपोर्ट भी साथ रखें।",
+    "where_en": "Obtain the death certificate from the municipal body/panchayat. For an accident, keep the police report too.",
+    "fallback_hi": "अस्पताल से मिली मृत्यु रिपोर्ट/मेडिकल रिकॉर्ड से भी प्रक्रिया शुरू की जा सकती है।",
+    "fallback_en": "The process can also start with the hospital death report/medical record.",
+    "official_url": ""
+  },
+  "disability_certificate": {
+    "name_hi": "दिव्यांगता प्रमाण पत्र",
+    "name_en": "Disability certificate",
+    "where_hi": "जिला अस्पताल/चिकित्सा बोर्ड से दिव्यांगता प्रतिशत वाला प्रमाण पत्र लें।",
+    "where_en": "Get a certificate showing the disability percentage from the district hospital/medical board.",
+    "fallback_hi": "इलाज के रिकॉर्ड और अस्पताल की सलाह साथ रखें।",
+    "fallback_en": "Keep treatment records and hospital advice with you.",
+    "official_url": ""
+  },
+  "fir_police_report": {
+    "name_hi": "एफआईआर / पुलिस रिपोर्ट",
+    "name_en": "FIR / police report",
+    "where_hi": "दुर्घटना की स्थिति में नज़दीकी पुलिस थाने में एफआईआर/रिपोर्ट दर्ज कराएँ और कॉपी लें।",
+    "where_en": "In case of an accident, file an FIR/report at the nearest police station and keep a copy.",
+    "fallback_hi": "पुलिस रिपोर्ट न हो तो घटना की लिखित सूचना और गवाहों के बयान साथ रखें; श्रम कार्यालय से सलाह लें।",
+    "fallback_en": "If no police report exists, keep a written incident note and witness statements; ask the labour office.",
+    "official_url": ""
+  },
+  "residence_proof": {
+    "name_hi": "यूपी निवास प्रमाण",
+    "name_en": "UP residence proof",
+    "where_hi": "आधार, राशन कार्ड, मतदाता कार्ड या तहसील से बना निवास प्रमाण पत्र इस्तेमाल करें।",
+    "where_en": "Use Aadhaar, ration card, voter card or a residence certificate from the tehsil.",
+    "fallback_hi": "ग्राम प्रधान/पार्षद का निवास संबंधी प्रमाण पत्र भी सहायक हो सकता है।",
+    "fallback_en": "A residence certificate from the village head/councillor can also help.",
+    "official_url": ""
+  },
+  "registration_receipt": {
+    "name_hi": "श्रमिक पंजीकरण रसीद / अंशदान प्रमाण",
+    "name_en": "Worker registration receipt / contribution proof",
+    "where_hi": "UPBOCW/UPLMIS खाते से पंजीकरण रसीद और अंतिम अंशदान (contribution) की रसीद डाउनलोड करें, या श्रम कार्यालय से लें।",
+    "where_en": "Download the registration receipt and last contribution receipt from the UPBOCW/UPLMIS account, or get them from the labour office.",
+    "fallback_hi": "पुरानी रसीद न मिले तो श्रम कार्यालय से डुप्लिकेट कॉपी माँगें।",
+    "fallback_en": "If the old receipt is unavailable, request a duplicate from the labour office.",
+    "official_url": "https://www.uplmis.in/"
+  },
+  "child_age_proof": {
+    "name_hi": "बच्चे की आयु का प्रमाण",
+    "name_en": "Child's age proof",
+    "where_hi": "जन्म प्रमाण पत्र या स्कूल के रिकॉर्ड से बच्चे की आयु साबित करें।",
+    "where_en": "Use the birth certificate or school records to prove the child's age.",
+    "fallback_hi": "आधार/मार्कशीट में जन्मतिथि हो तो उसकी कॉपी लगाएँ।",
+    "fallback_en": "If Aadhaar/marksheet shows the date of birth, attach a copy.",
+    "official_url": ""
+  },
+  "90_day_proof": {
+    "name_hi": "90 दिन के निर्माण कार्य का प्रमाण",
+    "name_en": "90-day construction work proof",
+    "where_hi": "ठेकेदार/नियोक्ता से कार्य प्रमाण पत्र लें, या निर्धारित प्रारूप पर स्व-घोषणा करें। मनरेगा/श्रम कार्ड की प्रविष्टियाँ भी सहायक हैं।",
+    "where_en": "Get a work certificate from the contractor/employer, or use the prescribed self-declaration. MGNREGA/labour card entries also help.",
+    "fallback_hi": "अगर ठेकेदार प्रमाण नहीं दे, तो साइट की तस्वीरें, साथी श्रमिकों के बयान और स्व-घोषणा साथ ले जाएँ।",
+    "fallback_en": "If the contractor refuses, carry site photos, co-worker statements and a self-declaration.",
+    "official_url": ""
+  },
+  "age_proof": {
+    "name_hi": "आयु प्रमाण",
+    "name_en": "Age proof",
+    "where_hi": "आधार, जन्म प्रमाण पत्र, 10वीं की मार्कशीट या मतदाता कार्ड में से कोई एक लें।",
+    "where_en": "Use Aadhaar, birth certificate, Class 10 marksheet or voter card.",
+    "fallback_hi": "अस्पताल का जन्म रिकॉर्ड या स्कूल का रिकॉर्ड भी चलेगा।",
+    "fallback_en": "A hospital birth record or school record can also work.",
+    "official_url": ""
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "awasiya_vidyalaya",
+  "name_hi": "आवासीय विद्यालय योजना",
+  "name_en": "Awasiya Vidyalaya Yojana",
+  "short_hi": "श्रमिकों के बच्चों के लिए मुफ्त आवासीय शिक्षा",
+  "short_en": "Free residential schooling for workers' children",
+  "category": "education",
+  "icon": "school",
+  "priority": 60,
+  "benefit_hi": "पंजीकृत निर्माण श्रमिकों के बच्चों के लिए मुफ्त आवासीय शिक्षा, भोजन, कपड़े और अन्य सुविधाएँ।",
+  "benefit_en": "Free residential education, food, clothing and other facilities for children of registered construction workers.",
+  "description_hi": "6 से 14 वर्ष के बच्चों के लिए आवासीय विद्यालय। शुरुआत में इटावा, भदोही, कन्नौज, मुरादाबाद, फिरोजाबाद, ललितपुर, बहराइच, गाज़ियाबाद, कानपुर, आज़मगढ़, आगरा और मेरठ में संचालित; बाद में विस्तार।",
+  "description_en": "Residential schools for children aged 6–14. Initially operating in Etawah, Bhadohi, Kannauj, Moradabad, Firozabad, Lalitpur, Bahraich, Ghaziabad, Kanpur, Azamgarh, Agra and Meerut, with later expansion.",
+  "official_url": "https://upbocw.in/",
+  "source_url": "https://web.umang.gov.in/landing/scheme/detail/avy.html",
+  "source_label": "UMANG, Government of India",
+  "last_verified": "2026-12-04",
+  "version": "1.0",
+  "eligibility": [
+    {
+      "id": "up_resident",
+      "field": "up_resident",
+      "op": "eq",
+      "value": true,
+      "label_hi": "उत्तर प्रदेश में निवास",
+      "label_en": "Residence in Uttar Pradesh",
+      "required": true
+    },
+    {
+      "id": "registered_active",
+      "field": "registered_active",
+      "op": "eq",
+      "value": true,
+      "label_hi": "UPBOCW श्रमिक कार्ड सक्रिय और अपडेटेड",
+      "label_en": "Active and updated UPBOCW labour card",
+      "required": true
+    },
+    {
+      "id": "days_90",
+      "field": "days_worked_12m",
+      "op": "gte",
+      "value": 90,
+      "label_hi": "पिछले 12 महीनों में 90 दिन निर्माण कार्य",
+      "label_en": "90 days of construction work in the last 12 months",
+      "required": true,
+      "format": "days"
+    },
+    {
+      "id": "child_age_6_14",
+      "field": "child_age_6_14",
+      "op": "eq",
+      "value": true,
+      "label_hi": "बच्चे की आयु 6 से 14 वर्ष के बीच",
+      "label_en": "Child aged between 6 and 14 years",
+      "required": true,
+      "unknown_hint_hi": "क्या आपके किसी बच्चे की उम्र 6 से 14 वर्ष के बीच है?",
+      "unknown_hint_en": "Is any of your children between 6 and 14 years old?"
+    }
+  ],
+  "required_documents": [
+    "labour_card",
+    "registration_receipt",
+    "child_age_proof",
+    "child_aadhaar",
+    "passport_photo"
+  ],
+  "supporting_documents": [
+    "school_certificate"
+  ],
+  "application_steps": [
+    {
+      "key": "documents",
+      "title_hi": "दस्तावेज़ तैयार करें",
+      "title_en": "Prepare documents",
+      "detail_hi": "श्रमिक पंजीकरण प्रमाण, अंशदान रसीद, बच्चे की आयु का प्रमाण, बच्चे का आधार और फोटो तैयार रखें।",
+      "detail_en": "Keep the worker registration proof, contribution receipt, child's age proof, child's Aadhaar and photograph ready."
+    },
+    {
+      "key": "office",
+      "title_hi": "श्रम कार्यालय/तहसील/BDO से फॉर्म लें",
+      "title_en": "Get the form from the labour office/tehsil/BDO",
+      "detail_hi": "नज़दीकी श्रम कार्यालय, तहसीलदार या ब्लॉक विकास अधिकारी (BDO) कार्यालय से आवेदन फॉर्म लें।",
+      "detail_en": "Collect the application form from the nearest labour office, tehsildar or Block Development Officer (BDO)."
+    },
+    {
+      "key": "submit",
+      "title_hi": "फॉर्म भरकर जमा करें",
+      "title_en": "Fill and submit the form",
+      "detail_hi": "फॉर्म में बच्चे और स्कूल की जानकारी भरें, दस्तावेज़ लगाएँ और उसी कार्यालय में जमा करें। रसीद ज़रूर लें।",
+      "detail_en": "Fill in the child and school details, attach documents and submit at the same office. Always take a receipt."
+    },
+    {
+      "key": "admission",
+      "title_hi": "आवासीय विद्यालय में प्रवेश की पुष्टि",
+      "title_en": "Confirm admission at the residential school",
+      "detail_hi": "चयन के बाद विद्यालय से प्रवेश, भोजन, कपड़े और रहने की जानकारी लें।",
+      "detail_en": "After selection, confirm admission and details of food, clothing and accommodation with the school."
+    }
+  ],
+  "application_note_hi": "यह योजना चयनित जिलों में संचालित है और सीट उपलब्धता पर निर्भर है। अपने जिले में विद्यालय उपलब्ध है या नहीं, श्रम कार्यालय से पूछें।",
+  "application_note_en": "The scheme operates in selected districts and depends on seat availability. Ask the labour office whether a school is available in your district."
+}

@@ -1,0 +1,129 @@
+{
+  "id": "sant_ravidas_shiksha",
+  "name_hi": "संत रविदास शिक्षा प्रोत्साहन योजना",
+  "name_en": "Sant Ravidas Shiksha Protsahan Yojana",
+  "short_hi": "बच्चों की पढ़ाई के लिए छात्रवृत्ति और प्रोत्साहन राशि",
+  "short_en": "Scholarships and incentives for workers' children",
+  "category": "education",
+  "icon": "book",
+  "priority": 10,
+  "benefit_hi": "कक्षा 1–5 के लिए ₹2,000, कक्षा 6–10 के लिए ₹2,500, कक्षा 11–12 के लिए ₹3,000, स्नातक/पॉलिटेक्निक/ITI के लिए ₹12,000 और कई व्यावसायिक कोर्सों में फीस या ₹60,000 तक सहायता। मेधावी बच्चों के लिए अलग प्रोत्साहन भी हैं।",
+  "benefit_en": "₹2,000 for classes 1–5, ₹2,500 for classes 6–10, ₹3,000 for classes 11–12, ₹12,000 for graduation/polytechnic/ITI, and fee support up to ₹60,000 for many professional courses. Additional merit incentives apply.",
+  "description_hi": "UPBOCW में पंजीकृत निर्माण श्रमिकों के बच्चों को पढ़ाई जारी रखने और आगे की पढ़ाई के लिए प्रोत्साहित करने की योजना। अधिकतम दो बच्चों को लाभ; बच्चे का सरकारी मान्यता प्राप्त संस्थान में नामांकन ज़रूरी है।",
+  "description_en": "Encourages children of UPBOCW-registered construction workers to continue education. Benefits are limited to two children, and the child must be enrolled in a recognised institution.",
+  "official_url": "https://www.uplmis.in/Guest/frm_CreateLogin.aspx?type=2",
+  "source_url": "https://www.myscheme.gov.in/schemes/srspy",
+  "source_label": "myScheme, Government of India",
+  "last_verified": "2026-12-04",
+  "version": "1.0",
+  "eligibility": [
+    {
+      "id": "up_resident",
+      "field": "up_resident",
+      "op": "eq",
+      "value": true,
+      "label_hi": "उत्तर प्रदेश में निवास",
+      "label_en": "Residence in Uttar Pradesh",
+      "required": true
+    },
+    {
+      "id": "construction_worker",
+      "field": "is_construction_worker",
+      "op": "eq",
+      "value": true,
+      "label_hi": "निर्माण कार्य में लगे श्रमिक",
+      "label_en": "Working as a construction worker",
+      "required": true
+    },
+    {
+      "id": "registered_active",
+      "field": "registered_active",
+      "op": "eq",
+      "value": true,
+      "label_hi": "UPBOCW श्रमिक कार्ड सक्रिय और अपडेटेड",
+      "label_en": "Active and updated UPBOCW labour card",
+      "required": true
+    },
+    {
+      "id": "membership_365",
+      "field": "membership_days",
+      "op": "gte",
+      "value": 365,
+      "label_hi": "पंजीकरण के बाद कम से कम 1 वर्ष (365 दिन) की सदस्यता",
+      "label_en": "At least 1 year (365 days) of membership after registration",
+      "required": true,
+      "format": "days"
+    },
+    {
+      "id": "child_in_school",
+      "field": "child_in_school",
+      "op": "eq",
+      "value": true,
+      "label_hi": "कम से कम एक बच्चा स्कूल/कॉलेज में पढ़ रहा है",
+      "label_en": "At least one child is studying in school/college",
+      "required": true,
+      "unknown_hint_hi": "क्या आपके बच्चे अभी किसी स्कूल या कॉलेज में पढ़ रहे हैं?",
+      "unknown_hint_en": "Is any of your children currently studying in school or college?"
+    },
+    {
+      "id": "child_age_ok",
+      "field": "school_child_age_ok",
+      "op": "eq",
+      "value": true,
+      "label_hi": "पढ़ने वाले बच्चे की आयु योजना की सीमा (6–25 वर्ष) में",
+      "label_en": "Studying child is within the scheme age range (6–25 years)",
+      "required": true
+    }
+  ],
+  "required_documents": [
+    "labour_card",
+    "aadhaar",
+    "bank_passbook",
+    "child_aadhaar",
+    "school_certificate",
+    "marksheet",
+    "passport_photo"
+  ],
+  "supporting_documents": [
+    "self_declaration"
+  ],
+  "application_steps": [
+    {
+      "key": "documents",
+      "title_hi": "दस्तावेज़ तैयार करें",
+      "title_en": "Prepare documents",
+      "detail_hi": "श्रमिक कार्ड, आधार, बैंक पासबुक, बच्चे का आधार, स्कूल प्रमाण पत्र और मार्कशीट की कॉपी तैयार रखें।",
+      "detail_en": "Keep copies of the labour card, Aadhaar, bank passbook, child's Aadhaar, school certificate and marksheet ready."
+    },
+    {
+      "key": "portal",
+      "title_hi": "UPLMIS पोर्टल पर आवेदन खोलें",
+      "title_en": "Open the application on UPLMIS",
+      "detail_hi": "UPLMIS पोर्टल पर श्रमिक पंजीकरण संख्या/आधार से लॉगिन करें और संत रविदास शिक्षा प्रोत्साहन योजना चुनें।",
+      "detail_en": "Log in to UPLMIS with the worker registration number/Aadhaar and select the Sant Ravidas Shiksha Protsahan Yojana."
+    },
+    {
+      "key": "upload",
+      "title_hi": "फॉर्म भरें और दस्तावेज़ अपलोड करें",
+      "title_en": "Fill the form and upload documents",
+      "detail_hi": "बच्चे की कक्षा, स्कूल और बैंक विवरण भरें। सभी दस्तावेज़ साफ फोटो/PDF में अपलोड करके आवेदन जमा करें।",
+      "detail_en": "Enter the child's class, school and bank details. Upload clear photos/PDFs of all documents and submit."
+    },
+    {
+      "key": "verify",
+      "title_hi": "स्कूल/संस्थान से सत्यापन कराएँ",
+      "title_en": "Get school/institution verification",
+      "detail_hi": "अगर पोर्टल या श्रम कार्यालय कहे, तो आवेदन की प्रिंट कॉपी स्कूल से सत्यापित कराएँ।",
+      "detail_en": "If the portal or labour office asks, get a printed copy of the application verified by the school."
+    },
+    {
+      "key": "track",
+      "title_hi": "आवेदन की स्थिति देखें और सहायता प्राप्त करें",
+      "title_en": "Track status and receive assistance",
+      "detail_hi": "UPLMIS पर आवेदन स्थिति देखें। स्वीकृति के बाद राशि सीधे बैंक खाते में आएगी।",
+      "detail_en": "Track the application on UPLMIS. After approval, the amount is credited directly to the bank account."
+    }
+  ],
+  "application_note_hi": "आवेदन UPLMIS पोर्टल या नज़दीकी CSC/श्रम कार्यालय से किया जा सकता है। अंतिम स्वीकृति विभाग द्वारा की जाती है; श्रमिक साथी स्वयं आवेदन जमा नहीं करता।",
+  "application_note_en": "Apply on UPLMIS or through a CSC/labour office. Final approval is by the department; Shramik Saathi does not submit applications on its own."
+}

@@ -1,0 +1,119 @@
+{
+  "id": "nirmaan_mrtyu_divyangta",
+  "name_hi": "निर्माण कामगार मृत्यु एवं दिव्यांगता सहायता योजना",
+  "name_en": "Nirmaan Kamgar Mrtyu Va Divyangta Sahayata Yojana",
+  "short_hi": "दुर्घटना में मृत्यु या दिव्यांगता पर परिवार को सहायता",
+  "short_en": "Family support for accidental death or disability",
+  "category": "security",
+  "icon": "shield",
+  "priority": 50,
+  "benefit_hi": "दुर्घटना में मृत्यु पर ₹5,25,000 तक (₹5 लाख सहायता + ₹25,000 अंतिम संस्कार), प्राकृतिक मृत्यु पर ₹2,25,000, कार्यस्थल पर मृत्यु पर ₹1,00,000। 26%–100% स्थायी दिव्यांगता पर ₹2 लाख से ₹4 लाख तक।",
+  "benefit_en": "Up to ₹5,25,000 for accidental death (₹5 lakh support + ₹25,000 funeral), ₹2,25,000 for natural death, ₹1,00,000 for death at the workplace, and ₹2–4 lakh for 26%–100% permanent disability.",
+  "description_hi": "UPBOCW में पंजीकृत श्रमिकों और उनके आश्रितों के लिए दुर्घटना, मृत्यु या स्थायी दिव्यांगता पर सहायता। आत्महत्या के मामलों में मृत्यु लाभ लागू नहीं होता।",
+  "description_en": "Support for registered UPBOCW workers and dependents in case of accident, death or permanent disability. Death benefit does not apply to suicide.",
+  "official_url": "https://www.uplmis.in/Guest/frm_CreateLogin.aspx?type=2",
+  "source_url": "https://www.myscheme.gov.in/schemes/nkmds",
+  "source_label": "myScheme, Government of India",
+  "last_verified": "2026-12-04",
+  "version": "1.0",
+  "eligibility": [
+    {
+      "id": "up_resident",
+      "field": "up_resident",
+      "op": "eq",
+      "value": true,
+      "label_hi": "उत्तर प्रदेश में निवास",
+      "label_en": "Residence in Uttar Pradesh",
+      "required": true
+    },
+    {
+      "id": "registered_active",
+      "field": "registered_active",
+      "op": "eq",
+      "value": true,
+      "label_hi": "UPBOCW श्रमिक कार्ड सक्रिय और अपडेटेड",
+      "label_en": "Active and updated UPBOCW labour card",
+      "required": true
+    },
+    {
+      "id": "days_90",
+      "field": "days_worked_12m",
+      "op": "gte",
+      "value": 90,
+      "label_hi": "पिछले 12 महीनों में 90 दिन निर्माण कार्य",
+      "label_en": "90 days of construction work in the last 12 months",
+      "required": true,
+      "format": "days"
+    },
+    {
+      "id": "death_disability_event",
+      "field": "death_disability_event",
+      "op": "eq",
+      "value": true,
+      "label_hi": "दुर्घटना/बीमारी से मृत्यु या स्थायी दिव्यांगता",
+      "label_en": "Death or permanent disability due to accident/illness",
+      "required": true,
+      "unknown_hint_hi": "क्या परिवार में किसी श्रमिक की दुर्घटना, मृत्यु या स्थायी दिव्यांगता हुई है?",
+      "unknown_hint_en": "Has a worker in the family suffered an accident, death or permanent disability?"
+    },
+    {
+      "id": "not_suicide",
+      "field": "not_suicide",
+      "op": "eq",
+      "value": true,
+      "label_hi": "मामला आत्महत्या का नहीं है",
+      "label_en": "The case is not suicide",
+      "required": true
+    }
+  ],
+  "required_documents": [
+    "labour_card",
+    "aadhaar",
+    "bank_passbook",
+    "death_certificate",
+    "disability_certificate",
+    "fir_police_report"
+  ],
+  "supporting_documents": [
+    "self_declaration"
+  ],
+  "application_steps": [
+    {
+      "key": "documents",
+      "title_hi": "घटना के कागज़ जुटाएँ",
+      "title_en": "Collect incident documents",
+      "detail_hi": "मृत्यु प्रमाण पत्र या दिव्यांगता प्रमाण पत्र, पुलिस रिपोर्ट/एफआईआर, अस्पताल के रिकॉर्ड, श्रमिक कार्ड, आधार और बैंक पासबुक रखें।",
+      "detail_en": "Keep the death or disability certificate, police report/FIR, hospital records, labour card, Aadhaar and bank passbook."
+    },
+    {
+      "key": "nominee",
+      "title_hi": "आश्रित/नामांकित व्यक्ति की पुष्टि कराएँ",
+      "title_en": "Confirm the dependent/nominee",
+      "detail_hi": "पति/पत्नी, बेटा (21 वर्ष से कम), बेटी या आश्रित माता-पिता में से नामांकित व्यक्ति के दस्तावेज़ तैयार रखें।",
+      "detail_en": "Prepare documents for the nominated dependent: spouse, son (under 21), daughter or dependent parents."
+    },
+    {
+      "key": "portal",
+      "title_hi": "UPLMIS पर आवेदन करें",
+      "title_en": "Apply on UPLMIS",
+      "detail_hi": "UPLMIS पोर्टल पर योजना चुनकर घटना, श्रमिक और आश्रित की जानकारी भरें।",
+      "detail_en": "Select the scheme on UPLMIS and enter the incident, worker and dependent details."
+    },
+    {
+      "key": "office",
+      "title_hi": "श्रम कार्यालय में सत्यापन",
+      "title_en": "Verification at the labour office",
+      "detail_hi": "जिला श्रम कार्यालय में मूल दस्तावेज़ दिखाकर सत्यापन कराएँ और आवेदन संख्या सुरक्षित रखें।",
+      "detail_en": "Show original documents for verification at the district labour office and keep the application number safe."
+    },
+    {
+      "key": "track",
+      "title_hi": "स्थिति देखें और सहायता प्राप्त करें",
+      "title_en": "Track status and receive support",
+      "detail_hi": "आवेदन की स्थिति UPLMIS/श्रम कार्यालय से देखें। स्वीकृति के बाद राशि आश्रित के खाते में आती है।",
+      "detail_en": "Track the application on UPLMIS/at the labour office. After approval, the amount is credited to the dependent's account."
+    }
+  ],
+  "application_note_hi": "मृत्यु या दिव्यांगता के समय श्रमिक का पंजीकरण सक्रिय होना चाहिए। आत्महत्या के मामलों में मृत्यु लाभ नहीं मिलता।",
+  "application_note_en": "The worker's registration must be active at the time of death/disability. Death benefit does not apply to suicide."
+}

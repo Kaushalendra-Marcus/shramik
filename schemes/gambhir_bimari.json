@@ -1,0 +1,125 @@
+{
+  "id": "gambhir_bimari",
+  "name_hi": "गंभीर बीमारी सहायता योजना",
+  "name_en": "Gambhir Bimari Sahayata Yojana",
+  "short_hi": "गंभीर बीमारी के इलाज में वित्तीय सहायता",
+  "short_en": "Financial support for serious illness treatment",
+  "category": "health",
+  "icon": "stethoscope",
+  "priority": 30,
+  "benefit_hi": "आयुष्मान भारत/मुख्यमंत्री जन आरोग्य योजना के बराबर राशि की प्रतिपूर्ति। इलाज से पहले अस्पताल के अनुमान पर अग्रिम भुगतान भी संभव। कोई अधिकतम सीमा तय नहीं।",
+  "benefit_en": "Reimbursement equivalent to the Ayushman Bharat/Mukhyamantri Jan Arogya benefit. Advance payment against a hospital estimate is possible. No fixed maximum amount.",
+  "description_hi": "UPBOCW में पंजीकृत उन श्रमिकों के लिए जो आयुष्मान भारत/मुख्यमंत्री जन आरोग्य योजना में शामिल नहीं हैं। सरकारी, स्वायत्त या SACHIS/आयुष्मान सूचीबद्ध अस्पताल में गंभीर बीमारी के इलाज पर सहायता।",
+  "description_en": "For UPBOCW-registered workers not covered by Ayushman Bharat/Mukhyamantri Jan Arogya. Support for serious illness treatment at government, autonomous or SACHIS/Ayushman-empanelled hospitals.",
+  "official_url": "https://www.uplmis.in/Guest/frm_CreateLogin.aspx?type=2",
+  "source_url": "https://web.umang.gov.in/landing/scheme/detail/gbsy.html",
+  "source_label": "UMANG, Government of India",
+  "last_verified": "2026-12-04",
+  "version": "1.0",
+  "eligibility": [
+    {
+      "id": "up_resident",
+      "field": "up_resident",
+      "op": "eq",
+      "value": true,
+      "label_hi": "उत्तर प्रदेश में निवास",
+      "label_en": "Residence in Uttar Pradesh",
+      "required": true
+    },
+    {
+      "id": "registered_active",
+      "field": "registered_active",
+      "op": "eq",
+      "value": true,
+      "label_hi": "UPBOCW श्रमिक कार्ड सक्रिय और अपडेटेड",
+      "label_en": "Active and updated UPBOCW labour card",
+      "required": true
+    },
+    {
+      "id": "days_90",
+      "field": "days_worked_12m",
+      "op": "gte",
+      "value": 90,
+      "label_hi": "पिछले 12 महीनों में 90 दिन निर्माण कार्य",
+      "label_en": "90 days of construction work in the last 12 months",
+      "required": true,
+      "format": "days"
+    },
+    {
+      "id": "medical_treatment",
+      "field": "medical_treatment",
+      "op": "eq",
+      "value": true,
+      "label_hi": "गंभीर बीमारी का इलाज चल रहा है या हुआ है",
+      "label_en": "Serious illness treatment is ongoing or has taken place",
+      "required": true,
+      "unknown_hint_hi": "क्या परिवार में किसी का गंभीर बीमारी का इलाज चल रहा है?",
+      "unknown_hint_en": "Is someone in the family being treated for a serious illness?"
+    },
+    {
+      "id": "not_ayushman",
+      "field": "ayushman_covered",
+      "op": "eq",
+      "value": false,
+      "label_hi": "आयुष्मान/मुख्यमंत्री जन आरोग्य योजना में शामिल नहीं",
+      "label_en": "Not already covered by Ayushman/Mukhyamantri Jan Arogya",
+      "required": true,
+      "unknown_hint_hi": "क्या आपके पास आयुष्मान कार्ड है?",
+      "unknown_hint_en": "Do you have an Ayushman card?"
+    },
+    {
+      "id": "hospital_empanelled",
+      "field": "hospital_empanelled",
+      "op": "eq",
+      "value": true,
+      "label_hi": "सरकारी/सूचीबद्ध अस्पताल में इलाज",
+      "label_en": "Treatment at a government/empanelled hospital",
+      "required": true,
+      "unknown_hint_hi": "इलाज सरकारी या आयुष्मान सूचीबद्ध अस्पताल में हो रहा है?",
+      "unknown_hint_en": "Is the treatment at a government or Ayushman-empanelled hospital?"
+    }
+  ],
+  "required_documents": [
+    "labour_card",
+    "aadhaar",
+    "bank_passbook",
+    "medical_certificate",
+    "hospital_estimate",
+    "hospital_bill"
+  ],
+  "supporting_documents": [
+    "self_declaration"
+  ],
+  "application_steps": [
+    {
+      "key": "documents",
+      "title_hi": "इलाज के कागज़ जुटाएँ",
+      "title_en": "Collect treatment documents",
+      "detail_hi": "डॉक्टर का प्रमाण पत्र, अस्पताल का अनुमान, बिल, श्रमिक कार्ड, आधार और बैंक पासबुक तैयार रखें।",
+      "detail_en": "Keep the doctor's certificate, hospital estimate, bills, labour card, Aadhaar and bank passbook ready."
+    },
+    {
+      "key": "hospital",
+      "title_hi": "अस्पताल/श्रम कार्यालय से संपर्क करें",
+      "title_en": "Contact the hospital/labour office",
+      "detail_hi": "सरकारी या सूचीबद्ध अस्पताल के मेडिकल सोशल वर्कर/श्रम कार्यालय से योजना की प्रक्रिया की पुष्टि करें।",
+      "detail_en": "Confirm the process with the medical social worker at the government/empanelled hospital or the labour office."
+    },
+    {
+      "key": "portal",
+      "title_hi": "UPLMIS पर आवेदन करें",
+      "title_en": "Apply on UPLMIS",
+      "detail_hi": "UPLMIS पोर्टल पर गंभीर बीमारी सहायता योजना चुनकर मरीज़ और इलाज की जानकारी भरें।",
+      "detail_en": "Select Gambhir Bimari Sahayata on UPLMIS and enter the patient and treatment details."
+    },
+    {
+      "key": "track",
+      "title_hi": "स्थिति देखें और भुगतान प्राप्त करें",
+      "title_en": "Track and receive payment",
+      "detail_hi": "आवेदन की स्थिति देखें; स्वीकृति के बाद राशि बैंक खाते या अस्पताल को दी जाती है।",
+      "detail_en": "Track the application; after approval, payment is made to the bank account or hospital."
+    }
+  ],
+  "application_note_hi": "आयुष्मान/मुख्यमंत्री जन आरोग्य योजना का लाभ पहले ले चुके लोग इस योजना के लिए पात्र नहीं हैं। इलाज से पहले श्रम कार्यालय से अग्रिम भुगतान की प्रक्रिया पूछें।",
+  "application_note_en": "People who have already received Ayushman/Mukhyamantri Jan Arogya benefits are not eligible. Ask the labour office about advance payment before treatment starts."
+}

@@ -1,0 +1,135 @@
+{
+  "id": "matritva_shishu",
+  "name_hi": "मातृत्व, शिशु एवं बालिका मदद योजना",
+  "name_en": "Matritva, Shishu Evam Baalika Madad Yojana",
+  "short_hi": "माँ और बच्चे के लिए मातृत्व एवं बालिका सहायता",
+  "short_en": "Maternity and girl-child support for workers' families",
+  "category": "family",
+  "icon": "baby",
+  "priority": 40,
+  "benefit_hi": "संस्थागत प्रसव पर तीन महीने की न्यूनतम मजदूरी और ₹1,000 मेडिकल बोनस (पहले दो प्रसव); बेटे पर ₹20,000 और बेटी पर ₹25,000 तक बाल सहायता; बालिका के लिए अलग सावधि जमा और पोषण सहायता।",
+  "benefit_en": "Three months' minimum wage plus a ₹1,000 medical bonus for institutional delivery (first two births); child support up to ₹20,000 for a boy and ₹25,000 for a girl; separate fixed deposits for girls and nutrition support.",
+  "description_hi": "UPBOCW में पंजीकृत महिला श्रमिकों और पुरुष श्रमिकों की पत्नियों के लिए मातृत्व, शिशु और बालिका सहायता। प्रसव अस्पताल/आँगनवाड़ी में हो और लाभ पहले दो बच्चों तक सीमित है।",
+  "description_en": "Maternity, infant and girl-child support for registered women workers and wives of registered male workers. Delivery should be institutional, and benefits are limited to the first two children.",
+  "official_url": "https://upbocw.in/",
+  "source_url": "https://timesofindia.indiatimes.com/city/lucknow/matritva-shishu-evam-baalika-madad-yojana-what-it-means-for-women-and-children-in-uttar-pradesh/articleshow/132048840.cms",
+  "source_label": "UPBOCW scheme coverage (TOI, 28 Jun 2026)",
+  "last_verified": "2026-12-04",
+  "version": "1.0",
+  "eligibility": [
+    {
+      "id": "up_resident",
+      "field": "up_resident",
+      "op": "eq",
+      "value": true,
+      "label_hi": "उत्तर प्रदेश में निवास",
+      "label_en": "Residence in Uttar Pradesh",
+      "required": true
+    },
+    {
+      "id": "registered_active",
+      "field": "registered_active",
+      "op": "eq",
+      "value": true,
+      "label_hi": "UPBOCW श्रमिक कार्ड सक्रिय और अपडेटेड",
+      "label_en": "Active and updated UPBOCW labour card",
+      "required": true
+    },
+    {
+      "id": "days_90",
+      "field": "days_worked_12m",
+      "op": "gte",
+      "value": 90,
+      "label_hi": "पिछले 12 महीनों में 90 दिन निर्माण कार्य",
+      "label_en": "90 days of construction work in the last 12 months",
+      "required": true,
+      "format": "days"
+    },
+    {
+      "id": "mother_age",
+      "field": "mother_age",
+      "op": "gte",
+      "value": 18,
+      "label_hi": "माँ की आयु 18 वर्ष या अधिक",
+      "label_en": "Mother is 18 years or older",
+      "required": true,
+      "format": "age"
+    },
+    {
+      "id": "recent_childbirth",
+      "field": "recent_childbirth",
+      "op": "eq",
+      "value": true,
+      "label_hi": "हाल में बच्चे का जन्म/प्रसव",
+      "label_en": "A recent childbirth/delivery",
+      "required": true,
+      "unknown_hint_hi": "क्या परिवार में हाल में किसी बच्चे का जन्म हुआ है?",
+      "unknown_hint_en": "Has a child been born in the family recently?"
+    },
+    {
+      "id": "institutional_delivery",
+      "field": "institutional_delivery",
+      "op": "eq",
+      "value": true,
+      "label_hi": "अस्पताल/आँगनवाड़ी में संस्थागत प्रसव",
+      "label_en": "Institutional delivery at a hospital/Anganwadi",
+      "required": true,
+      "unknown_hint_hi": "प्रसव अस्पताल या आँगनवाड़ी में हुआ था?",
+      "unknown_hint_en": "Was the delivery at a hospital or Anganwadi?"
+    },
+    {
+      "id": "birth_order",
+      "field": "birth_order",
+      "op": "lte",
+      "value": 2,
+      "label_hi": "पहला या दूसरा बच्चा",
+      "label_en": "First or second child",
+      "required": true,
+      "unknown_hint_hi": "यह पहला या दूसरा बच्चा है?",
+      "unknown_hint_en": "Is this the first or second child?"
+    }
+  ],
+  "required_documents": [
+    "labour_card",
+    "aadhaar",
+    "bank_passbook",
+    "discharge_summary",
+    "birth_certificate",
+    "maternal_card"
+  ],
+  "supporting_documents": [
+    "self_declaration"
+  ],
+  "application_steps": [
+    {
+      "key": "documents",
+      "title_hi": "प्रसव के कागज़ तैयार करें",
+      "title_en": "Prepare delivery documents",
+      "detail_hi": "डिस्चार्ज समरी, बच्चे का जन्म प्रमाण/जन्म रिपोर्ट, माँ-बच्चे का टीकाकरण कार्ड, श्रमिक कार्ड, आधार और बैंक पासबुक रखें।",
+      "detail_en": "Keep the discharge summary, child's birth certificate/report, mother-child immunisation card, labour card, Aadhaar and bank passbook."
+    },
+    {
+      "key": "anganwadi",
+      "title_hi": "आँगनवाड़ी/अस्पताल से पुष्टि कराएँ",
+      "title_en": "Get confirmation from Anganwadi/hospital",
+      "detail_hi": "आँगनवाड़ी कार्यकर्ता या अस्पताल से प्रसव और टीकाकरण की प्रविष्टि कराएँ।",
+      "detail_en": "Get the delivery and immunisation entry confirmed by the Anganwadi worker or hospital."
+    },
+    {
+      "key": "portal",
+      "title_hi": "UPLMIS/श्रम कार्यालय पर आवेदन करें",
+      "title_en": "Apply on UPLMIS/labour office",
+      "detail_hi": "UPLMIS पोर्टल या नज़दीकी श्रम कार्यालय/आँगनवाड़ी से मातृत्व सहायता का फॉर्म भरें।",
+      "detail_en": "Fill the maternity assistance form on UPLMIS or at the nearest labour office/Anganwadi."
+    },
+    {
+      "key": "track",
+      "title_hi": "स्थिति देखें और लाभ प्राप्त करें",
+      "title_en": "Track status and receive benefits",
+      "detail_hi": "आवेदन की स्थिति देखें। स्वीकृति के बाद मातृत्व और बालिका सहायता अलग-अलग किस्तों में आ सकती है।",
+      "detail_en": "Track the application. After approval, maternity and girl-child benefits may arrive in separate instalments."
+    }
+  ],
+  "application_note_hi": "यह जानकारी UPBOCW की सार्वजनिक योजना जानकारी पर आधारित है। राशि और शर्तें समय-समय पर बदल सकती हैं; अंतिम पुष्टि श्रम कार्यालय/आँगनवाड़ी से करें।",
+  "application_note_en": "This is based on public UPBOCW scheme information. Amounts and conditions can change; confirm final details with the labour office/Anganwadi."
+}
