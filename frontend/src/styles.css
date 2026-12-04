@@ -4,14 +4,14 @@
 
 @font-face {
   font-family: "Shramik Devanagari";
-  src: url("/static/assets/fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
+  src: url("./assets/fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Shramik Devanagari";
-  src: url("/static/assets/fonts/NotoSansDevanagari-Bold.ttf") format("truetype");
+  src: url("./assets/fonts/NotoSansDevanagari-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -104,7 +104,8 @@ svg { fill: currentColor; }
   padding: 0 26px;
   background: rgba(252, 250, 245, 0.88);
   border-bottom: 1px solid rgba(213, 221, 213, 0.75);
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: var(--header-blur, blur(18px));
+  backdrop-filter: var(--header-blur, blur(18px));
 }
 
 .brand {
@@ -931,9 +932,9 @@ svg { fill: currentColor; }
 @media (max-width: 760px) {
   :root { --header-h: 62px; }
   .app-header {
+    --header-blur: none;
     padding: 0 14px; gap: 10px;
     background: rgba(252, 250, 245, 0.98);
-    backdrop-filter: none; -webkit-backdrop-filter: none;
   }
   .brand-mark { width: 36px; height: 36px; border-radius: 11px; font-size: 18px; }
   .brand-name { font-size: 15px; }

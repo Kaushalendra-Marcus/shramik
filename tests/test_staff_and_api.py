@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from tests.conftest import STAFF_HEADERS
 
 RAM = "ram-singh-demo"
@@ -135,11 +137,16 @@ def test_spa_and_static_assets(client):
     index = client.get("/")
     assert index.status_code == 200
     assert "श्रमिक साथी AI" in index.text
-    assert "/static/js/app.js" in index.text
 
-    assert client.get("/static/css/styles.css").status_code == 200
-    assert client.get("/static/js/app.js").status_code == 200
-    assert client.get("/static/assets/favicon.svg").status_code == 200
+    # Vite emits hashed asset names; follow whatever the built shell references.
+    script = re.search(r'src="(/static/assets/[^"]+\.js)"', index.text)
+    stylesheet = re.search(r'href="(/static/assets/[^"]+\.css)"', index.text)
+    assert script, index.text
+    assert stylesheet, index.text
+    assert client.get(script.group(1)).status_code == 200
+    assert client.get(stylesheet.group(1)).status_code == 200
+
+    assert client.get("/static/favicon.svg").status_code == 200
     assert client.get("/static/manifest.webmanifest").status_code == 200
 
     # Unknown frontend paths fall back to the SPA shell.

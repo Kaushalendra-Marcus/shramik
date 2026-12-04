@@ -10,3 +10,5 @@ data/
 *.sqlite3
 .DS_Store
 project-info/
+frontend/node_modules/
+frontend/.vite/

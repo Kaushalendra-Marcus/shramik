@@ -33,16 +33,35 @@ The deterministic path works without any API key. The optional LLM layer only en
 
 ## Quick start
 
-Requirements: Python 3.11+ (tested on 3.14), and `pip`.
+Requirements: Python 3.11+ (tested on 3.14), and Node.js 20.19+ for the frontend build.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+
+cd frontend
+npm ci
+npm run build
+cd ..
+
 uvicorn backend.main:app --reload
 ```
 
-Open **http://127.0.0.1:8000**.
+Open **http://127.0.0.1:8000**. The repository includes the built `static/` bundle; run `make frontend` (or `npm run build` inside `frontend/`) again whenever frontend code changes.
+
+For frontend development, run FastAPI and Vite side by side. Vite proxies `/api` to the backend:
+
+```bash
+# terminal 1
+uvicorn backend.main:app --reload
+
+# terminal 2
+cd frontend
+npm run dev
+```
+
+Open **http://127.0.0.1:5173** for hot reload.
 
 On first start the app creates `data/shramik.db`, seeds four synthetic workers, and opens on **Ram Singh**, a returning worker with an unfinished education-scheme application.
 
@@ -89,7 +108,7 @@ docker run --rm -p 8000:8000 -v "$PWD/data:/app/data" shramik-saathi
 ## Architecture
 
 ```text
-Browser SPA (vanilla HTML/CSS/JS)
+Browser SPA (React 19 + Vite)
   ├── chat + rich blocks        ├── scheme library
   ├── document upload           ├── application tracker
   └── staff console             └── browser voice
@@ -287,7 +306,8 @@ backend/
   services/         eligibility, documents, applications, memory, schemes, seed, OCR
   main.py           FastAPI app, lifespan seed, static/SPA serving
 schemes/            six versioned scheme JSONs + documents.json
-static/             SPA HTML/CSS/JS, bundled Noto Devanagari fonts, manifest
+frontend/           React + Vite source: components, context, styles, fonts
+static/             production build emitted by Vite and served by FastAPI
 tests/              pytest suite
 data/               SQLite database and uploads (created at runtime)
 ```
@@ -321,4 +341,4 @@ data/               SQLite database and uploads (created at runtime)
 
 ## Credits
 
-Built as a working prototype for the Shramik Saathi AI brief. Scheme information is attributed to the sources stored in [`schemes/`](schemes/); fonts are Noto Sans Devanagari (SIL Open Font License) bundled under `static/assets/fonts/`.
+Built as a working prototype for the Shramik Saathi AI brief. Scheme information is attributed to the sources stored in [`schemes/`](schemes/); fonts are Noto Sans Devanagari (SIL Open Font License) bundled under `frontend/src/assets/fonts/`.

@@ -1,4 +1,4 @@
-.PHONY: help venv install run test reset docker-up docker-down clean
+.PHONY: help venv install frontend run test reset docker-up docker-down clean
 
 PYTHON ?= .venv/bin/python
 PIP ?= .venv/bin/pip
@@ -7,7 +7,8 @@ HOST ?= 127.0.0.1
 PORT ?= 8000
 
 help:
-	@echo "make install      create .venv and install dependencies"
+	@echo "make install      create .venv and install Python dependencies"
+	@echo "make frontend     install frontend dependencies and build static/"
 	@echo "make run          run the app with reload on $(HOST):$(PORT)"
 	@echo "make test         run the pytest suite"
 	@echo "make reset        reset seeded demo data (app must be running)"
@@ -20,6 +21,10 @@ venv:
 
 install: venv
 	$(PIP) install -r requirements.txt
+
+frontend:
+	cd frontend && npm ci
+	cd frontend && npm run build
 
 run:
 	$(UVICORN) backend.main:app --reload --host $(HOST) --port $(PORT)
@@ -37,5 +42,5 @@ docker-down:
 	docker compose down
 
 clean:
-	rm -rf .venv __pycache__ .pytest_cache data
+	rm -rf .venv __pycache__ .pytest_cache data frontend/node_modules frontend/.vite
 	find backend tests -type d -name __pycache__ -prune -exec rm -rf {} +
