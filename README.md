@@ -118,7 +118,7 @@ SQLAlchemy → SQLite (default) or PostgreSQL
   Worker, Document, Application, Message, CaseNote
 ```
 
-The supplied concept diagrams are kept at [`architecture.png`](architecture.png) and [`flowchart.png`](flowchart.png). The running system follows the same split: conversation and explanation on top, deterministic policy checks in the middle, versioned scheme data and relational memory at the bottom.
+The running system follows the supplied concept split: conversation and explanation on top, deterministic policy checks in the middle, versioned scheme data and relational memory at the bottom.
 
 ### Why the eligibility engine is deterministic
 
@@ -290,8 +290,6 @@ schemes/            six versioned scheme JSONs + documents.json
 static/             SPA HTML/CSS/JS, bundled Noto Devanagari fonts, manifest
 tests/              pytest suite
 data/               SQLite database and uploads (created at runtime)
-architecture.png    supplied concept architecture
-flowchart.png       supplied flow
 ```
 
 ---
