@@ -25,6 +25,8 @@ APP_TAGLINE = "आपका AI कल्याण सहायक"
 APP_VERSION = "1.0.0"
 
 STAFF_KEY = os.getenv("SHRAMIK_STAFF_KEY", "demo-staff")
+# Optional release-manifest guard. When set, startup requires this revision.
+EXPECTED_DB_REVISION = os.getenv("SHRAMIK_EXPECTED_DB_REVISION", "")
 # Browser origins allowed to call the API from another site. The default allows
 # the split Vercel frontend; set this to a comma-separated allowlist to tighten.
 CORS_ORIGINS = [

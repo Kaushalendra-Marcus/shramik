@@ -22,12 +22,14 @@ import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 from backend.main import app  # noqa: E402
+from backend.migrations import upgrade_database  # noqa: E402
 
 STAFF_HEADERS = {"X-Staff-Key": "test-staff"}
 
 
 @pytest.fixture(scope="session")
 def client():
+    upgrade_database()
     with TestClient(app) as test_client:
         yield test_client
 

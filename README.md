@@ -45,6 +45,7 @@ npm ci
 npm run build
 cd ..
 
+.venv/bin/python -m backend.cli migrate
 uvicorn backend.main:app --reload
 ```
 
@@ -63,7 +64,7 @@ npm run dev
 
 Open **http://127.0.0.1:5173** for hot reload.
 
-On first start the app creates `data/shramik.db`, seeds four synthetic workers, and opens on **Ram Singh**, a returning worker with an unfinished education-scheme application.
+On first start the app creates `data/shramik.db`, seeds four synthetic workers, and opens on **Ram Singh**, a returning worker with an unfinished education-scheme application. Schema changes are managed by Alembic; `make run` and the Docker entrypoint apply migrations before uvicorn starts, and application startup fails fast if the database is behind. See [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md).
 
 Useful demo controls:
 
@@ -308,9 +309,10 @@ The suite uses a throwaway SQLite database and covers:
 - returning-worker recap, “received” and “not received” document paths, onboarding, language switch;
 - uploads, status changes, application sync, staff auth, relevant-document filtering, verification, rejection, notes, advance and demo reset;
 - WhatsApp verification, HMAC signature rejection, simulator, webhook processing and block rendering;
-- SPA/static serving and public API smoke tests.
+- SPA/static serving and public API smoke tests;
+- Alembic adoption of a legacy demo database without data loss and a fail-fast check for an unmanaged schema.
 
-Latest run: **32 passed**.
+Latest run: **34 passed**.
 
 ---
 
@@ -323,6 +325,7 @@ backend/
   services/         eligibility, documents, applications, memory, schemes, seed, OCR
   main.py           FastAPI app, lifespan seed, static/SPA serving
 schemes/            six versioned scheme JSONs + documents.json
+alembic/            migration environment and baseline schema
 frontend/           React + Vite source: components, context, styles, fonts
 static/             production build emitted by Vite and served by FastAPI
 tests/              pytest suite

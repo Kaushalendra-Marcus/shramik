@@ -11,9 +11,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.config import APP_NAME, APP_TAGLINE, APP_VERSION, CORS_ORIGINS, STATIC_DIR
-from backend.database import SessionLocal, init_db
+from backend.migrations import assert_database_current
 from backend.routers import chat, demo, schemes, staff, whatsapp, workers
-from backend.services import seed
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -21,10 +20,8 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    init_db()
-    with SessionLocal() as db:
-        seed.seed(db)
-    logger.info("Shramik Saathi AI ready")
+    revision = assert_database_current()
+    logger.info("Shramik Saathi AI ready (database %s)", revision)
     yield
 
 

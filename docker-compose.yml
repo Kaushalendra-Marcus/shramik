@@ -6,6 +6,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg2://shramik:shramik@db:5432/shramik
       SHRAMIK_DATA_DIR: /app/data
+      SHRAMIK_SEED_ON_START: ${SHRAMIK_SEED_ON_START:-true}
       SHRAMIK_STAFF_KEY: ${SHRAMIK_STAFF_KEY:-demo-staff}
       RETURNING_WORKER_HOURS: ${RETURNING_WORKER_HOURS:-12}
       MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-10485760}
