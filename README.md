@@ -86,6 +86,22 @@ docker build -t shramik-saathi .
 docker run --rm -p 8000:8000 -v "$PWD/data:/app/data" shramik-saathi
 ```
 
+### Render + Vercel
+
+The public demo is split into a Vercel frontend and a Render backend:
+
+| Part | URL / setting |
+| --- | --- |
+| Frontend | https://shramik-ai.vercel.app |
+| Backend API | https://shramik-saathi-api.onrender.com (`/docs`, `/api/health`) |
+| Vercel project | root directory `frontend`, build `npm run build`, output `dist` |
+| Vercel env | `VITE_API_BASE=https://shramik-saathi-api.onrender.com/api` |
+| Render service | Docker runtime, repo root, `Dockerfile`, branch `main`, free plan, Singapore |
+
+The Vercel build uses `base: "/"` and emits `frontend/dist`; local and Docker builds keep the existing `/static/` base and `static/` output. The browser calls the Render API directly, so the backend allows the Vercel origin through `CORS_ORIGINS` (default `*` for the demo; set an explicit allowlist for production).
+
+The Render free web service uses an ephemeral filesystem. The seeded demo and uploads reset whenever the service restarts or redeploys. Attach a persistent disk at `/app/data` or point `DATABASE_URL` at managed PostgreSQL before treating the deployment as durable.
+
 ---
 
 ## Demo script (about 5 minutes)
@@ -261,6 +277,7 @@ Copy [`.env.example`](.env.example) to `.env` or export variables directly. Ever
 | `DATABASE_URL` | SQLite in `data/` | SQLAlchemy URL; PostgreSQL supported |
 | `SHRAMIK_DATA_DIR` | `./data` | Uploads and default SQLite location |
 | `SHRAMIK_STAFF_KEY` | `demo-staff` | Staff console key |
+| `CORS_ORIGINS` | `*` | Comma-separated browser origins allowed to call the split frontend |
 | `RETURNING_WORKER_HOURS` | `12` | Inactivity threshold for a returning-worker recap |
 | `MAX_UPLOAD_BYTES` | `10485760` | Upload limit (10 MB) |
 | `VOICE_ENABLED` | `true` | Enables the browser voice controls |
