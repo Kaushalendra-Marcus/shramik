@@ -121,5 +121,6 @@
     }
   ],
   "application_note_hi": "आयुष्मान/मुख्यमंत्री जन आरोग्य योजना का लाभ पहले ले चुके लोग इस योजना के लिए पात्र नहीं हैं। इलाज से पहले श्रम कार्यालय से अग्रिम भुगतान की प्रक्रिया पूछें।",
-  "application_note_en": "People who have already received Ayushman/Mukhyamantri Jan Arogya benefits are not eligible. Ask the labour office about advance payment before treatment starts."
+  "application_note_en": "People who have already received Ayushman/Mukhyamantri Jan Arogya benefits are not eligible. Ask the labour office about advance payment before treatment starts.",
+  "pack_template_version": "1.0"
 }

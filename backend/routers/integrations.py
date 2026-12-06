@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
@@ -29,6 +30,13 @@ class SubmissionRequest(BaseModel):
     confirmed: bool = False
     consent: bool = False
     simulate: Literal["failure", "validation"] | None = None
+
+
+class PackRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    confirmed: bool = False
+    language: Literal["hi", "en"] | None = None
 
 
 def _worker(db: Session, worker_id: str) -> Worker:
@@ -63,6 +71,7 @@ def application_manual_pack(
     worker_id: str,
     scheme_id: str,
     request: Request,
+    language: Literal["hi", "en"] | None = None,
     db: Session = Depends(get_db),
 ):
     worker = _worker(db, worker_id)
@@ -70,7 +79,66 @@ def application_manual_pack(
     scheme = store.get(scheme_id)
     if scheme is None:
         raise HTTPException(status_code=404, detail="scheme not found")
-    return integrations.manual_pack(worker, scheme)
+    return integrations.manual_pack(worker, scheme, language)
+
+
+@router.post("/workers/{worker_id}/applications/{scheme_id}/packs")
+def create_application_pack(
+    worker_id: str,
+    scheme_id: str,
+    payload: PackRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    worker = _worker(db, worker_id)
+    session = auth.authorize_worker_id(request, db, worker.id)
+    scheme = store.get(scheme_id)
+    if scheme is None:
+        raise HTTPException(status_code=404, detail="scheme not found")
+    return integrations.generate_pack(
+        db,
+        worker,
+        scheme,
+        confirmed=payload.confirmed,
+        language=payload.language,
+        actor_id=session.worker_id if session else worker.id,
+        request_id=getattr(request.state, "request_id", None),
+    )
+
+
+@router.get("/workers/{worker_id}/packs")
+def list_application_packs(
+    worker_id: str,
+    request: Request,
+    scheme_id: str | None = Query(default=None, min_length=1, max_length=80),
+    db: Session = Depends(get_db),
+):
+    worker = _worker(db, worker_id)
+    auth.authorize_worker_id(request, db, worker.id)
+    rows = integrations.packs_for_worker(db, worker.id, scheme_id=scheme_id)
+    return {"packs": rows, "count": len(rows)}
+
+
+@router.get("/workers/{worker_id}/packs/{pack_id}")
+def download_application_pack(
+    worker_id: str,
+    pack_id: str,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    worker = _worker(db, worker_id)
+    auth.authorize_worker_id(request, db, worker.id)
+    row = integrations.get_pack(db, worker, pack_id)
+    payload = integrations.pack_view(row)
+    filename = f"shramik-saathi-{row.scheme_id}-v{row.version}.json"
+    return JSONResponse(
+        payload,
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
 
 @router.post("/workers/{worker_id}/applications/{scheme_id}/submissions")

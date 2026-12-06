@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any, Callable, Mapping
 
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.config import (
@@ -37,7 +37,7 @@ from backend.config import (
     INTEGRATION_SCOPES,
     INTEGRATIONS_DIR,
 )
-from backend.models import ApplicationSubmission, Worker, utcnow
+from backend.models import ApplicationPack, ApplicationSubmission, Worker, utcnow
 from backend.services import adapters, audit, consent
 from backend.services import applications as apps
 from backend.services import documents as docs
@@ -729,6 +729,7 @@ def preflight(worker: Worker, scheme: dict[str, Any]) -> dict[str, Any]:
         ("name", "नाम", "name"),
         ("district", "जिला", "district"),
         ("age", "आयु", "age"),
+        ("labour_card_no", "श्रमिक कार्ड संख्या", "labour card number"),
     ):
         if getattr(worker, field, None) in (None, ""):
             issues.append(
@@ -830,36 +831,76 @@ def _mask_phone(phone: str | None) -> str | None:
     return f"******{digits[-4:]}" if len(digits) >= 4 else None
 
 
-def manual_pack(worker: Worker, scheme: dict[str, Any]) -> dict[str, Any]:
-    checks = preflight(worker, scheme)
-    fields = [
-        {"key": "name", "label_hi": "नाम", "label_en": "Name", "value": worker.name},
-        {"key": "district", "label_hi": "जिला", "label_en": "District", "value": worker.district},
-        {"key": "age", "label_hi": "आयु", "label_en": "Age", "value": worker.age},
-        {"key": "gender", "label_hi": "लिंग", "label_en": "Gender", "value": worker.gender},
+def _pack_fields(worker: Worker) -> list[dict[str, Any]]:
+    return [
+        {
+            "key": "name",
+            "label_hi": "नाम",
+            "label_en": "Name",
+            "value": worker.name,
+            "required": True,
+        },
+        {
+            "key": "district",
+            "label_hi": "जिला",
+            "label_en": "District",
+            "value": worker.district,
+            "required": True,
+        },
+        {
+            "key": "age",
+            "label_hi": "आयु",
+            "label_en": "Age",
+            "value": worker.age,
+            "required": True,
+        },
+        {
+            "key": "gender",
+            "label_hi": "लिंग",
+            "label_en": "Gender",
+            "value": worker.gender,
+            "required": False,
+        },
         {
             "key": "labour_card_no",
             "label_hi": "श्रमिक कार्ड संख्या",
             "label_en": "Labour card number",
             "value": worker.labour_card_no,
+            "required": True,
         },
         {
             "key": "phone",
             "label_hi": "मोबाइल (अंतिम 4)",
             "label_en": "Mobile (last 4)",
             "value": _mask_phone(worker.phone),
+            "required": False,
         },
     ]
-    checklist = docs.checklist_for_scheme(worker, scheme, worker.language or "hi")
+
+
+def manual_pack(
+    worker: Worker,
+    scheme: dict[str, Any],
+    language: str | None = None,
+) -> dict[str, Any]:
+    """Preview the pack without persisting it or issuing a version."""
+
+    lang = language or worker.language or "hi"
+    checks = preflight(worker, scheme)
+    fields = _pack_fields(worker)
+    checklist = docs.checklist_for_scheme(worker, scheme, lang)
     payload = {
         "scheme_id": scheme["id"],
         "scheme_version": scheme.get("version", "1.0"),
+        "template_version": scheme.get("pack_template_version", "1.0"),
+        "language": lang,
         "fields": fields,
         "checklist": checklist,
         "missing_documents": docs.missing_documents(worker, scheme),
         "preflight": checks,
         "steps": scheme.get("application_steps", []),
         "official_url": scheme.get("official_url"),
+        "source_url": scheme.get("source_url"),
         "source_label": scheme.get("source_label"),
         "instructions_hi": (
             "यह पैक केवल तैयारी के लिए है। श्रमिक साथी सरकारी फॉर्म जमा नहीं करता। "
@@ -875,9 +916,164 @@ def manual_pack(worker: Worker, scheme: dict[str, Any]) -> dict[str, Any]:
         "pack_version": "1.0",
     }
     payload["input_hash"] = _stable_hash(
-        {field["key"]: field["value"] for field in fields}
+        {
+            "scheme_id": scheme["id"],
+            "scheme_version": payload["scheme_version"],
+            "fields": {field["key"]: field["value"] for field in fields},
+        }
     )
     return payload
+
+
+def pack_summary(row: ApplicationPack) -> dict[str, Any]:
+    payload = row.payload or {}
+    return {
+        "pack_id": row.id,
+        "version": row.version,
+        "scheme_id": row.scheme_id,
+        "scheme_version": row.scheme_version,
+        "template_version": row.template_version,
+        "language": row.language,
+        "input_hash": row.input_hash,
+        "generated_at": row.created_at.isoformat(timespec="seconds") + "Z",
+        "missing_documents": payload.get("missing_documents", []),
+        "field_count": len(payload.get("fields", [])),
+        "can_submit": False,
+    }
+
+
+def pack_view(row: ApplicationPack) -> dict[str, Any]:
+    payload = dict(row.payload or {})
+    payload.update(
+        {
+            "pack_id": row.id,
+            "version": row.version,
+            "scheme_id": row.scheme_id,
+            "scheme_version": row.scheme_version,
+            "template_version": row.template_version,
+            "language": row.language,
+            "input_hash": row.input_hash,
+            "generated_at": row.created_at.isoformat(timespec="seconds") + "Z",
+            "can_submit": False,
+        }
+    )
+    return payload
+
+
+def generate_pack(
+    db: Session,
+    worker: Worker,
+    scheme: dict[str, Any],
+    *,
+    confirmed: bool,
+    language: str | None = None,
+    actor_id: str | None = None,
+    request_id: str | None = None,
+) -> dict[str, Any]:
+    """Persist an immutable pack version after explicit human confirmation."""
+
+    if not confirmed:
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "code": "HUMAN_CONFIRMATION_REQUIRED",
+                "message": "Confirm every field before generating the application pack.",
+                "fallback_hi": "जानकारी जाँचें और स्पष्ट पुष्टि के बाद पैक बनाएँ।",
+                "fallback_en": "Review the fields and confirm explicitly before generating the pack.",
+            },
+        )
+    checks = preflight(worker, scheme)
+    if not checks["ready"]:
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "code": "PREFLIGHT_FAILED",
+                "message": "Resolve the blocking preflight issues before generating a pack.",
+                "preflight": checks,
+                "fallback_hi": "पहले अधूरी जानकारी और दस्तावेज़ पूरे करें।",
+                "fallback_en": "Complete the missing fields and documents first.",
+            },
+        )
+    payload = manual_pack(worker, scheme, language)
+    blanks = [
+        field["key"]
+        for field in payload["fields"]
+        if field["required"] and field["value"] in (None, "")
+    ]
+    if blanks:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "PACK_FIELD_REQUIRED",
+                "fields": blanks,
+                "message": "The pack cannot contain a blank required field.",
+            },
+        )
+
+    previous = db.scalar(
+        select(func.max(ApplicationPack.version)).where(
+            ApplicationPack.worker_id == worker.id,
+            ApplicationPack.scheme_id == scheme["id"],
+        )
+    )
+    version = int(previous or 0) + 1
+    row = ApplicationPack(
+        worker_id=worker.id,
+        scheme_id=scheme["id"],
+        scheme_version=payload["scheme_version"],
+        template_version=payload["template_version"],
+        version=version,
+        input_hash=payload["input_hash"],
+        language=payload["language"],
+        payload=payload,
+        created_by=actor_id,
+    )
+    db.add(row)
+    db.flush()
+    audit.record(
+        db,
+        "application.pack.generated",
+        actor_type="worker" if actor_id is None or actor_id == worker.id else "staff",
+        actor_id=actor_id or worker.id,
+        subject_type="worker",
+        subject_id=worker.id,
+        action="generate_pack",
+        request_id=request_id,
+        payload={
+            "pack_id": row.id,
+            "scheme_id": scheme["id"],
+            "scheme_version": payload["scheme_version"],
+            "template_version": payload["template_version"],
+            "version": version,
+            "input_hash": payload["input_hash"],
+        },
+    )
+    db.commit()
+    db.refresh(row)
+    return pack_view(row)
+
+
+def packs_for_worker(
+    db: Session,
+    worker_id: str,
+    *,
+    scheme_id: str | None = None,
+    limit: int = 50,
+) -> list[dict[str, Any]]:
+    query = select(ApplicationPack).where(ApplicationPack.worker_id == worker_id)
+    if scheme_id:
+        query = query.where(ApplicationPack.scheme_id == scheme_id)
+    rows = db.scalars(
+        query.order_by(ApplicationPack.created_at.desc()).limit(max(1, min(limit, 200)))
+    ).all()
+    return [pack_summary(row) for row in rows]
+
+
+def get_pack(db: Session, worker: Worker, pack_id: str) -> ApplicationPack:
+    row = db.get(ApplicationPack, pack_id)
+    if row is None or row.worker_id != worker.id:
+        raise HTTPException(status_code=404, detail="application pack not found")
+    return row
 
 
 def _submission_view(row: ApplicationSubmission) -> dict[str, Any]:

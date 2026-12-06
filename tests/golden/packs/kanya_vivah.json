@@ -1,0 +1,217 @@
+{
+  "can_submit": false,
+  "checklist": [
+    {
+      "doc_type": "labour_card",
+      "fallback_en": "The registration receipt and worker registration number can be used while the card is being issued.",
+      "fallback_hi": "पंजीकरण के समय मिली रसीद और श्रमिक पंजीकरण संख्या भी काम आ सकती है।",
+      "file_name": null,
+      "name_en": "UPBOCW labour card",
+      "name_hi": "UPBOCW श्रमिक कार्ड",
+      "note": null,
+      "official_url": "https://upbocw.in/",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "If you do not have a card, register at upbocw.in or your nearest labour office / CSC. If it has lapsed, renew it.",
+      "where_hi": "अगर कार्ड नहीं है तो UPBOCW पोर्टल (upbocw.in) या नज़दीकी श्रम कार्यालय / CSC पर पंजीकरण करें। पुराना कार्ड हो तो उसे नवीनीकृत (renew) कराएँ।"
+    },
+    {
+      "doc_type": "aadhaar",
+      "fallback_en": "A printed e-Aadhaar is accepted. Keep your name and date of birth consistent across documents.",
+      "fallback_hi": "e-Aadhaar की प्रिंट कॉपी चलेगी। नाम और जन्मतिथि सभी कागज़ों में एक जैसी रखें।",
+      "file_name": null,
+      "name_en": "Aadhaar card",
+      "name_hi": "आधार कार्ड",
+      "note": null,
+      "official_url": "https://uidai.gov.in/",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Visit a CSC / Aadhaar Seva Kendra, or download e-Aadhaar from uidai.gov.in.",
+      "where_hi": "नज़दीकी CSC / आधार सेवा केंद्र जाएँ, या uidai.gov.in से e-Aadhaar डाउनलोड करें।"
+    },
+    {
+      "doc_type": "bank_passbook",
+      "fallback_en": "A cancelled cheque or bank statement copy can also work.",
+      "fallback_hi": "रद्द चेक (cancelled cheque) या बैंक स्टेटमेंट की कॉपी भी चलेगी।",
+      "file_name": null,
+      "name_en": "Bank passbook / account details",
+      "name_hi": "बैंक पासबुक / खाता विवरण",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get the first page and IFSC code from your bank branch. The account should be in the worker's own name.",
+      "where_hi": "अपनी बैंक शाखा से पहला पन्ना और IFSC कोड लेकर आएँ। खाता श्रमिक के अपने नाम पर हो।"
+    },
+    {
+      "doc_type": "daughter_age_proof",
+      "fallback_en": "If Aadhaar or a marksheet shows the date of birth, attach that copy.",
+      "fallback_hi": "आधार/मार्कशीट में जन्मतिथि हो तो उसकी कॉपी लगाएँ।",
+      "file_name": null,
+      "name_en": "Daughter's age proof",
+      "name_hi": "बेटी की आयु का प्रमाण",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Use a birth certificate, school leaving certificate or family register to prove the daughter's age.",
+      "where_hi": "जन्म प्रमाण पत्र, स्कूल लीविंग सर्टिफिकेट या परिवार रजिस्टर (family register) से बेटी की आयु का प्रमाण लें।"
+    },
+    {
+      "doc_type": "marriage_card",
+      "fallback_en": "A marriage registration certificate or an affidavit from a close relative can also help.",
+      "fallback_hi": "विवाह पंजीकरण प्रमाण पत्र या निकट संबंधी का शपथ पत्र भी सहायक हो सकता है।",
+      "file_name": null,
+      "name_en": "Marriage card / proof",
+      "name_hi": "विवाह कार्ड / विवाह प्रमाण",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get the marriage card verified by the village head / tehsildar / councillor. For mass marriages, apply 15 days before the date.",
+      "where_hi": "विवाह कार्ड ग्राम प्रधान / तहसीलदार / पार्षद से सत्यापित कराएँ। सामूहिक विवाह में निर्धारित तिथि से 15 दिन पहले आवेदन करें।"
+    },
+    {
+      "doc_type": "passport_photo",
+      "fallback_en": "A clear photo taken in good light with a phone can also be uploaded.",
+      "fallback_hi": "मोबाइल से साफ प्रकाश में खींची गई फोटो भी अपलोड की जा सकती है।",
+      "file_name": null,
+      "name_en": "Passport-size photograph",
+      "name_hi": "पासपोर्ट साइज़ फोटो",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get a recent passport-size photo with a light background at a nearby studio or CSC.",
+      "where_hi": "नज़दीकी फोटो स्टूडियो या CSC पर सफेद बैकग्राउंड वाली हाल की फोटो बनवाएँ।"
+    },
+    {
+      "doc_type": "self_declaration",
+      "fallback_en": "The labour office/CSC can help fill the available format.",
+      "fallback_hi": "श्रम कार्यालय/CSC पर मौजूद प्रारूप भरवाया जा सकता है।",
+      "file_name": null,
+      "name_en": "Self-declaration",
+      "name_hi": "स्व-घोषणा पत्र",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Use the scheme's prescribed format to declare that you have not received similar government assistance before.",
+      "where_hi": "योजना के निर्धारित प्रारूप पर स्व-घोषणा लिखें कि आपने इसी प्रकार की सरकारी सहायता पहले नहीं ली है।"
+    }
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "label_en": "Name",
+      "label_hi": "नाम",
+      "required": true,
+      "value": "Ram Singh"
+    },
+    {
+      "key": "district",
+      "label_en": "District",
+      "label_hi": "जिला",
+      "required": true,
+      "value": "Lucknow"
+    },
+    {
+      "key": "age",
+      "label_en": "Age",
+      "label_hi": "आयु",
+      "required": true,
+      "value": 35
+    },
+    {
+      "key": "gender",
+      "label_en": "Gender",
+      "label_hi": "लिंग",
+      "required": false,
+      "value": "male"
+    },
+    {
+      "key": "labour_card_no",
+      "label_en": "Labour card number",
+      "label_hi": "श्रमिक कार्ड संख्या",
+      "required": true,
+      "value": "UPBOCW-001"
+    },
+    {
+      "key": "phone",
+      "label_en": "Mobile (last 4)",
+      "label_hi": "मोबाइल (अंतिम 4)",
+      "required": false,
+      "value": "******0003"
+    }
+  ],
+  "input_hash": "b8d7ad3b1cd1be78363c59de901b3805248300401e8287588e316bf32e98f0a2",
+  "instructions_en": "This pack is for preparation only. Shramik Saathi does not submit government forms. Check every field, submit at a CSC or labour office and keep the receipt.",
+  "instructions_hi": "यह पैक केवल तैयारी के लिए है। श्रमिक साथी सरकारी फॉर्म जमा नहीं करता। सभी जानकारी जाँचें, फिर CSC या श्रम कार्यालय में जमा करें और रसीद संभालें।",
+  "language": "hi",
+  "missing_documents": [],
+  "official_url": "https://www.uplmis.in/Guest/frm_CreateLogin.aspx?type=2",
+  "pack_version": "1.0",
+  "preflight": {
+    "blocking_count": 0,
+    "issues": [],
+    "ready": true,
+    "scheme_id": "kanya_vivah"
+  },
+  "scheme_id": "kanya_vivah",
+  "scheme_version": "1.0",
+  "source_label": "UMANG, Government of India",
+  "source_url": "https://web.umang.gov.in/landing/scheme/detail/kanya-vivah-sahayta-yojana_kvsy.html",
+  "steps": [
+    {
+      "detail_en": "Keep the daughter's age proof, marriage card, labour card, Aadhaar, bank passbook and photographs ready.",
+      "detail_hi": "बेटी की आयु का प्रमाण, विवाह कार्ड, श्रमिक कार्ड, आधार, बैंक पासबुक और फोटो तैयार रखें।",
+      "key": "documents",
+      "title_en": "Prepare documents",
+      "title_hi": "दस्तावेज़ तैयार करें"
+    },
+    {
+      "detail_en": "Select Kanya Vivah Sahayata Yojana on UPLMIS or at a nearby CSC.",
+      "detail_hi": "UPLMIS पोर्टल या नज़दीकी लोक सेवा केंद्र पर कन्या विवाह सहायता योजना चुनें।",
+      "key": "portal",
+      "title_en": "Open the application on UPLMIS/CSC",
+      "title_hi": "UPLMIS/लोक सेवा केंद्र पर आवेदन खोलें"
+    },
+    {
+      "detail_en": "Upload the marriage card/proof and the bride-groom documents. Apply within one year of the marriage.",
+      "detail_hi": "विवाह कार्ड/प्रमाण और बेटी-वर के दस्तावेज़ अपलोड करें। विवाह के 1 वर्ष के भीतर आवेदन करें।",
+      "key": "upload",
+      "title_en": "Submit the marriage proof and form",
+      "title_hi": "विवाह प्रमाण और फॉर्म जमा करें"
+    },
+    {
+      "detail_en": "Get the marriage card verified by the village head/tehsildar/councillor if the portal asks.",
+      "detail_hi": "विवाह कार्ड ग्राम प्रधान/तहसीलदार/पार्षद से सत्यापित कराएँ, अगर पोर्टल ने कहा हो।",
+      "key": "verify",
+      "title_en": "Get local verification",
+      "title_hi": "स्थानीय सत्यापन कराएँ"
+    },
+    {
+      "detail_en": "Track the application on UPLMIS. The amount is credited to the worker's bank account.",
+      "detail_hi": "UPLMIS पर आवेदन की स्थिति देखें। राशि श्रमिक के बैंक खाते में आएगी।",
+      "key": "track",
+      "title_en": "Track status and receive assistance",
+      "title_hi": "स्थिति देखें और सहायता प्राप्त करें"
+    }
+  ],
+  "submission_available": false,
+  "template_version": "1.0"
+}

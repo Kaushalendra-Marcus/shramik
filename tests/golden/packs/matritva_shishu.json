@@ -1,0 +1,210 @@
+{
+  "can_submit": false,
+  "checklist": [
+    {
+      "doc_type": "labour_card",
+      "fallback_en": "The registration receipt and worker registration number can be used while the card is being issued.",
+      "fallback_hi": "पंजीकरण के समय मिली रसीद और श्रमिक पंजीकरण संख्या भी काम आ सकती है।",
+      "file_name": null,
+      "name_en": "UPBOCW labour card",
+      "name_hi": "UPBOCW श्रमिक कार्ड",
+      "note": null,
+      "official_url": "https://upbocw.in/",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "If you do not have a card, register at upbocw.in or your nearest labour office / CSC. If it has lapsed, renew it.",
+      "where_hi": "अगर कार्ड नहीं है तो UPBOCW पोर्टल (upbocw.in) या नज़दीकी श्रम कार्यालय / CSC पर पंजीकरण करें। पुराना कार्ड हो तो उसे नवीनीकृत (renew) कराएँ।"
+    },
+    {
+      "doc_type": "aadhaar",
+      "fallback_en": "A printed e-Aadhaar is accepted. Keep your name and date of birth consistent across documents.",
+      "fallback_hi": "e-Aadhaar की प्रिंट कॉपी चलेगी। नाम और जन्मतिथि सभी कागज़ों में एक जैसी रखें।",
+      "file_name": null,
+      "name_en": "Aadhaar card",
+      "name_hi": "आधार कार्ड",
+      "note": null,
+      "official_url": "https://uidai.gov.in/",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Visit a CSC / Aadhaar Seva Kendra, or download e-Aadhaar from uidai.gov.in.",
+      "where_hi": "नज़दीकी CSC / आधार सेवा केंद्र जाएँ, या uidai.gov.in से e-Aadhaar डाउनलोड करें।"
+    },
+    {
+      "doc_type": "bank_passbook",
+      "fallback_en": "A cancelled cheque or bank statement copy can also work.",
+      "fallback_hi": "रद्द चेक (cancelled cheque) या बैंक स्टेटमेंट की कॉपी भी चलेगी।",
+      "file_name": null,
+      "name_en": "Bank passbook / account details",
+      "name_hi": "बैंक पासबुक / खाता विवरण",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get the first page and IFSC code from your bank branch. The account should be in the worker's own name.",
+      "where_hi": "अपनी बैंक शाखा से पहला पन्ना और IFSC कोड लेकर आएँ। खाता श्रमिक के अपने नाम पर हो।"
+    },
+    {
+      "doc_type": "discharge_summary",
+      "fallback_en": "If no summary is available, keep the mother's prescription, test reports and immunisation card.",
+      "fallback_hi": "अस्पताल ने समरी न दी हो तो माँ की पर्ची, जाँच रिपोर्ट और टीकाकरण कार्ड साथ रखें।",
+      "file_name": null,
+      "name_en": "Discharge summary",
+      "name_hi": "डिस्चार्ज समरी",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "After delivery, get the discharge summary and mother-child details from the hospital.",
+      "where_hi": "प्रसव के बाद अस्पताल से डिस्चार्ज समरी और माँ-बच्चे का विवरण लें।"
+    },
+    {
+      "doc_type": "birth_certificate",
+      "fallback_en": "Late registration may be possible with a fee; keep the hospital birth report as well.",
+      "fallback_hi": "देर होने पर देरी शुल्क के साथ पंजीकरण हो सकता है; अस्पताल की जन्म रिपोर्ट भी साथ रखें।",
+      "file_name": null,
+      "name_en": "Child's birth certificate",
+      "name_hi": "बच्चे का जन्म प्रमाण पत्र",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Register the birth within 21 days at the municipal body/gram panchayat, or obtain the birth report from the hospital.",
+      "where_hi": "जन्म के 21 दिन के भीतर नगर निगम/नगर पालिका/ग्राम पंचायत में पंजीकरण कराएँ, या अस्पताल से जन्म रिपोर्ट लें।"
+    },
+    {
+      "doc_type": "maternal_card",
+      "fallback_en": "An immunisation slip or Anganwadi register entry can also help.",
+      "fallback_hi": "टीकाकरण की पर्ची या आँगनवाड़ी की पंजी प्रविष्टि भी सहायक है।",
+      "file_name": null,
+      "name_en": "Mother-child (MCP) card",
+      "name_hi": "माँ-बच्चे का टीकाकरण/एमसीपी कार्ड",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get the mother-child immunisation card from the Anganwadi worker or nearest health centre.",
+      "where_hi": "आँगनवाड़ी कार्यकर्ता या नज़दीकी स्वास्थ्य केंद्र से माँ-बच्चे का टीकाकरण कार्ड लें।"
+    },
+    {
+      "doc_type": "self_declaration",
+      "fallback_en": "The labour office/CSC can help fill the available format.",
+      "fallback_hi": "श्रम कार्यालय/CSC पर मौजूद प्रारूप भरवाया जा सकता है।",
+      "file_name": null,
+      "name_en": "Self-declaration",
+      "name_hi": "स्व-घोषणा पत्र",
+      "note": null,
+      "official_url": "",
+      "required": false,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Use the scheme's prescribed format to declare that you have not received similar government assistance before.",
+      "where_hi": "योजना के निर्धारित प्रारूप पर स्व-घोषणा लिखें कि आपने इसी प्रकार की सरकारी सहायता पहले नहीं ली है।"
+    }
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "label_en": "Name",
+      "label_hi": "नाम",
+      "required": true,
+      "value": "Ram Singh"
+    },
+    {
+      "key": "district",
+      "label_en": "District",
+      "label_hi": "जिला",
+      "required": true,
+      "value": "Lucknow"
+    },
+    {
+      "key": "age",
+      "label_en": "Age",
+      "label_hi": "आयु",
+      "required": true,
+      "value": 35
+    },
+    {
+      "key": "gender",
+      "label_en": "Gender",
+      "label_hi": "लिंग",
+      "required": false,
+      "value": "male"
+    },
+    {
+      "key": "labour_card_no",
+      "label_en": "Labour card number",
+      "label_hi": "श्रमिक कार्ड संख्या",
+      "required": true,
+      "value": "UPBOCW-001"
+    },
+    {
+      "key": "phone",
+      "label_en": "Mobile (last 4)",
+      "label_hi": "मोबाइल (अंतिम 4)",
+      "required": false,
+      "value": "******0004"
+    }
+  ],
+  "input_hash": "691e9b93f5f52a13b081e4c2b8cac5dcda2fec8a7e045b5345db4856e37db427",
+  "instructions_en": "This pack is for preparation only. Shramik Saathi does not submit government forms. Check every field, submit at a CSC or labour office and keep the receipt.",
+  "instructions_hi": "यह पैक केवल तैयारी के लिए है। श्रमिक साथी सरकारी फॉर्म जमा नहीं करता। सभी जानकारी जाँचें, फिर CSC या श्रम कार्यालय में जमा करें और रसीद संभालें।",
+  "language": "hi",
+  "missing_documents": [],
+  "official_url": "https://upbocw.in/",
+  "pack_version": "1.0",
+  "preflight": {
+    "blocking_count": 0,
+    "issues": [],
+    "ready": true,
+    "scheme_id": "matritva_shishu"
+  },
+  "scheme_id": "matritva_shishu",
+  "scheme_version": "1.0",
+  "source_label": "UPBOCW scheme coverage (TOI, 28 Jun 2026)",
+  "source_url": "https://timesofindia.indiatimes.com/city/lucknow/matritva-shishu-evam-baalika-madad-yojana-what-it-means-for-women-and-children-in-uttar-pradesh/articleshow/132048840.cms",
+  "steps": [
+    {
+      "detail_en": "Keep the discharge summary, child's birth certificate/report, mother-child immunisation card, labour card, Aadhaar and bank passbook.",
+      "detail_hi": "डिस्चार्ज समरी, बच्चे का जन्म प्रमाण/जन्म रिपोर्ट, माँ-बच्चे का टीकाकरण कार्ड, श्रमिक कार्ड, आधार और बैंक पासबुक रखें।",
+      "key": "documents",
+      "title_en": "Prepare delivery documents",
+      "title_hi": "प्रसव के कागज़ तैयार करें"
+    },
+    {
+      "detail_en": "Get the delivery and immunisation entry confirmed by the Anganwadi worker or hospital.",
+      "detail_hi": "आँगनवाड़ी कार्यकर्ता या अस्पताल से प्रसव और टीकाकरण की प्रविष्टि कराएँ।",
+      "key": "anganwadi",
+      "title_en": "Get confirmation from Anganwadi/hospital",
+      "title_hi": "आँगनवाड़ी/अस्पताल से पुष्टि कराएँ"
+    },
+    {
+      "detail_en": "Fill the maternity assistance form on UPLMIS or at the nearest labour office/Anganwadi.",
+      "detail_hi": "UPLMIS पोर्टल या नज़दीकी श्रम कार्यालय/आँगनवाड़ी से मातृत्व सहायता का फॉर्म भरें।",
+      "key": "portal",
+      "title_en": "Apply on UPLMIS/labour office",
+      "title_hi": "UPLMIS/श्रम कार्यालय पर आवेदन करें"
+    },
+    {
+      "detail_en": "Track the application. After approval, maternity and girl-child benefits may arrive in separate instalments.",
+      "detail_hi": "आवेदन की स्थिति देखें। स्वीकृति के बाद मातृत्व और बालिका सहायता अलग-अलग किस्तों में आ सकती है।",
+      "key": "track",
+      "title_en": "Track status and receive benefits",
+      "title_hi": "स्थिति देखें और लाभ प्राप्त करें"
+    }
+  ],
+  "submission_available": false,
+  "template_version": "1.0"
+}

@@ -72,6 +72,9 @@ class Worker(Base):
     submissions: Mapped[list["ApplicationSubmission"]] = relationship(
         back_populates="worker", cascade="all, delete-orphan", order_by="ApplicationSubmission.created_at"
     )
+    packs: Mapped[list["ApplicationPack"]] = relationship(
+        back_populates="worker", cascade="all, delete-orphan", order_by="ApplicationPack.version"
+    )
     messages: Mapped[list["Message"]] = relationship(
         back_populates="worker", cascade="all, delete-orphan", order_by="Message.created_at"
     )
@@ -153,6 +156,37 @@ class ApplicationSubmission(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
 
     worker: Mapped[Worker] = relationship(back_populates="submissions")
+
+
+class ApplicationPack(Base):
+    """An immutable, versioned application pack generated for a worker.
+
+    Regenerating after a correction creates a new row and version. The stored
+    payload is never overwritten so a worker or reviewer can reproduce exactly
+    what was prepared earlier. Packs contain no government acknowledgement
+    number and are explicitly marked as preparation only.
+    """
+
+    __tablename__ = "application_packs"
+    __table_args__ = (
+        UniqueConstraint("worker_id", "scheme_id", "version", name="uq_worker_scheme_pack_version"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    worker_id: Mapped[str] = mapped_column(
+        ForeignKey("workers.id", ondelete="CASCADE"), index=True
+    )
+    scheme_id: Mapped[str] = mapped_column(String(80), index=True)
+    scheme_version: Mapped[str] = mapped_column(String(30))
+    template_version: Mapped[str] = mapped_column(String(30))
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    input_hash: Mapped[str] = mapped_column(String(64))
+    language: Mapped[str] = mapped_column(String(8), default="hi")
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    worker: Mapped[Worker] = relationship(back_populates="packs")
 
 
 class Message(Base):
