@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from backend.config import SCHEMES_DIR
+from backend.services import rules
 
 
 class SchemeStore:
@@ -30,6 +31,8 @@ class SchemeStore:
                 raise ValueError(f"{path.name} is missing keys: {sorted(missing)}")
             if scheme["id"] in schemes:
                 raise ValueError(f"Duplicate scheme id: {scheme['id']}")
+            rules.validate_criteria(scheme["eligibility"], scheme_id=scheme["id"])
+            rules.validate_effective_dates(scheme)
             scheme["_file"] = path.name
             schemes[scheme["id"]] = scheme
 
@@ -57,15 +60,23 @@ class SchemeStore:
             self._load()
         return self._documents or {}
 
-    def all(self) -> list[dict[str, Any]]:
-        return [deepcopy(scheme) for scheme in self.schemes.values()]
+    def all(self, *, include_inactive: bool = False) -> list[dict[str, Any]]:
+        return [
+            deepcopy(scheme)
+            for scheme in self.schemes.values()
+            if include_inactive or rules.is_effective(scheme)
+        ]
 
-    def get(self, scheme_id: str) -> dict[str, Any] | None:
+    def get(self, scheme_id: str, *, include_inactive: bool = False) -> dict[str, Any] | None:
         scheme = self.schemes.get(scheme_id)
-        return deepcopy(scheme) if scheme else None
+        if scheme is None:
+            return None
+        if not include_inactive and not rules.is_effective(scheme):
+            return None
+        return deepcopy(scheme)
 
-    def require(self, scheme_id: str) -> dict[str, Any]:
-        scheme = self.get(scheme_id)
+    def require(self, scheme_id: str, *, include_inactive: bool = True) -> dict[str, Any]:
+        scheme = self.get(scheme_id, include_inactive=include_inactive)
         if scheme is None:
             raise KeyError(f"Unknown scheme: {scheme_id}")
         return scheme

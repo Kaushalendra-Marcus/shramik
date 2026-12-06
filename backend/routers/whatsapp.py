@@ -30,6 +30,7 @@ from backend.config import (
 )
 from backend.database import get_db
 from backend.models import Worker
+from backend.services import audit, consent
 from backend.services.whatsapp import render_reply
 
 logger = logging.getLogger(__name__)
@@ -118,13 +119,27 @@ async def receive_webhook(request: Request, db: Session = Depends(get_db)):
                 language=worker.language if worker else "hi",
             )
             reply = render_reply(result.text, result.blocks, result.worker.language)
-            sent = await _send_whatsapp(sender, reply)
+            allowed = consent.is_granted(db, result.worker.id, "whatsapp_messaging")
+            if not allowed:
+                audit.record(
+                    db,
+                    "whatsapp.outbound.blocked",
+                    actor_type="system",
+                    actor_id=sender,
+                    subject_type="worker",
+                    subject_id=result.worker.id,
+                    action="send",
+                    payload={"reason": "consent_required"},
+                )
+                db.commit()
+            sent = await _send_whatsapp(sender, reply) if allowed else False
             results.append(
                 {
                     "from": sender,
                     "reply": reply,
                     "sent": sent,
                     "worker_id": result.worker.id,
+                    "reason": None if allowed else "whatsapp_messaging consent is not granted",
                 }
             )
         except Exception as exc:  # pragma: no cover - webhook resilience
@@ -164,4 +179,5 @@ def simulate(payload: SimulateRequest, db: Session = Depends(get_db)):
         "raw_text": result.text,
         "blocks": result.blocks,
         "suggestions": result.suggestions,
+        "consent_granted": consent.is_granted(db, result.worker.id, "whatsapp_messaging"),
     }

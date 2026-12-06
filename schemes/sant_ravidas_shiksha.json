@@ -125,5 +125,6 @@
     }
   ],
   "application_note_hi": "आवेदन UPLMIS पोर्टल या नज़दीकी CSC/श्रम कार्यालय से किया जा सकता है। अंतिम स्वीकृति विभाग द्वारा की जाती है; श्रमिक साथी स्वयं आवेदन जमा नहीं करता।",
-  "application_note_en": "Apply on UPLMIS or through a CSC/labour office. Final approval is by the department; Shramik Saathi does not submit applications on its own."
+  "application_note_en": "Apply on UPLMIS or through a CSC/labour office. Final approval is by the department; Shramik Saathi does not submit applications on its own.",
+  "pack_template_version": "1.0"
 }

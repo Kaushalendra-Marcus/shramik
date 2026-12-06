@@ -98,5 +98,6 @@
     }
   ],
   "application_note_hi": "यह योजना चयनित जिलों में संचालित है और सीट उपलब्धता पर निर्भर है। अपने जिले में विद्यालय उपलब्ध है या नहीं, श्रम कार्यालय से पूछें।",
-  "application_note_en": "The scheme operates in selected districts and depends on seat availability. Ask the labour office whether a school is available in your district."
+  "application_note_en": "The scheme operates in selected districts and depends on seat availability. Ask the labour office whether a school is available in your district.",
+  "pack_template_version": "1.0"
 }

@@ -1,0 +1,210 @@
+{
+  "can_submit": false,
+  "checklist": [
+    {
+      "doc_type": "labour_card",
+      "fallback_en": "The registration receipt and worker registration number can be used while the card is being issued.",
+      "fallback_hi": "पंजीकरण के समय मिली रसीद और श्रमिक पंजीकरण संख्या भी काम आ सकती है।",
+      "file_name": null,
+      "name_en": "UPBOCW labour card",
+      "name_hi": "UPBOCW श्रमिक कार्ड",
+      "note": null,
+      "official_url": "https://upbocw.in/",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "If you do not have a card, register at upbocw.in or your nearest labour office / CSC. If it has lapsed, renew it.",
+      "where_hi": "अगर कार्ड नहीं है तो UPBOCW पोर्टल (upbocw.in) या नज़दीकी श्रम कार्यालय / CSC पर पंजीकरण करें। पुराना कार्ड हो तो उसे नवीनीकृत (renew) कराएँ।"
+    },
+    {
+      "doc_type": "aadhaar",
+      "fallback_en": "A printed e-Aadhaar is accepted. Keep your name and date of birth consistent across documents.",
+      "fallback_hi": "e-Aadhaar की प्रिंट कॉपी चलेगी। नाम और जन्मतिथि सभी कागज़ों में एक जैसी रखें।",
+      "file_name": null,
+      "name_en": "Aadhaar card",
+      "name_hi": "आधार कार्ड",
+      "note": null,
+      "official_url": "https://uidai.gov.in/",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Visit a CSC / Aadhaar Seva Kendra, or download e-Aadhaar from uidai.gov.in.",
+      "where_hi": "नज़दीकी CSC / आधार सेवा केंद्र जाएँ, या uidai.gov.in से e-Aadhaar डाउनलोड करें।"
+    },
+    {
+      "doc_type": "bank_passbook",
+      "fallback_en": "A cancelled cheque or bank statement copy can also work.",
+      "fallback_hi": "रद्द चेक (cancelled cheque) या बैंक स्टेटमेंट की कॉपी भी चलेगी।",
+      "file_name": null,
+      "name_en": "Bank passbook / account details",
+      "name_hi": "बैंक पासबुक / खाता विवरण",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get the first page and IFSC code from your bank branch. The account should be in the worker's own name.",
+      "where_hi": "अपनी बैंक शाखा से पहला पन्ना और IFSC कोड लेकर आएँ। खाता श्रमिक के अपने नाम पर हो।"
+    },
+    {
+      "doc_type": "medical_certificate",
+      "fallback_en": "Keep the discharge summary and hospital prescription with you.",
+      "fallback_hi": "डिस्चार्ज समरी और अस्पताल की पर्ची साथ रखें।",
+      "file_name": null,
+      "name_en": "Doctor's certificate",
+      "name_hi": "डॉक्टर का प्रमाण पत्र",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get a certificate in the prescribed format from a doctor at a government or empanelled hospital.",
+      "where_hi": "सरकारी या सूचीबद्ध (empanelled) अस्पताल के डॉक्टर से निर्धारित प्रारूप पर बीमारी/इलाज का प्रमाण पत्र लें।"
+    },
+    {
+      "doc_type": "hospital_estimate",
+      "fallback_en": "Some cases allow advance payment to the hospital; confirm with the labour office.",
+      "fallback_hi": "योजना में कुछ मामलों में अस्पताल को अग्रिम भुगतान की सुविधा है; श्रम कार्यालय से पुष्टि करें।",
+      "file_name": null,
+      "name_en": "Hospital estimate",
+      "name_hi": "अस्पताल का अनुमान / एस्टिमेट",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Before treatment starts, obtain a written estimate from the hospital showing the treatment and cost.",
+      "where_hi": "इलाज शुरू होने से पहले अस्पताल से लिखित अनुमान (estimate) लें, जिसमें इलाज और खर्च साफ हों।"
+    },
+    {
+      "doc_type": "hospital_bill",
+      "fallback_en": "If originals are unavailable, request certified duplicates from the hospital.",
+      "fallback_hi": "मूल बिल न मिलें तो अस्पताल से डुप्लिकेट प्रमाणित कॉपी माँगें।",
+      "file_name": null,
+      "name_en": "Hospital bills / receipts",
+      "name_hi": "अस्पताल के बिल / रसीदें",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Collect all original bills, medicine receipts and payment proofs from the hospital.",
+      "where_hi": "इलाज के सभी मूल बिल, दवा की रसीदें और भुगतान प्रमाण अस्पताल से लें।"
+    },
+    {
+      "doc_type": "self_declaration",
+      "fallback_en": "The labour office/CSC can help fill the available format.",
+      "fallback_hi": "श्रम कार्यालय/CSC पर मौजूद प्रारूप भरवाया जा सकता है।",
+      "file_name": null,
+      "name_en": "Self-declaration",
+      "name_hi": "स्व-घोषणा पत्र",
+      "note": null,
+      "official_url": "",
+      "required": false,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Use the scheme's prescribed format to declare that you have not received similar government assistance before.",
+      "where_hi": "योजना के निर्धारित प्रारूप पर स्व-घोषणा लिखें कि आपने इसी प्रकार की सरकारी सहायता पहले नहीं ली है।"
+    }
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "label_en": "Name",
+      "label_hi": "नाम",
+      "required": true,
+      "value": "Ram Singh"
+    },
+    {
+      "key": "district",
+      "label_en": "District",
+      "label_hi": "जिला",
+      "required": true,
+      "value": "Lucknow"
+    },
+    {
+      "key": "age",
+      "label_en": "Age",
+      "label_hi": "आयु",
+      "required": true,
+      "value": 35
+    },
+    {
+      "key": "gender",
+      "label_en": "Gender",
+      "label_hi": "लिंग",
+      "required": false,
+      "value": "male"
+    },
+    {
+      "key": "labour_card_no",
+      "label_en": "Labour card number",
+      "label_hi": "श्रमिक कार्ड संख्या",
+      "required": true,
+      "value": "UPBOCW-001"
+    },
+    {
+      "key": "phone",
+      "label_en": "Mobile (last 4)",
+      "label_hi": "मोबाइल (अंतिम 4)",
+      "required": false,
+      "value": "******0002"
+    }
+  ],
+  "input_hash": "cf95357d087cc234d43aefebb9da7e704a68663ce091c295c1c32f36787d156b",
+  "instructions_en": "This pack is for preparation only. Shramik Saathi does not submit government forms. Check every field, submit at a CSC or labour office and keep the receipt.",
+  "instructions_hi": "यह पैक केवल तैयारी के लिए है। श्रमिक साथी सरकारी फॉर्म जमा नहीं करता। सभी जानकारी जाँचें, फिर CSC या श्रम कार्यालय में जमा करें और रसीद संभालें।",
+  "language": "hi",
+  "missing_documents": [],
+  "official_url": "https://www.uplmis.in/Guest/frm_CreateLogin.aspx?type=2",
+  "pack_version": "1.0",
+  "preflight": {
+    "blocking_count": 0,
+    "issues": [],
+    "ready": true,
+    "scheme_id": "gambhir_bimari"
+  },
+  "scheme_id": "gambhir_bimari",
+  "scheme_version": "1.0",
+  "source_label": "UMANG, Government of India",
+  "source_url": "https://web.umang.gov.in/landing/scheme/detail/gbsy.html",
+  "steps": [
+    {
+      "detail_en": "Keep the doctor's certificate, hospital estimate, bills, labour card, Aadhaar and bank passbook ready.",
+      "detail_hi": "डॉक्टर का प्रमाण पत्र, अस्पताल का अनुमान, बिल, श्रमिक कार्ड, आधार और बैंक पासबुक तैयार रखें।",
+      "key": "documents",
+      "title_en": "Collect treatment documents",
+      "title_hi": "इलाज के कागज़ जुटाएँ"
+    },
+    {
+      "detail_en": "Confirm the process with the medical social worker at the government/empanelled hospital or the labour office.",
+      "detail_hi": "सरकारी या सूचीबद्ध अस्पताल के मेडिकल सोशल वर्कर/श्रम कार्यालय से योजना की प्रक्रिया की पुष्टि करें।",
+      "key": "hospital",
+      "title_en": "Contact the hospital/labour office",
+      "title_hi": "अस्पताल/श्रम कार्यालय से संपर्क करें"
+    },
+    {
+      "detail_en": "Select Gambhir Bimari Sahayata on UPLMIS and enter the patient and treatment details.",
+      "detail_hi": "UPLMIS पोर्टल पर गंभीर बीमारी सहायता योजना चुनकर मरीज़ और इलाज की जानकारी भरें।",
+      "key": "portal",
+      "title_en": "Apply on UPLMIS",
+      "title_hi": "UPLMIS पर आवेदन करें"
+    },
+    {
+      "detail_en": "Track the application; after approval, payment is made to the bank account or hospital.",
+      "detail_hi": "आवेदन की स्थिति देखें; स्वीकृति के बाद राशि बैंक खाते या अस्पताल को दी जाती है।",
+      "key": "track",
+      "title_en": "Track and receive payment",
+      "title_hi": "स्थिति देखें और भुगतान प्राप्त करें"
+    }
+  ],
+  "submission_available": false,
+  "template_version": "1.0"
+}

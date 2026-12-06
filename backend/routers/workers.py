@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import re
 import uuid
-from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -17,16 +15,16 @@ from backend.config import MAX_UPLOAD_BYTES, UPLOAD_DIR
 from backend.database import get_db
 from backend.models import Worker
 from backend.services import applications as apps
+from backend.services import auth
 from backend.services import documents as docs
 from backend.services import memory
 from backend.services import ocr
+from backend.services import uploads
 from backend.services.memory import format_last_active
 from backend.services.schemes import store
 from backend.services.serializers import worker_full
 
 router = APIRouter(tags=["workers"])
-
-SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
 
 
 class WorkerCreate(BaseModel):
@@ -45,8 +43,13 @@ class LanguageUpdate(BaseModel):
 
 
 @router.get("/workers")
-def list_workers(db: Session = Depends(get_db)):
+def list_workers(request: Request, db: Session = Depends(get_db)):
+    session = auth.optional_worker(request, db)
+    if auth.auth_required() and session is None:
+        raise HTTPException(status_code=401, detail="authentication required")
     workers = db.scalars(select(Worker).order_by(Worker.created_at)).all()
+    if session is not None and session.worker_id:
+        workers = [worker for worker in workers if worker.id == session.worker_id]
     return {
         "workers": [
             {
@@ -69,10 +72,16 @@ def new_worker(payload: WorkerCreate, db: Session = Depends(get_db)):
 
 
 @router.get("/workers/{worker_id}")
-def get_worker(worker_id: str, language: Literal["hi", "en"] | None = None, db: Session = Depends(get_db)):
+def get_worker(
+    worker_id: str,
+    request: Request,
+    language: Literal["hi", "en"] | None = None,
+    db: Session = Depends(get_db),
+):
     worker = db.get(Worker, worker_id)
     if worker is None:
         raise HTTPException(status_code=404, detail="worker not found")
+    auth.authorize_worker_id(request, db, worker.id)
     return {"worker": worker_full(worker, language)}
 
 
@@ -80,31 +89,38 @@ def get_worker(worker_id: str, language: Literal["hi", "en"] | None = None, db: 
 def upload_document(
     worker_id: str,
     doc_type: str,
+    request: Request,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
 ):
     worker = db.get(Worker, worker_id)
     if worker is None:
         raise HTTPException(status_code=404, detail="worker not found")
+    auth.authorize_worker_id(request, db, worker.id)
     if doc_type not in store.documents:
         raise HTTPException(status_code=404, detail=f"unknown document type: {doc_type}")
 
     raw = file.file.read(MAX_UPLOAD_BYTES + 1)
     if len(raw) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="file too large (max 10 MB)")
-    if not raw:
-        raise HTTPException(status_code=400, detail="empty file")
+    validated = uploads.validate_upload(file.filename, file.content_type, raw)
 
-    suffix = Path(file.filename or "").suffix[:10]
-    suffix = SAFE_NAME.sub("", suffix) or ".bin"
     target_dir = UPLOAD_DIR / worker.id
     target_dir.mkdir(parents=True, exist_ok=True)
-    stored_name = f"{doc_type}-{uuid.uuid4().hex[:10]}{suffix}"
+    stored_name = f"{doc_type}-{uuid.uuid4().hex[:10]}{validated.suffix}"
     target = target_dir / stored_name
-    target.write_bytes(raw)
+    target.write_bytes(validated.data)
+    try:
+        target.chmod(0o600)
+    except OSError:
+        pass
 
-    text = ocr.extract_text(target, file.content_type)
+    text = ocr.extract_text(target, validated.mime_type)
     note = "Worker uploaded a file; staff verification pending."
+    if validated.reencoded:
+        note += " Image metadata was removed before storage."
+    if validated.scan_status == "not_configured":
+        note += " Malware scanning adapter is not configured."
     if text:
         note += " OCR text captured."
     docs.upsert_document(
@@ -116,6 +132,9 @@ def upload_document(
         file_path=str(target),
         ocr_text=text,
         note=note,
+        mime_type=validated.mime_type,
+        sha256=validated.sha256,
+        scan_status=validated.scan_status,
     )
     apps.sync_all_applications(db, worker)
     memory.refresh_memory(db, worker)
@@ -143,11 +162,13 @@ def update_document(
     worker_id: str,
     doc_type: str,
     payload: DocumentUpdate,
+    request: Request,
     db: Session = Depends(get_db),
 ):
     worker = db.get(Worker, worker_id)
     if worker is None:
         raise HTTPException(status_code=404, detail="worker not found")
+    auth.authorize_worker_id(request, db, worker.id)
     if doc_type not in store.documents:
         raise HTTPException(status_code=404, detail=f"unknown document type: {doc_type}")
 
@@ -160,18 +181,25 @@ def update_document(
 
 
 @router.get("/workers/{worker_id}/documents")
-def worker_documents(worker_id: str, db: Session = Depends(get_db)):
+def worker_documents(worker_id: str, request: Request, db: Session = Depends(get_db)):
     worker = db.get(Worker, worker_id)
     if worker is None:
         raise HTTPException(status_code=404, detail="worker not found")
+    auth.authorize_worker_id(request, db, worker.id)
     return {"documents": docs.all_document_rows(worker)}
 
 
 @router.patch("/workers/{worker_id}/language")
-def update_language(worker_id: str, payload: LanguageUpdate, db: Session = Depends(get_db)):
+def update_language(
+    worker_id: str,
+    payload: LanguageUpdate,
+    request: Request,
+    db: Session = Depends(get_db),
+):
     worker = db.get(Worker, worker_id)
     if worker is None:
         raise HTTPException(status_code=404, detail="worker not found")
+    auth.authorize_worker_id(request, db, worker.id)
     worker.language = payload.language
     memory.refresh_memory(db, worker)
     db.commit()

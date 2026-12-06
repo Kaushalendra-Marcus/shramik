@@ -1,8 +1,20 @@
 # Shramik Saathi AI — API Catalogue
 
-**Last updated:** 2026-12-04  
+**Last updated:** 2026-12-06  
 **Status:** planning inventory. A row here is not proof that access has been approved.  
 **Epic:** [#74 — API integration catalog, data contracts and provider onboarding](https://github.com/Kaushalendra-Marcus/shramik/issues/74)
+
+The machine-readable source of truth is now
+[`integrations/registry.json`](../integrations/registry.json), with the
+government access tracker in
+[`integrations/government_access.json`](../integrations/government_access.json).
+`python scripts/check_integrations.py` validates both in CI. See
+[`docs/INTEGRATIONS.md`](INTEGRATIONS.md) for the status model, adapter contract
+and go-live checklist.
+
+> **Current state:** every government provider is `proposed`. No government
+> API, MoU or sandbox is approved. The app runs in guidance-only mode and the
+> worker UI never advertises online submission.
 
 This document lists every API the product needs to collect real worker and scheme data, verify documents, communicate with workers, run the assistant, and operate the service. Each API maps to a GitHub issue that owns the detailed contract, access path, acceptance criteria and fallback.
 

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { api, staffHeaders } from "./api.js";
+import { api, apiDownload, staffHeaders } from "./api.js";
 import {
   LS_LANG,
   LS_WORKER,
@@ -31,6 +31,7 @@ export function ShramikProvider({ children }) {
   const [messages, setMessages] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
   const [demoWorkers, setDemoWorkers] = useState([]);
+  const [capabilities, setCapabilities] = useState(null);
   const [busy, setBusy] = useState(false);
   const [draft, setDraft] = useState("");
 
@@ -141,6 +142,7 @@ export function ShramikProvider({ children }) {
 
       const nextDemoWorkers = data.demo_workers || [];
       setDemoWorkers(nextDemoWorkers);
+      setCapabilities(data.capabilities || null);
       setMessages(nextMessages);
       messagesRef.current = nextMessages;
       setSuggestions(nextSuggestions);
@@ -494,6 +496,47 @@ export function ShramikProvider({ children }) {
     }
   }
 
+  async function preparePack(schemeId) {
+    if (!workerRef.current) return null;
+    try {
+      const pack = await api(
+        `/workers/${workerRef.current.id}/applications/${schemeId}/packs`,
+        {
+          method: "POST",
+          body: { confirmed: true, language: langRef.current },
+        },
+      );
+      const { blob, filename } = await apiDownload(
+        `/workers/${workerRef.current.id}/packs/${pack.pack_id}`,
+      );
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      notify(
+        pick(
+          langRef.current,
+          `आवेदन पैक संस्करण ${pack.version} डाउनलोड हो गया। इसे CSC या श्रम कार्यालय में जमा करें।`,
+          `Application pack version ${pack.version} downloaded. Submit it at a CSC or labour office.`,
+        ),
+      );
+      return pack;
+    } catch (error) {
+      const issue = error.detail?.preflight?.issues?.[0];
+      notify(
+        issue
+          ? pick(langRef.current, issue.message_hi, issue.message_en)
+          : error.message,
+        "error",
+      );
+      return null;
+    }
+  }
+
   async function fetchStaffData(key, language) {
     const [overview, cases] = await Promise.all([
       api("/staff/overview", { headers: staffHeaders(key) }),
@@ -725,6 +768,7 @@ export function ShramikProvider({ children }) {
     messages,
     suggestions,
     demoWorkers,
+    capabilities,
     busy,
     draft,
     setDraft,
@@ -744,6 +788,7 @@ export function ShramikProvider({ children }) {
     switchWorker,
     createNewWorker,
     resetDemo,
+    preparePack,
     modal,
     closeModal,
     openCase,

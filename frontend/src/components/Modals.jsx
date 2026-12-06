@@ -16,8 +16,12 @@ import { useShramik } from "../ShramikContext.jsx";
 import { Avatar, MeterRing, Pill, Progress } from "./Widgets.jsx";
 
 function SchemeModal({ scheme }) {
-  const { lang, worker, closeModal, askAssistant } = useShramik();
+  const { lang, worker, capabilities, closeModal, askAssistant, preparePack } =
+    useShramik();
+  const [packConfirm, setPackConfirm] = useState(false);
+  const [packBusy, setPackBusy] = useState(false);
   const match = scheme.match;
+  const submission = capabilities?.submission;
   const name = lang === "en" ? scheme.name_en : scheme.name_hi;
   const description =
     lang === "en" ? scheme.description_en : scheme.description_hi;
@@ -133,6 +137,95 @@ function SchemeModal({ scheme }) {
             {note ? (
               <div className="modal-section">
                 <p className="callout callout--warm">{note}</p>
+              </div>
+            ) : null}
+            {submission ? (
+              <div className="modal-section">
+                <h3>{pick(lang, "आवेदन कैसे जमा होगा", "How submission works")}</h3>
+                <p className={`callout ${submission.available ? "" : "callout--warm"}`}>
+                  {pick(lang, submission.reason_hi, submission.reason_en)}
+                  {submission.available
+                    ? ""
+                    : ` ${pick(lang, submission.fallback_hi, submission.fallback_en)}`}
+                </p>
+                <p className="block-note" style={{ marginTop: 6 }}>
+                  {pick(lang, submission.label_hi, submission.label_en)}
+                  {submission.last_verified
+                    ? ` · ${pick(lang, "अंतिम सत्यापन", "last verified")} ${submission.last_verified}`
+                    : ""}
+                </p>
+                {!submission.available ? (
+                  <div style={{ marginTop: 10 }}>
+                    {packConfirm ? (
+                      <div className="callout callout--warm">
+                        <strong>
+                          {pick(
+                            lang,
+                            "पैक बनाने से पहले जानकारी जाँच लें",
+                            "Check these details before generating the pack",
+                          )}
+                        </strong>
+                        <ul style={{ margin: "6px 0", paddingLeft: 18 }}>
+                          <li>
+                            {pick(lang, "नाम", "Name")}: {worker?.name || "—"}
+                          </li>
+                          <li>
+                            {pick(lang, "जिला", "District")}: {worker?.district || "—"}
+                          </li>
+                          <li>
+                            {pick(lang, "आयु", "Age")}: {worker?.age ?? "—"}
+                          </li>
+                          <li>
+                            {pick(lang, "श्रमिक कार्ड", "Labour card")}:{" "}
+                            {worker?.labour_card_no || "—"}
+                          </li>
+                        </ul>
+                        <p className="block-note">
+                          {pick(
+                            lang,
+                            "पुष्टि करने पर एक डाउनलोड योग्य JSON पैक बनेगा। यह सरकारी आवेदन जमा नहीं करता।",
+                            "Confirming generates a downloadable JSON pack. It does not submit a government application.",
+                          )}
+                        </p>
+                        <div className="modal-actions" style={{ marginTop: 8 }}>
+                          <button
+                            className="btn btn--primary"
+                            type="button"
+                            disabled={packBusy}
+                            onClick={async () => {
+                              if (!worker?.id) return;
+                              setPackBusy(true);
+                              const pack = await preparePack(scheme.id);
+                              setPackBusy(false);
+                              if (pack) setPackConfirm(false);
+                            }}
+                          >
+                            {packBusy
+                              ? pick(lang, "पैक बन रहा है…", "Generating pack…")
+                              : pick(lang, "पुष्टि करें और डाउनलोड करें", "Confirm and download")}
+                          </button>
+                          <button
+                            className="btn btn--ghost"
+                            type="button"
+                            disabled={packBusy}
+                            onClick={() => setPackConfirm(false)}
+                          >
+                            {pick(lang, "रद्द करें", "Cancel")}
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <button
+                        className="btn btn--primary"
+                        type="button"
+                        disabled={!worker?.id}
+                        onClick={() => setPackConfirm(true)}
+                      >
+                        {pick(lang, "मैनुअल आवेदन पैक तैयार करें", "Prepare manual application pack")}
+                      </button>
+                    )}
+                  </div>
+                ) : null}
               </div>
             ) : null}
           </div>

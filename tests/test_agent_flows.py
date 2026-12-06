@@ -2,9 +2,19 @@
 
 from __future__ import annotations
 
+import io
+
+from PIL import Image
+
 from tests.conftest import chat
 
 RAM = "ram-singh-demo"
+
+
+def _png() -> bytes:
+    buffer = io.BytesIO()
+    Image.new("RGB", (4, 4), "white").save(buffer, format="PNG")
+    return buffer.getvalue()
 
 
 def test_returning_worker_bootstrap_has_memory_and_greeting(client):
@@ -163,7 +173,7 @@ def test_document_status_changes_recompute_application(client):
 def test_upload_marks_document_reported(client):
     response = client.post(
         f"/api/workers/{RAM}/documents/school_certificate/upload",
-        files={"file": ("school-certificate.png", b"\x89PNG\r\n\x1a\n test image bytes", "image/png")},
+        files={"file": ("school-certificate.png", _png(), "image/png")},
     )
     assert response.status_code == 200, response.text
     data = response.json()

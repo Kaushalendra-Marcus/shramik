@@ -11,9 +11,28 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.config import APP_NAME, APP_TAGLINE, APP_VERSION, CORS_ORIGINS, STATIC_DIR
-from backend.database import SessionLocal, init_db
-from backend.routers import chat, demo, schemes, staff, whatsapp, workers
-from backend.services import seed
+from backend.middleware import (
+    BodyLimitMiddleware,
+    RateLimitMiddleware,
+    RequestContextMiddleware,
+    SecurityHeadersMiddleware,
+    StaffAuditMiddleware,
+)
+from backend.migrations import assert_database_current
+from backend.routers import (
+    auth,
+    chat,
+    consents,
+    data_rights,
+    demo,
+    integrations,
+    schemes,
+    search,
+    staff,
+    staff_data,
+    whatsapp,
+    workers,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -21,10 +40,8 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    init_db()
-    with SessionLocal() as db:
-        seed.seed(db)
-    logger.info("Shramik Saathi AI ready")
+    revision = assert_database_current()
+    logger.info("Shramik Saathi AI ready (database %s)", revision)
     yield
 
 
@@ -35,14 +52,37 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(StaffAuditMiddleware)
+app.add_middleware(RateLimitMiddleware)
+app.add_middleware(BodyLimitMiddleware)
+app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(RequestContextMiddleware)
+# CORS is outermost so rate-limit and validation errors still carry CORS
+# headers. The demo allows any origin; set CORS_ORIGINS to an allowlist.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=CORS_ORIGINS,
+    allow_origins=[origin for origin in CORS_ORIGINS if origin != "*"],
+    allow_origin_regex=".*" if "*" in CORS_ORIGINS else None,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID", "Retry-After", "Content-Disposition"],
 )
 
-for router in (chat.router, workers.router, schemes.router, staff.router, whatsapp.router, demo.router):
+for router in (
+    auth.router,
+    chat.router,
+    workers.router,
+    schemes.router,
+    search.router,
+    integrations.router,
+    staff.router,
+    staff_data.router,
+    consents.router,
+    data_rights.router,
+    whatsapp.router,
+    demo.router,
+):
     app.include_router(router, prefix="/api")
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")

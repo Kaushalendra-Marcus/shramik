@@ -1,0 +1,233 @@
+{
+  "can_submit": false,
+  "checklist": [
+    {
+      "doc_type": "labour_card",
+      "fallback_en": "The registration receipt and worker registration number can be used while the card is being issued.",
+      "fallback_hi": "पंजीकरण के समय मिली रसीद और श्रमिक पंजीकरण संख्या भी काम आ सकती है।",
+      "file_name": null,
+      "name_en": "UPBOCW labour card",
+      "name_hi": "UPBOCW श्रमिक कार्ड",
+      "note": null,
+      "official_url": "https://upbocw.in/",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "If you do not have a card, register at upbocw.in or your nearest labour office / CSC. If it has lapsed, renew it.",
+      "where_hi": "अगर कार्ड नहीं है तो UPBOCW पोर्टल (upbocw.in) या नज़दीकी श्रम कार्यालय / CSC पर पंजीकरण करें। पुराना कार्ड हो तो उसे नवीनीकृत (renew) कराएँ।"
+    },
+    {
+      "doc_type": "aadhaar",
+      "fallback_en": "A printed e-Aadhaar is accepted. Keep your name and date of birth consistent across documents.",
+      "fallback_hi": "e-Aadhaar की प्रिंट कॉपी चलेगी। नाम और जन्मतिथि सभी कागज़ों में एक जैसी रखें।",
+      "file_name": null,
+      "name_en": "Aadhaar card",
+      "name_hi": "आधार कार्ड",
+      "note": null,
+      "official_url": "https://uidai.gov.in/",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Visit a CSC / Aadhaar Seva Kendra, or download e-Aadhaar from uidai.gov.in.",
+      "where_hi": "नज़दीकी CSC / आधार सेवा केंद्र जाएँ, या uidai.gov.in से e-Aadhaar डाउनलोड करें।"
+    },
+    {
+      "doc_type": "bank_passbook",
+      "fallback_en": "A cancelled cheque or bank statement copy can also work.",
+      "fallback_hi": "रद्द चेक (cancelled cheque) या बैंक स्टेटमेंट की कॉपी भी चलेगी।",
+      "file_name": null,
+      "name_en": "Bank passbook / account details",
+      "name_hi": "बैंक पासबुक / खाता विवरण",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get the first page and IFSC code from your bank branch. The account should be in the worker's own name.",
+      "where_hi": "अपनी बैंक शाखा से पहला पन्ना और IFSC कोड लेकर आएँ। खाता श्रमिक के अपने नाम पर हो।"
+    },
+    {
+      "doc_type": "child_aadhaar",
+      "fallback_en": "If Aadhaar is unavailable, carry the birth certificate and school bonafide; final acceptance depends on the department.",
+      "fallback_hi": "आधार नहीं है तो जन्म प्रमाण पत्र और स्कूल का बोनाफाइड ले जाएँ; अंतिम मान्यता विभाग पर निर्भर है।",
+      "file_name": null,
+      "name_en": "Child's Aadhaar",
+      "name_hi": "बच्चे का आधार",
+      "note": null,
+      "official_url": "https://uidai.gov.in/",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Complete the child's biometric enrolment/update at an Aadhaar centre.",
+      "where_hi": "नज़दीकी आधार सेवा केंद्र पर बच्चे का बायोमेट्रिक अपडेट/नामांकन कराएँ।"
+    },
+    {
+      "doc_type": "school_certificate",
+      "fallback_en": "If the school does not issue it, carry the marksheet + admission receipt + a parent's self-declaration. Final acceptance depends on the department.",
+      "fallback_hi": "अगर स्कूल प्रमाण पत्र न मिले तो मार्कशीट + एडमिशन रसीद + अभिभावक का स्व-घोषणा पत्र ले जाएँ। अंतिम स्वीकृति विभाग पर निर्भर है।",
+      "file_name": null,
+      "name_en": "Child's school certificate / bonafide",
+      "name_hi": "बच्चे का स्कूल प्रमाण पत्र (बोनाफाइड)",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Ask the child's school principal or office for a bonafide/study certificate showing name, class and session.",
+      "where_hi": "बच्चे के स्कूल के प्रधानाचार्य या स्कूल कार्यालय से बोनाफाइड/स्टडी सर्टिफिकेट लें। इसमें नाम, कक्षा और सत्र साफ लिखा हो।"
+    },
+    {
+      "doc_type": "marksheet",
+      "fallback_en": "A printed copy of the digital marksheet/result can also work.",
+      "fallback_hi": "डिजिटल मार्कशीट/रिजल्ट की प्रिंट कॉपी भी चलेगी।",
+      "file_name": null,
+      "name_en": "Last exam marksheet",
+      "name_hi": "पिछली परीक्षा की मार्कशीट",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get the marksheet for the last passed class from the school/college.",
+      "where_hi": "स्कूल/कॉलेज से अंतिम पास की गई कक्षा की मार्कशीट या अंकतालिका लें।"
+    },
+    {
+      "doc_type": "passport_photo",
+      "fallback_en": "A clear photo taken in good light with a phone can also be uploaded.",
+      "fallback_hi": "मोबाइल से साफ प्रकाश में खींची गई फोटो भी अपलोड की जा सकती है।",
+      "file_name": null,
+      "name_en": "Passport-size photograph",
+      "name_hi": "पासपोर्ट साइज़ फोटो",
+      "note": null,
+      "official_url": "",
+      "required": true,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Get a recent passport-size photo with a light background at a nearby studio or CSC.",
+      "where_hi": "नज़दीकी फोटो स्टूडियो या CSC पर सफेद बैकग्राउंड वाली हाल की फोटो बनवाएँ।"
+    },
+    {
+      "doc_type": "self_declaration",
+      "fallback_en": "The labour office/CSC can help fill the available format.",
+      "fallback_hi": "श्रम कार्यालय/CSC पर मौजूद प्रारूप भरवाया जा सकता है।",
+      "file_name": null,
+      "name_en": "Self-declaration",
+      "name_hi": "स्व-घोषणा पत्र",
+      "note": null,
+      "official_url": "",
+      "required": false,
+      "status": "available",
+      "status_en": "Available",
+      "status_hi": "उपलब्ध",
+      "where_en": "Use the scheme's prescribed format to declare that you have not received similar government assistance before.",
+      "where_hi": "योजना के निर्धारित प्रारूप पर स्व-घोषणा लिखें कि आपने इसी प्रकार की सरकारी सहायता पहले नहीं ली है।"
+    }
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "label_en": "Name",
+      "label_hi": "नाम",
+      "required": true,
+      "value": "Ram Singh"
+    },
+    {
+      "key": "district",
+      "label_en": "District",
+      "label_hi": "जिला",
+      "required": true,
+      "value": "Lucknow"
+    },
+    {
+      "key": "age",
+      "label_en": "Age",
+      "label_hi": "आयु",
+      "required": true,
+      "value": 35
+    },
+    {
+      "key": "gender",
+      "label_en": "Gender",
+      "label_hi": "लिंग",
+      "required": false,
+      "value": "male"
+    },
+    {
+      "key": "labour_card_no",
+      "label_en": "Labour card number",
+      "label_hi": "श्रमिक कार्ड संख्या",
+      "required": true,
+      "value": "UPBOCW-001"
+    },
+    {
+      "key": "phone",
+      "label_en": "Mobile (last 4)",
+      "label_hi": "मोबाइल (अंतिम 4)",
+      "required": false,
+      "value": "******0006"
+    }
+  ],
+  "input_hash": "1742b8f2ce8d924967e429698cba3d3cbe7c60c3768a5f46beea1724ced19428",
+  "instructions_en": "This pack is for preparation only. Shramik Saathi does not submit government forms. Check every field, submit at a CSC or labour office and keep the receipt.",
+  "instructions_hi": "यह पैक केवल तैयारी के लिए है। श्रमिक साथी सरकारी फॉर्म जमा नहीं करता। सभी जानकारी जाँचें, फिर CSC या श्रम कार्यालय में जमा करें और रसीद संभालें।",
+  "language": "hi",
+  "missing_documents": [],
+  "official_url": "https://www.uplmis.in/Guest/frm_CreateLogin.aspx?type=2",
+  "pack_version": "1.0",
+  "preflight": {
+    "blocking_count": 0,
+    "issues": [],
+    "ready": true,
+    "scheme_id": "sant_ravidas_shiksha"
+  },
+  "scheme_id": "sant_ravidas_shiksha",
+  "scheme_version": "1.0",
+  "source_label": "myScheme, Government of India",
+  "source_url": "https://www.myscheme.gov.in/schemes/srspy",
+  "steps": [
+    {
+      "detail_en": "Keep copies of the labour card, Aadhaar, bank passbook, child's Aadhaar, school certificate and marksheet ready.",
+      "detail_hi": "श्रमिक कार्ड, आधार, बैंक पासबुक, बच्चे का आधार, स्कूल प्रमाण पत्र और मार्कशीट की कॉपी तैयार रखें।",
+      "key": "documents",
+      "title_en": "Prepare documents",
+      "title_hi": "दस्तावेज़ तैयार करें"
+    },
+    {
+      "detail_en": "Log in to UPLMIS with the worker registration number/Aadhaar and select the Sant Ravidas Shiksha Protsahan Yojana.",
+      "detail_hi": "UPLMIS पोर्टल पर श्रमिक पंजीकरण संख्या/आधार से लॉगिन करें और संत रविदास शिक्षा प्रोत्साहन योजना चुनें।",
+      "key": "portal",
+      "title_en": "Open the application on UPLMIS",
+      "title_hi": "UPLMIS पोर्टल पर आवेदन खोलें"
+    },
+    {
+      "detail_en": "Enter the child's class, school and bank details. Upload clear photos/PDFs of all documents and submit.",
+      "detail_hi": "बच्चे की कक्षा, स्कूल और बैंक विवरण भरें। सभी दस्तावेज़ साफ फोटो/PDF में अपलोड करके आवेदन जमा करें।",
+      "key": "upload",
+      "title_en": "Fill the form and upload documents",
+      "title_hi": "फॉर्म भरें और दस्तावेज़ अपलोड करें"
+    },
+    {
+      "detail_en": "If the portal or labour office asks, get a printed copy of the application verified by the school.",
+      "detail_hi": "अगर पोर्टल या श्रम कार्यालय कहे, तो आवेदन की प्रिंट कॉपी स्कूल से सत्यापित कराएँ।",
+      "key": "verify",
+      "title_en": "Get school/institution verification",
+      "title_hi": "स्कूल/संस्थान से सत्यापन कराएँ"
+    },
+    {
+      "detail_en": "Track the application on UPLMIS. After approval, the amount is credited directly to the bank account.",
+      "detail_hi": "UPLMIS पर आवेदन स्थिति देखें। स्वीकृति के बाद राशि सीधे बैंक खाते में आएगी।",
+      "key": "track",
+      "title_en": "Track status and receive assistance",
+      "title_hi": "आवेदन की स्थिति देखें और सहायता प्राप्त करें"
+    }
+  ],
+  "submission_available": false,
+  "template_version": "1.0"
+}

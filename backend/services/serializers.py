@@ -12,6 +12,18 @@ from backend.services import eligibility as elig
 from backend.services import memory
 from backend.services.schemes import store
 
+PII_ROLES = {"supervisor", "org-admin", "platform-admin"}
+
+
+def mask_phone(phone: str | None) -> str | None:
+    if not phone:
+        return phone
+    digits = "".join(character for character in phone if character.isdigit())
+    if len(digits) < 4:
+        return "****"
+    prefix = "+91 " if len(digits) == 12 and digits.startswith("91") else ""
+    return f"{prefix}******{digits[-4:]}"
+
 
 def iso(value: datetime | None) -> str | None:
     if value is None:
@@ -39,6 +51,9 @@ def scheme_card(result: dict[str, Any], language: str = "hi") -> dict[str, Any]:
         "benefit_hi": result.get("benefit_hi"),
         "benefit_en": result.get("benefit_en"),
         "next_question": result.get("next_question"),
+        "reason_codes": result.get("reason_codes", []),
+        "input_hash": result.get("input_hash"),
+        "engine_version": result.get("engine_version"),
     }
 
 
@@ -61,11 +76,17 @@ def scheme_detail(result: dict[str, Any], language: str = "hi") -> dict[str, Any
     }
 
 
-def worker_brief(worker: Worker, language: str | None = None) -> dict[str, Any]:
+def worker_brief(
+    worker: Worker,
+    language: str | None = None,
+    viewer_role: str | None = None,
+) -> dict[str, Any]:
     language = language or worker.language or "hi"
+    masked = viewer_role is not None and viewer_role not in PII_ROLES
     return {
         "id": worker.id,
-        "phone": worker.phone,
+        "phone": mask_phone(worker.phone) if masked else worker.phone,
+        "phone_masked": masked,
         "name": worker.name,
         "language": worker.language,
         "district": worker.district,
@@ -86,12 +107,16 @@ def worker_brief(worker: Worker, language: str | None = None) -> dict[str, Any]:
     }
 
 
-def worker_full(worker: Worker, language: str | None = None) -> dict[str, Any]:
+def worker_full(
+    worker: Worker,
+    language: str | None = None,
+    viewer_role: str | None = None,
+) -> dict[str, Any]:
     language = language or worker.language or "hi"
     results = elig.evaluate_all(worker, language)
     top = elig.recommend(worker, language, limit=3)
     return {
-        **worker_brief(worker, language),
+        **worker_brief(worker, language, viewer_role),
         "profile_items": memory.profile_items(worker, language),
         "documents": docs.all_document_rows(worker),
         "applications": [apps.application_summary(app) for app in worker.applications],
@@ -121,7 +146,7 @@ def message_out(message: Message) -> dict[str, Any]:
     }
 
 
-def staff_row(worker: Worker) -> dict[str, Any]:
+def staff_row(worker: Worker, viewer_role: str | None = None) -> dict[str, Any]:
     language = worker.language or "hi"
     results = elig.evaluate_all(worker, language)
     top = results[0] if results else None
@@ -140,7 +165,7 @@ def staff_row(worker: Worker) -> dict[str, Any]:
             for doc_type in docs.missing_documents(worker, scheme)
         ]
     return {
-        **worker_brief(worker),
+        **worker_brief(worker, viewer_role=viewer_role),
         "top_scheme": scheme_card(top, language) if top else None,
         "application": app_summary,
         "missing_documents": missing,

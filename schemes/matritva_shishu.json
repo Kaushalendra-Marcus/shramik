@@ -131,5 +131,6 @@
     }
   ],
   "application_note_hi": "यह जानकारी UPBOCW की सार्वजनिक योजना जानकारी पर आधारित है। राशि और शर्तें समय-समय पर बदल सकती हैं; अंतिम पुष्टि श्रम कार्यालय/आँगनवाड़ी से करें।",
-  "application_note_en": "This is based on public UPBOCW scheme information. Amounts and conditions can change; confirm final details with the labour office/Anganwadi."
+  "application_note_en": "This is based on public UPBOCW scheme information. Amounts and conditions can change; confirm final details with the labour office/Anganwadi.",
+  "pack_template_version": "1.0"
 }

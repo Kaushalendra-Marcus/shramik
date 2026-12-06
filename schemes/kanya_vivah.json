@@ -124,5 +124,6 @@
     }
   ],
   "application_note_hi": "विवाह के 1 वर्ष के भीतर आवेदन करें। सामूहिक विवाह में निर्धारित तिथि से 15 दिन पहले आवेदन करना होता है।",
-  "application_note_en": "Apply within one year of marriage. For mass marriages, apply 15 days before the scheduled date."
+  "application_note_en": "Apply within one year of marriage. For mass marriages, apply 15 days before the scheduled date.",
+  "pack_template_version": "1.0"
 }

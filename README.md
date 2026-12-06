@@ -17,17 +17,29 @@ The project includes two interfaces:
 | --- | --- |
 | Conversation | Hindi/Hinglish/English intent and slot extraction; deterministic agent with an optional LLM extraction layer |
 | Onboarding | Name, district, age, days worked, labour card, children; resumable and persistent |
-| Eligibility | Three-state rules (`met` / `unmet` / `unknown`); `unknown` never counts as met; percentage = met ÷ total criteria |
+| Eligibility | Typed rule DSL (`all`/`any`/`not`, comparisons, membership, date arithmetic); three-state results (`met` / `unmet` / `unknown`); `unknown` never counts as met; effective dates, conflict detection, reason codes and fact provenance |
 | Schemes | Six versioned JSON schemes with sources, criteria, required/supporting documents, application steps and priority |
-| Documents | Checklist, status ledger (`missing`, `reported`, `pending_verification`, `available`), acquisition guidance, uploads, optional OCR |
-| Applications | Step-by-step tracker, missing-document sync, staff advancement, honest “assistant does not submit” copy |
+| Documents | Checklist, status ledger (`missing`, `reported`, `pending_verification`, `available`), acquisition guidance, magic-byte validation, uploads, optional OCR |
+| Applications | Step-by-step tracker, preflight, manual application pack, staff advancement, honest “assistant does not submit” copy |
+| Search | Hindi/English scheme, document and help search with spelling tolerance, facets and staff caseload scoping |
+| Integrations | Versioned capability registry, government access tracker, sandbox adapter contracts, idempotent submissions, audit and a manual fallback; no government API is claimed live |
 | Memory | Returning-worker recap built from the database: open application, received/missing documents, next step |
 | Channels | Web SPA and WhatsApp Cloud API webhook plus a local simulator |
-| Staff | Key-protected caseload, relevant-document filtering, verify/reject, notes, step advance |
+| Staff | Key-protected caseload, relevant-document filtering, verify/reject, notes, step advance, RBAC and audit |
 | Voice | Browser Web Speech API for speech-to-text and text-to-speech (no cloud voice key required) |
 | Deployment | SQLite zero-config or PostgreSQL; Dockerfile and Compose included |
 
 The deterministic path works without any API key. The optional LLM layer only enriches slot extraction; it never decides eligibility.
+
+### Integration honesty
+
+`integrations/registry.json` is the source of truth for every external API.
+`integrations/government_access.json` records the access path, owner, blockers
+and next action for every government provider. The capability gate only
+advertises an integration when the registry status is `live`, the provider is
+allowlisted and its contract test is fresh. Today every government provider is
+`proposed`, so the worker app offers a **manual application pack** and never a
+fake government receipt. See [`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md).
 
 ---
 
@@ -45,6 +57,7 @@ npm ci
 npm run build
 cd ..
 
+.venv/bin/python -m backend.cli migrate
 uvicorn backend.main:app --reload
 ```
 
@@ -63,7 +76,7 @@ npm run dev
 
 Open **http://127.0.0.1:5173** for hot reload.
 
-On first start the app creates `data/shramik.db`, seeds four synthetic workers, and opens on **Ram Singh**, a returning worker with an unfinished education-scheme application.
+On first start the app creates `data/shramik.db`, seeds four synthetic workers, and opens on **Ram Singh**, a returning worker with an unfinished education-scheme application. Schema changes are managed by Alembic; `make run` and the Docker entrypoint apply migrations before uvicorn starts, and application startup fails fast if the database is behind. See [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md).
 
 Useful demo controls:
 
@@ -211,12 +224,25 @@ On bootstrap, `memory.returning_context()` finds the open application, checks re
 
 ## API overview
 
-All JSON endpoints are under `/api`. Staff endpoints require `X-Staff-Key` (or `?key=`).
+All JSON endpoints are under `/api`. Staff endpoints require `X-Staff-Key` (or `?key=`) in the demo, or a staff bearer/HttpOnly session when `STAFF_SESSION_ONLY=true`. Worker auth is opt-in with `AUTH_REQUIRED=true`; see [Security and privacy](#security-and-privacy).
 
 For the full production integration inventory — government APIs, WhatsApp, SMS/IVR, AI, storage, queues, search, maps and partner access — see [`docs/API_CATALOG.md`](docs/API_CATALOG.md).
 
 | Method | Path | Purpose |
 | --- | --- | --- |
+| `POST` | `/api/auth/otp/request` | Request a six-digit OTP for a phone number |
+| `POST` | `/api/auth/otp/verify` | Verify an OTP; sets rotating HttpOnly session cookies |
+| `POST` | `/api/auth/refresh` | Rotate the refresh token; reuse revokes the family |
+| `GET` | `/api/auth/me` | Current worker and session expiry |
+| `GET` | `/api/auth/sessions` | Device/session list |
+| `DELETE` | `/api/auth/sessions/{id}` | Revoke one device |
+| `POST` | `/api/auth/logout` / `/logout-all` | Sign out one or every session |
+| `GET` | `/api/consent-notices` | Versioned Hindi/English privacy notices |
+| `GET/POST` | `/api/workers/{id}/consents` | Consent summary/history; grant or withdraw |
+| `GET` | `/api/workers/{id}/export` | Machine-readable data export |
+| `POST` | `/api/workers/{id}/corrections` | Apply or queue a correction |
+| `POST` | `/api/workers/{id}/erasure` | Erase/anonymise unless a legal hold applies |
+| `GET` | `/api/workers/{id}/decisions` | Eligibility decision provenance |
 | `GET` | `/api/bootstrap?worker_id=` | Worker, transcript, greeting/recap, demo workers |
 | `POST` | `/api/chat` | Send `{worker_id, message, language}`; returns reply blocks and updated worker |
 | `GET/POST` | `/api/workers` | List workers / create a new worker |
@@ -234,6 +260,13 @@ For the full production integration inventory — government APIs, WhatsApp, SMS
 | `POST` | `/api/staff/workers/{id}/documents/{doc}/reject` | Reject and return to missing |
 | `POST` | `/api/staff/workers/{id}/notes` | Add a case note |
 | `POST` | `/api/staff/workers/{id}/applications/{scheme}/advance` | Complete the current step |
+| `GET` | `/api/staff/me` / `/api/staff/permissions` | Current staff principal and permission matrix |
+| `GET` | `/api/staff/audit` / `/api/staff/audit/verify` | Query and verify the audit hash chain |
+| `GET` | `/api/staff/data-requests` | Data-rights queue with SLA timers |
+| `POST` | `/api/staff/data-requests/{id}/resolve` | Resolve a data-rights ticket |
+| `GET` | `/api/staff/workers/{id}/consents` / `/decisions` | Consent summary and decision history |
+| `GET` | `/api/staff/workers/{id}/export` | Privileged, audited export |
+| `POST/DELETE` | `/api/staff/workers/{id}/assign` | Assign or revoke a caseworker |
 | `GET` | `/api/whatsapp/webhook` | Meta verification handshake |
 | `POST` | `/api/whatsapp/webhook` | Receive Cloud API messages |
 | `POST` | `/api/whatsapp/simulate` | Local WhatsApp transcript simulator |
@@ -277,6 +310,14 @@ Copy [`.env.example`](.env.example) to `.env` or export variables directly. Ever
 | `DATABASE_URL` | SQLite in `data/` | SQLAlchemy URL; PostgreSQL supported |
 | `SHRAMIK_DATA_DIR` | `./data` | Uploads and default SQLite location |
 | `SHRAMIK_STAFF_KEY` | `demo-staff` | Staff console key |
+| `STAFF_DEMO_ROLE` | `platform-admin` | Role attached to the shared demo key |
+| `STAFF_SESSION_ONLY` | `false` | Reject the shared key; require a staff session |
+| `AUTH_REQUIRED` | `false` | Enforce worker OTP sessions; off for the public demo |
+| `OTP_*` | see `.env.example` | OTP expiry, resend cooldown, attempts and lockout |
+| `COOKIE_SECURE` | `true` | Secure/HttpOnly/SameSite cookies (required on HTTPS) |
+| `AUDIT_PEPPER` / `TOKEN_PEPPER` | demo values | Hash-chain and token-digest peppers; rotate before production |
+| `RATE_LIMIT_ENABLED` | `true` | In-process per-IP/path rate limits |
+| `MAX_JSON_BYTES` | `2097152` | Request body limit before JSON parsing |
 | `CORS_ORIGINS` | `*` | Comma-separated browser origins allowed to call the split frontend |
 | `RETURNING_WORKER_HOURS` | `12` | Inactivity threshold for a returning-worker recap |
 | `MAX_UPLOAD_BYTES` | `10485760` | Upload limit (10 MB) |
@@ -296,6 +337,22 @@ The app loads environment variables directly (no `.env` loader). Export them in 
 
 ---
 
+## Security and privacy
+
+The public demo keeps `AUTH_REQUIRED=false` so the worker switcher works without a phone. Set `AUTH_REQUIRED=true` before loading any real worker data. The security batch implements:
+
+- **Worker auth** — six-digit OTP hashed with Argon2id, five-minute expiry, resend cooldown, per-phone and per-IP limits, six-attempt lockout, opaque 256-bit access/refresh tokens stored only as SHA-256 digests, rotating refresh tokens with reuse detection, HttpOnly/Secure/SameSite cookies, session/device list and logout-all.
+- **Staff RBAC** — `viewer`, `caseworker`, `supervisor`, `org-admin` and `platform-admin` roles with a central permission matrix; caseworkers are scoped to assigned workers; every staff read of a worker writes an audit event. The shared demo key resolves to a role-bearing principal; set `STAFF_SESSION_ONLY=true` to remove it. OIDC login is not included yet.
+- **Consent ledger** — append-only purpose-bound events with notice version/hash, channel, guardian details and expiry; WhatsApp delivery is blocked without `whatsapp_messaging` consent; minors require a guardian consent event.
+- **Audit and provenance** — append-only audit events with a SHA-256 hash chain and verification endpoint; eligibility decisions store scheme version, engine version, input hash, per-criterion results, reason codes and request id. ORM updates/deletes of audit rows are rejected.
+- **PII minimisation** — phone numbers are masked in serializers unless the viewer is supervisor/org-admin/platform-admin; a reasoned, audited reveal endpoint exists; analytics and model-training purposes stay denied unless granted.
+- **Data rights** — self-service JSON export, correction with eligibility recomputation, erasure with legal-hold checks, pseudonymisation and per-request SLA tickets; staff queue and resolution API.
+- **API hardening** — request ids, JSON/body-size limits, upload allowlist with magic-byte checks, image re-encoding and SHA-256, security headers, CORS and in-process rate limits.
+
+Known limits for a real launch: OTP delivery needs a WhatsApp/SMS provider; staff OIDC/SSO, Redis-backed distributed rate limits, WAF/CAPTCHA, malware scanning, signed object URLs, PDF export, encryption-at-rest key management and the full DPDP pack are still open issues. This project does not submit government forms.
+
+---
+
 ## Tests
 
 ```bash
@@ -308,9 +365,15 @@ The suite uses a throwaway SQLite database and covers:
 - returning-worker recap, “received” and “not received” document paths, onboarding, language switch;
 - uploads, status changes, application sync, staff auth, relevant-document filtering, verification, rejection, notes, advance and demo reset;
 - WhatsApp verification, HMAC signature rejection, simulator, webhook processing and block rendering;
-- SPA/static serving and public API smoke tests.
+- SPA/static serving and public API smoke tests;
+- OTP login, cross-worker 403, refresh rotation/reuse, lockout and session revocation;
+- consent grant/withdraw, guardian consent, WhatsApp gating and notice versions;
+- role permissions, PII masking, audited reveal/read, upload magic bytes and body limits;
+- audit hash-chain tamper detection and append-only ORM guards;
+- export, correction, erasure, legal hold and staff data-request resolution;
+- Alembic adoption of a legacy demo database without data loss and a fail-fast check for an unmanaged schema.
 
-Latest run: **32 passed**.
+Latest run: **49 passed**.
 
 ---
 
@@ -319,10 +382,13 @@ Latest run: **32 passed**.
 ```text
 backend/
   agent/            LangGraph graph, Hindi/Hinglish understanding, copy, optional LLM
-  routers/          chat, workers, schemes, staff, WhatsApp, demo
-  services/         eligibility, documents, applications, memory, schemes, seed, OCR
-  main.py           FastAPI app, lifespan seed, static/SPA serving
+  routers/          auth, chat, workers, schemes, staff, consent, data rights, WhatsApp, demo
+  services/         eligibility, documents, applications, memory, schemes, seed, OCR,
+                    auth, staff_auth, consent, audit, provenance, data_rights, uploads
+  middleware.py     request ids, body limits, security headers, rate limits, staff audit
+  main.py           FastAPI app, lifespan revision check, static/SPA serving
 schemes/            six versioned scheme JSONs + documents.json
+alembic/            migration environment and baseline schema
 frontend/           React + Vite source: components, context, styles, fonts
 static/             production build emitted by Vite and served by FastAPI
 tests/              pytest suite
