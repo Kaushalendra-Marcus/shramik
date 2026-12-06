@@ -17,17 +17,29 @@ The project includes two interfaces:
 | --- | --- |
 | Conversation | Hindi/Hinglish/English intent and slot extraction; deterministic agent with an optional LLM extraction layer |
 | Onboarding | Name, district, age, days worked, labour card, children; resumable and persistent |
-| Eligibility | Three-state rules (`met` / `unmet` / `unknown`); `unknown` never counts as met; percentage = met ÷ total criteria |
+| Eligibility | Typed rule DSL (`all`/`any`/`not`, comparisons, membership, date arithmetic); three-state results (`met` / `unmet` / `unknown`); `unknown` never counts as met; effective dates, conflict detection, reason codes and fact provenance |
 | Schemes | Six versioned JSON schemes with sources, criteria, required/supporting documents, application steps and priority |
-| Documents | Checklist, status ledger (`missing`, `reported`, `pending_verification`, `available`), acquisition guidance, uploads, optional OCR |
-| Applications | Step-by-step tracker, missing-document sync, staff advancement, honest “assistant does not submit” copy |
+| Documents | Checklist, status ledger (`missing`, `reported`, `pending_verification`, `available`), acquisition guidance, magic-byte validation, uploads, optional OCR |
+| Applications | Step-by-step tracker, preflight, manual application pack, staff advancement, honest “assistant does not submit” copy |
+| Search | Hindi/English scheme, document and help search with spelling tolerance, facets and staff caseload scoping |
+| Integrations | Versioned capability registry, government access tracker, sandbox adapter contracts, idempotent submissions, audit and a manual fallback; no government API is claimed live |
 | Memory | Returning-worker recap built from the database: open application, received/missing documents, next step |
 | Channels | Web SPA and WhatsApp Cloud API webhook plus a local simulator |
-| Staff | Key-protected caseload, relevant-document filtering, verify/reject, notes, step advance |
+| Staff | Key-protected caseload, relevant-document filtering, verify/reject, notes, step advance, RBAC and audit |
 | Voice | Browser Web Speech API for speech-to-text and text-to-speech (no cloud voice key required) |
 | Deployment | SQLite zero-config or PostgreSQL; Dockerfile and Compose included |
 
 The deterministic path works without any API key. The optional LLM layer only enriches slot extraction; it never decides eligibility.
+
+### Integration honesty
+
+`integrations/registry.json` is the source of truth for every external API.
+`integrations/government_access.json` records the access path, owner, blockers
+and next action for every government provider. The capability gate only
+advertises an integration when the registry status is `live`, the provider is
+allowlisted and its contract test is fresh. Today every government provider is
+`proposed`, so the worker app offers a **manual application pack** and never a
+fake government receipt. See [`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md).
 
 ---
 

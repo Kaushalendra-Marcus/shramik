@@ -11,6 +11,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SCHEMES_DIR = BASE_DIR / "schemes"
+CONTENT_DIR = BASE_DIR / "content"
+INTEGRATIONS_DIR = BASE_DIR / "integrations"
 STATIC_DIR = BASE_DIR / "static"
 DATA_DIR = Path(os.getenv("SHRAMIK_DATA_DIR", BASE_DIR / "data"))
 UPLOAD_DIR = DATA_DIR / "uploads"
@@ -87,6 +89,38 @@ MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(10 * 1024 * 1024)))
 VOICE_ENABLED = os.getenv("VOICE_ENABLED", "true").lower() in {"1", "true", "yes"}
 
 RETURNING_WORKER_HOURS = int(os.getenv("RETURNING_WORKER_HOURS", "12"))
+
+# External integration adapters. Nothing is live by default: the registry is
+# the source of truth, and an adapter must be both registered as live and
+# allowlisted here before the UI may advertise it. Sandbox adapters are only
+# reachable from staff tooling and never from the worker submission flow.
+INTEGRATION_SANDBOX = os.getenv("INTEGRATION_SANDBOX", "false").lower() in {"1", "true", "yes"}
+INTEGRATION_ENABLED = {
+    item.strip()
+    for item in os.getenv("INTEGRATION_ENABLED", "").split(",")
+    if item.strip()
+}
+INTEGRATION_SCOPES: dict[str, dict[str, list[str]]] = {}
+_raw_scopes = os.getenv("INTEGRATION_SCOPES", "").strip()
+if _raw_scopes:
+    try:
+        import json as _json
+
+        _parsed = _json.loads(_raw_scopes)
+        if isinstance(_parsed, dict):
+            INTEGRATION_SCOPES = {
+                str(key): {
+                    "districts": [str(item) for item in (value or {}).get("districts", [])],
+                    "schemes": [str(item) for item in (value or {}).get("schemes", [])],
+                }
+                for key, value in _parsed.items()
+                if isinstance(value, dict)
+            }
+    except ValueError:
+        INTEGRATION_SCOPES = {}
+INTEGRATION_MAX_RETRIES = int(os.getenv("INTEGRATION_MAX_RETRIES", "2"))
+INTEGRATION_RETRY_BACKOFF_SECONDS = float(os.getenv("INTEGRATION_RETRY_BACKOFF_SECONDS", "0.05"))
+INTEGRATION_CONTRACT_MAX_AGE_DAYS = int(os.getenv("INTEGRATION_CONTRACT_MAX_AGE_DAYS", "180"))
 
 for directory in (DATA_DIR, UPLOAD_DIR, UPLOAD_DIR / "demo"):
     directory.mkdir(parents=True, exist_ok=True)

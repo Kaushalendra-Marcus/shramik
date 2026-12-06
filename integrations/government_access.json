@@ -1,0 +1,984 @@
+{
+  "schema_version": "1.0",
+  "reviewed_on": "2026-12-06",
+  "review_cadence": "weekly during pilot; monthly after launch",
+  "owners": {
+    "business": "Government access lead",
+    "technical": "Integrations lead",
+    "security": "Security lead",
+    "legal": "Legal counsel"
+  },
+  "providers": [
+    {
+      "provider_id": "upbocw",
+      "department": "UP Building and Other Construction Workers Welfare Board",
+      "scheme": "UPBOCW welfare schemes",
+      "legal_basis": "UPBOCW Act welfare scheme rules and worker consent under DPDP Act 2023",
+      "agreement_type": "Departmental MoU",
+      "access_path": "Official UPBOCW API or departmental MoU; no scraping",
+      "request_status": "pack_preparing",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_mou",
+      "blockers": [
+        "No departmental API contract",
+        "MoU not signed",
+        "No sandbox endpoint"
+      ],
+      "next_action": "Submit the DPDP/security pack and request a sandbox contract for application status and submission.",
+      "next_action_due": "2026-12-20",
+      "fallback": "Pre-filled application pack and checklist for CSC/labour office submission",
+      "data_fields": [
+        "worker registration number",
+        "scheme",
+        "application status",
+        "sanction status",
+        "payment status"
+      ],
+      "budget_note": "No paid gateway assumed; departmental access is the preferred route.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "uplmis",
+      "department": "UP Labour Department / UPLMIS",
+      "scheme": "UPLMIS registration and membership",
+      "legal_basis": "UPBOCW registration rules and worker consent under DPDP Act 2023",
+      "agreement_type": "Departmental MoU",
+      "access_path": "UPLMIS API or departmental MoU",
+      "request_status": "pack_preparing",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_mou",
+      "blockers": [
+        "No UPLMIS API contract",
+        "No sandbox",
+        "Membership data owner not confirmed"
+      ],
+      "next_action": "Request a data-flow review and sandbox credentials for registration and membership status.",
+      "next_action_due": "2026-12-20",
+      "fallback": "Labour card upload plus manual verification",
+      "data_fields": [
+        "registration number",
+        "membership status",
+        "dues status",
+        "district"
+      ],
+      "budget_note": "No vendor cost identified.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "edistrict",
+      "department": "UP e-District / Revenue Department",
+      "scheme": "Income, caste, residence, birth, death and marriage certificates",
+      "legal_basis": "UP e-District service rules and worker consent",
+      "agreement_type": "Departmental MoU",
+      "access_path": "e-District API or authorised CSC partner",
+      "request_status": "pack_preparing",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_mou",
+      "blockers": [
+        "No public API documentation",
+        "Certificate verification contract missing"
+      ],
+      "next_action": "Ask the e-District nodal officer for certificate verification APIs and sandbox terms.",
+      "next_action_due": "2026-12-31",
+      "fallback": "Certificate guidance and manual upload/review",
+      "data_fields": [
+        "certificate type",
+        "certificate number",
+        "issue date",
+        "issuing office",
+        "verification status"
+      ],
+      "budget_note": "CSC partner fees are out of scope until a contract is approved.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "eshram",
+      "department": "Ministry of Labour and Employment",
+      "scheme": "e-Shram",
+      "legal_basis": "e-Shram scheme terms and worker consent",
+      "agreement_type": "Departmental API access",
+      "access_path": "e-Shram API through the ministry or an authorised partner",
+      "request_status": "pack_preparing",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_mou",
+      "blockers": [
+        "No sandbox published",
+        "Ministry approval pending"
+      ],
+      "next_action": "Submit the access request and data-minimisation note to the e-Shram programme office.",
+      "next_action_due": "2026-12-31",
+      "fallback": "e-Shram card upload and manual review",
+      "data_fields": [
+        "UAN",
+        "registration status",
+        "occupation",
+        "family member flags"
+      ],
+      "budget_note": "No paid route assumed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "uidai_aadhaar",
+      "department": "UIDAI",
+      "scheme": "Aadhaar eKYC / offline XML",
+      "legal_basis": "Aadhaar Act, UIDAI regulations and explicit consent",
+      "agreement_type": "AUA/KUA onboarding",
+      "access_path": "AUA/KUA or sub-AUA provider; offline XML as fallback",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_aua_kua_onboarding",
+      "blockers": [
+        "AUA/KUA onboarding not started",
+        "Security audit not scheduled"
+      ],
+      "next_action": "Select an AUA/KUA partner and complete the UIDAI security questionnaire.",
+      "next_action_due": "2027-01-15",
+      "fallback": "Masked Aadhaar reference and manual document review",
+      "data_fields": [
+        "masked Aadhaar reference",
+        "identity verification result",
+        "address verification result"
+      ],
+      "budget_note": "AUA/KUA and audit costs require procurement approval.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "digilocker",
+      "department": "MeitY / NeGD",
+      "scheme": "DigiLocker",
+      "legal_basis": "DigiLocker partner terms and purpose-bound consent",
+      "agreement_type": "Partner onboarding",
+      "access_path": "DigiLocker OAuth 2.0 + PKCE",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_partner_onboarding",
+      "blockers": [
+        "Partner account not created",
+        "Consent artefact not reviewed"
+      ],
+      "next_action": "Prepare the partner application and consent/token-revoke design.",
+      "next_action_due": "2027-01-15",
+      "fallback": "Worker uploads issuer documents",
+      "data_fields": [
+        "issuer",
+        "document type",
+        "signed document reference"
+      ],
+      "budget_note": "No provider fee identified.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "bhulekh",
+      "department": "UP Revenue Department",
+      "scheme": "UP Bhulekh",
+      "legal_basis": "Revenue record access terms and worker consent",
+      "agreement_type": "Departmental permission",
+      "access_path": "Official API only if published; otherwise manual khatauni",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "no_official_api_identified",
+      "blockers": [
+        "No official API identified",
+        "Scraping is not approved"
+      ],
+      "next_action": "Confirm whether an official Bhulekh API exists; document the manual alternative.",
+      "next_action_due": "2027-01-31",
+      "fallback": "Khatauni upload and manual review",
+      "data_fields": [
+        "district",
+        "tehsil",
+        "village",
+        "khata number"
+      ],
+      "budget_note": "No cost until an official route exists.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "pan_verification",
+      "department": "Protean / Income Tax Department",
+      "scheme": "PAN verification",
+      "legal_basis": "KYC rules, vendor contract and worker consent",
+      "agreement_type": "Authorised aggregator",
+      "access_path": "NSDL/Protean or an authorised KYC aggregator",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_vendor_selection",
+      "blockers": [
+        "Vendor not selected",
+        "DPA not signed"
+      ],
+      "next_action": "Shortlist KYC aggregators and compare sandbox, DPA and per-call cost.",
+      "next_action_due": "2027-01-31",
+      "fallback": "PAN copy upload and manual review",
+      "data_fields": [
+        "PAN reference",
+        "name match",
+        "verification status"
+      ],
+      "budget_note": "Per-call pricing requires a procurement quote.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "bank_ifsc",
+      "department": "Authorised bank/aggregator",
+      "scheme": "Bank account and IFSC verification",
+      "legal_basis": "RBI KYC norms, vendor contract and worker consent",
+      "agreement_type": "Authorised aggregator",
+      "access_path": "Bank/aggregator API; IFSC directory plus penny-drop where approved",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_vendor_selection",
+      "blockers": [
+        "No penny-drop vendor",
+        "Reconciliation process not designed"
+      ],
+      "next_action": "Select a penny-drop provider and document the failed-transfer escalation path.",
+      "next_action_due": "2027-01-31",
+      "fallback": "IFSC format check and passbook review; no penny drop",
+      "data_fields": [
+        "IFSC",
+        "account-holder match",
+        "penny-drop status"
+      ],
+      "budget_note": "Per-verification fee requires approval.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "pmjay_abha",
+      "department": "National Health Authority",
+      "scheme": "PM-JAY and ABHA",
+      "legal_basis": "NHA partner terms and health-data consent",
+      "agreement_type": "NHA onboarding",
+      "access_path": "NHA partner APIs",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_nha_onboarding",
+      "blockers": [
+        "NHA onboarding not started",
+        "Health-data review pending"
+      ],
+      "next_action": "Request the NHA partner pack and a health-data review meeting.",
+      "next_action_due": "2027-01-31",
+      "fallback": "Ayushman card upload and manual review",
+      "data_fields": [
+        "ABHA reference",
+        "cover status",
+        "family member flags"
+      ],
+      "budget_note": "No provider fee identified.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "pension",
+      "department": "Ministry of Labour / PFRDA",
+      "scheme": "PM-SYM, NPS and APY",
+      "legal_basis": "Scheme rules and worker consent",
+      "agreement_type": "Departmental or aggregator access",
+      "access_path": "Official API if available, otherwise guidance and manual status",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "no_official_api_identified",
+      "blockers": [
+        "No official API identified"
+      ],
+      "next_action": "Confirm API availability with the pension programme offices.",
+      "next_action_due": "2027-02-15",
+      "fallback": "Guidance and manual status check",
+      "data_fields": [
+        "enrolment reference",
+        "contribution status"
+      ],
+      "budget_note": "No cost until an API is confirmed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "insurance",
+      "department": "Department of Financial Services / banks",
+      "scheme": "PMSBY and PMJJBY",
+      "legal_basis": "Scheme rules, bank terms and worker consent",
+      "agreement_type": "Bank/insurer partnership",
+      "access_path": "Bank or insurer API",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_bank_partner",
+      "blockers": [
+        "No bank partner",
+        "Claim escalation runbook missing"
+      ],
+      "next_action": "Identify a bank partner for enrolment and claim status.",
+      "next_action_due": "2027-02-15",
+      "fallback": "Guidance and manual claim support",
+      "data_fields": [
+        "policy reference",
+        "enrolment status",
+        "claim status"
+      ],
+      "budget_note": "Partnership terms not negotiated.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "nsp_scholarship",
+      "department": "Ministry of Education / UP scholarship",
+      "scheme": "NSP and UP scholarship",
+      "legal_basis": "Scholarship scheme rules and guardian/worker consent",
+      "agreement_type": "Departmental MoU",
+      "access_path": "NSP/UP scholarship API or assisted portal filing",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "no_official_api_identified",
+      "blockers": [
+        "No official API identified",
+        "Guardian consent flow needs review"
+      ],
+      "next_action": "Confirm API availability and the guardian-consent requirements for minors.",
+      "next_action_due": "2027-02-15",
+      "fallback": "Pre-filled pack and manual portal submission",
+      "data_fields": [
+        "student reference",
+        "application status",
+        "institution"
+      ],
+      "budget_note": "No cost until an API is confirmed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "pmay",
+      "department": "Ministry of Housing and Urban Affairs",
+      "scheme": "PMAY-G and PMAY-U",
+      "legal_basis": "Housing scheme rules and worker consent",
+      "agreement_type": "Departmental MoU",
+      "access_path": "PMAY API or assisted application",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "no_official_api_identified",
+      "blockers": [
+        "No official API identified",
+        "Beneficiary-list privacy review pending"
+      ],
+      "next_action": "Request the beneficiary status contract and privacy conditions.",
+      "next_action_due": "2027-02-15",
+      "fallback": "Guidance and manual status check",
+      "data_fields": [
+        "beneficiary reference",
+        "instalment status"
+      ],
+      "budget_note": "No cost until an API is confirmed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "pmmvy",
+      "department": "Ministry of Women and Child Development",
+      "scheme": "PMMVY",
+      "legal_basis": "Maternity benefit rules and health-data consent",
+      "agreement_type": "Departmental or health-facility channel",
+      "access_path": "PMMVY API or anganwadi/health-facility channel",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "no_official_api_identified",
+      "blockers": [
+        "No official API identified",
+        "Health-data review pending"
+      ],
+      "next_action": "Confirm the official application channel and data fields.",
+      "next_action_due": "2027-02-15",
+      "fallback": "Guidance, eligibility check and manual pack",
+      "data_fields": [
+        "beneficiary reference",
+        "pregnancy/childbirth event",
+        "instalment status"
+      ],
+      "budget_note": "No cost until a channel is confirmed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "udid",
+      "department": "Department of Empowerment of Persons with Disabilities",
+      "scheme": "UDID",
+      "legal_basis": "Disability scheme rules and sensitive-data consent",
+      "agreement_type": "Departmental MoU",
+      "access_path": "UDID API or certificate upload",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "no_official_api_identified",
+      "blockers": [
+        "No official API identified",
+        "Disability-data review pending"
+      ],
+      "next_action": "Confirm API availability and the disability-data handling rules.",
+      "next_action_due": "2027-02-28",
+      "fallback": "Certificate guidance and manual verification",
+      "data_fields": [
+        "UDID reference",
+        "disability category",
+        "certificate status"
+      ],
+      "budget_note": "No cost until an API is confirmed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "kanya_vivah",
+      "department": "UPBOCW / UP Social Welfare",
+      "scheme": "Kanya Vivah",
+      "legal_basis": "Marriage scheme rules and family consent",
+      "agreement_type": "Departmental MoU",
+      "access_path": "Departmental API or labour-office assisted application",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_mou",
+      "blockers": [
+        "No API contract",
+        "Payment-status reconciliation missing"
+      ],
+      "next_action": "Include Kanya Vivah in the UPBOCW MoU discussion.",
+      "next_action_due": "2027-01-31",
+      "fallback": "Guidance and manual application at the labour office",
+      "data_fields": [
+        "bride/daughter reference",
+        "marriage event",
+        "payment status"
+      ],
+      "budget_note": "No cost until the MoU is agreed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "death_disability",
+      "department": "UPBOCW",
+      "scheme": "Death and disability assistance",
+      "legal_basis": "UPBOCW welfare rules and nominee consent",
+      "agreement_type": "Departmental MoU",
+      "access_path": "UPBOCW claim API or compassionate manual process",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_mou",
+      "blockers": [
+        "No claim API",
+        "Nominee verification process not designed"
+      ],
+      "next_action": "Design the nominee verification and escalation flow before requesting access.",
+      "next_action_due": "2027-01-31",
+      "fallback": "Compassionate manual assistance and paper checklist",
+      "data_fields": [
+        "nominee reference",
+        "event reference",
+        "claim status"
+      ],
+      "budget_note": "Human support cost must be budgeted.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "lgd_pincode_udise",
+      "department": "Government of India",
+      "scheme": "LGD, India Post PIN and UDISE",
+      "legal_basis": "Open-data licence and publisher terms",
+      "agreement_type": "Public dataset licence",
+      "access_path": "Official download or API key",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_dataset_access",
+      "blockers": [
+        "Dataset licence review pending",
+        "Refresh owner not assigned"
+      ],
+      "next_action": "Review the dataset licences and assign a refresh owner.",
+      "next_action_due": "2027-01-15",
+      "fallback": "Bundled district list and manual school entry",
+      "data_fields": [
+        "district code",
+        "pincode",
+        "school code"
+      ],
+      "budget_note": "Public datasets are free but refresh effort must be staffed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "data_gov_in",
+      "department": "NIC / data.gov.in",
+      "scheme": "Open government data",
+      "legal_basis": "Open-data licence and publisher terms",
+      "agreement_type": "Public API key",
+      "access_path": "data.gov.in API key",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "not_started",
+      "blockers": [
+        "Dataset selection not finalised"
+      ],
+      "next_action": "Select datasets and record their licence and refresh schedule.",
+      "next_action_due": "2027-02-15",
+      "fallback": "Bundled verified scheme data",
+      "data_fields": [
+        "dataset id",
+        "publisher",
+        "last updated"
+      ],
+      "budget_note": "No cost.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "cpgrams",
+      "department": "DARPG",
+      "scheme": "CPGRAMS",
+      "legal_basis": "Grievance rules and worker consent",
+      "agreement_type": "Departmental integration",
+      "access_path": "CPGRAMS API or guided manual filing",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "blocked_pending_mou",
+      "blockers": [
+        "No API access",
+        "Grievance SLA not agreed"
+      ],
+      "next_action": "Request the grievance integration contract and SLA.",
+      "next_action_due": "2027-02-28",
+      "fallback": "Local grievance ticket with manual escalation",
+      "data_fields": [
+        "grievance reference",
+        "status",
+        "department"
+      ],
+      "budget_note": "No cost until a contract is agreed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    },
+    {
+      "provider_id": "shram_suvidha",
+      "department": "Ministry of Labour and Employment",
+      "scheme": "Shram Suvidha and Skill India",
+      "legal_basis": "Establishment compliance rules and worker consent",
+      "agreement_type": "Departmental access",
+      "access_path": "Official API if available; otherwise guidance",
+      "request_status": "not_started",
+      "sandbox_status": "not_requested",
+      "production_status": "no_official_api_identified",
+      "blockers": [
+        "No official API identified"
+      ],
+      "next_action": "Confirm API availability for establishment and skilling status.",
+      "next_action_due": "2027-02-28",
+      "fallback": "Guidance and manual status check",
+      "data_fields": [
+        "establishment reference",
+        "skilling enrolment status"
+      ],
+      "budget_note": "No cost until an API is confirmed.",
+      "requested_on": null,
+      "poc": "Department nodal officer (record after first contact)",
+      "renewal_on": null,
+      "business_owner": "Government access lead",
+      "technical_owner": "Integrations lead",
+      "documents": [
+        "company_registration",
+        "dpdp_notice_and_consent",
+        "security_questionnaire",
+        "data_flow_diagram",
+        "data_retention_policy",
+        "sample_data_fields"
+      ],
+      "decision_log": [
+        {
+          "date": "2026-12-06",
+          "decision": "Guidance-only path approved until a lawful API and sandbox are confirmed.",
+          "owner": "Government access lead"
+        }
+      ]
+    }
+  ]
+}

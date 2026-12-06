@@ -54,6 +54,7 @@ class Worker(Base):
 
     children: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON, nullable=True)
     facts: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    fact_meta: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     state: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     memory_summary: Mapped[str] = mapped_column(Text, default="")
     source: Mapped[str] = mapped_column(String(30), default="web")
@@ -67,6 +68,9 @@ class Worker(Base):
     )
     applications: Mapped[list["Application"]] = relationship(
         back_populates="worker", cascade="all, delete-orphan", order_by="Application.created_at"
+    )
+    submissions: Mapped[list["ApplicationSubmission"]] = relationship(
+        back_populates="worker", cascade="all, delete-orphan", order_by="ApplicationSubmission.created_at"
     )
     messages: Mapped[list["Message"]] = relationship(
         back_populates="worker", cascade="all, delete-orphan", order_by="Message.created_at"
@@ -116,6 +120,39 @@ class Application(Base):
     last_action_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     worker: Mapped[Worker] = relationship(back_populates="applications")
+
+
+class ApplicationSubmission(Base):
+    """Durable adapter submission without storing government credentials.
+
+    A failed or degraded call remains visible with a next action, so the worker
+    can retry or take the manual fallback. Receipts from mock adapters are
+    explicitly marked as sandbox and are never presented as government
+    acknowledgements.
+    """
+
+    __tablename__ = "application_submissions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    worker_id: Mapped[str] = mapped_column(
+        ForeignKey("workers.id", ondelete="CASCADE"), index=True
+    )
+    scheme_id: Mapped[str] = mapped_column(String(80), index=True)
+    provider_id: Mapped[str] = mapped_column(String(60), index=True)
+    idempotency_key: Mapped[str] = mapped_column(String(120), unique=True, index=True)
+    request_hash: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(40), default="prepared", index=True)
+    receipt_id: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    sandbox: Mapped[bool] = mapped_column(Boolean, default=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    response: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    last_error: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    next_action_hi: Mapped[str | None] = mapped_column(Text, nullable=True)
+    next_action_en: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    worker: Mapped[Worker] = relationship(back_populates="submissions")
 
 
 class Message(Base):
@@ -272,6 +309,8 @@ class EligibilityDecision(Base):
     engine_version: Mapped[str] = mapped_column(String(30))
     input_hash: Mapped[str] = mapped_column(String(64))
     criteria: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    input_snapshot: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    explanation: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     status: Mapped[str] = mapped_column(String(30), index=True)
     reason_codes: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
     request_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)

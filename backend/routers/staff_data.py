@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from backend.database import get_db
 from backend.models import AgentAssignment, StaffUser, Worker, utcnow
-from backend.services import audit, consent, data_rights, provenance, staff_auth
+from backend.services import audit, consent, data_rights, integrations, provenance, search, staff_auth
 
 router = APIRouter(prefix="/staff", tags=["staff-data"])
 
@@ -32,6 +32,75 @@ def _worker(db: Session, worker_id: str) -> Worker:
     if worker is None:
         raise HTTPException(status_code=404, detail="worker not found")
     return worker
+
+
+@router.get("/search")
+def staff_search(
+    q: str = Query(min_length=2, max_length=120),
+    limit: int = 20,
+    principal: staff_auth.StaffPrincipal = Depends(require_staff),
+    db: Session = Depends(get_db),
+):
+    return search.staff_case_search(db, principal, q, limit=limit)
+
+
+@router.get("/integrations")
+def integration_catalog(
+    principal: staff_auth.StaffPrincipal = Depends(require_staff),
+):
+    staff_auth.require_permission(principal, "integration.read")
+    return integrations.staff_catalog()
+
+
+@router.get("/government-access")
+def government_access(
+    principal: staff_auth.StaffPrincipal = Depends(require_staff),
+):
+    staff_auth.require_permission(principal, "integration.read")
+    return {
+        "tracker": integrations.load_tracker(),
+        "summary": integrations.tracker_summary(),
+    }
+
+
+class SandboxSubmission(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    worker_id: str = Field(min_length=1, max_length=40)
+    scheme_id: str = Field(min_length=1, max_length=80)
+    idempotency_key: str = Field(min_length=8, max_length=120)
+    confirmed: bool = False
+    simulate: Literal["failure", "validation"] | None = None
+
+
+@router.post("/integrations/{provider_id}/sandbox-submit")
+def sandbox_submit(
+    provider_id: str,
+    payload: SandboxSubmission,
+    request: Request,
+    principal: staff_auth.StaffPrincipal = Depends(require_staff),
+    db: Session = Depends(get_db),
+):
+    staff_auth.require_permission(principal, "integration.submit")
+    staff_auth.ensure_worker_access(db, principal, payload.worker_id, permission="staff.read")
+    if not integrations.sandbox_enabled():
+        raise HTTPException(
+            status_code=409,
+            detail="sandbox adapters are disabled; set INTEGRATION_SANDBOX=true for training",
+        )
+    worker = _worker(db, payload.worker_id)
+    return integrations.submit_application(
+        db,
+        worker,
+        payload.scheme_id,
+        provider_id,
+        idempotency_key=payload.idempotency_key,
+        confirmed=payload.confirmed,
+        request_id=getattr(request.state, "request_id", None),
+        actor_id=principal.id,
+        sandbox=True,
+        simulate=payload.simulate,
+    )
 
 
 @router.get("/data-requests")
@@ -97,6 +166,21 @@ def worker_decisions(
     worker = _worker(db, worker_id)
     staff_auth.ensure_worker_access(db, principal, worker.id, permission="audit.read")
     return {"decisions": provenance.decisions_for_worker(db, worker.id)}
+
+
+@router.get("/workers/{worker_id}/decisions/{decision_id}")
+def worker_decision(
+    worker_id: str,
+    decision_id: int,
+    principal: staff_auth.StaffPrincipal = Depends(require_staff),
+    db: Session = Depends(get_db),
+):
+    worker = _worker(db, worker_id)
+    staff_auth.ensure_worker_access(db, principal, worker.id, permission="audit.read")
+    decision = provenance.decision_by_id(db, decision_id, worker_id=worker.id)
+    if decision is None:
+        raise HTTPException(status_code=404, detail="decision not found")
+    return {"decision": decision}
 
 
 @router.get("/workers/{worker_id}/export")

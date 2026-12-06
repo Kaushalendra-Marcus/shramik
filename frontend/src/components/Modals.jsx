@@ -16,8 +16,9 @@ import { useShramik } from "../ShramikContext.jsx";
 import { Avatar, MeterRing, Pill, Progress } from "./Widgets.jsx";
 
 function SchemeModal({ scheme }) {
-  const { lang, worker, closeModal, askAssistant } = useShramik();
+  const { lang, worker, capabilities, closeModal, askAssistant } = useShramik();
   const match = scheme.match;
+  const submission = capabilities?.submission;
   const name = lang === "en" ? scheme.name_en : scheme.name_hi;
   const description =
     lang === "en" ? scheme.description_en : scheme.description_hi;
@@ -133,6 +134,23 @@ function SchemeModal({ scheme }) {
             {note ? (
               <div className="modal-section">
                 <p className="callout callout--warm">{note}</p>
+              </div>
+            ) : null}
+            {submission ? (
+              <div className="modal-section">
+                <h3>{pick(lang, "आवेदन कैसे जमा होगा", "How submission works")}</h3>
+                <p className={`callout ${submission.available ? "" : "callout--warm"}`}>
+                  {pick(lang, submission.reason_hi, submission.reason_en)}
+                  {submission.available
+                    ? ""
+                    : ` ${pick(lang, submission.fallback_hi, submission.fallback_en)}`}
+                </p>
+                <p className="block-note" style={{ marginTop: 6 }}>
+                  {pick(lang, submission.label_hi, submission.label_en)}
+                  {submission.last_verified
+                    ? ` · ${pick(lang, "अंतिम सत्यापन", "last verified")} ${submission.last_verified}`
+                    : ""}
+                </p>
               </div>
             ) : null}
           </div>

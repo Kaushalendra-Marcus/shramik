@@ -25,6 +25,9 @@ jobs:
       - name: Check migrations from empty, model drift and rollback
         run: python scripts/check_migrations.py
 
+      - name: Validate integration registry and access tracker
+        run: python scripts/check_integrations.py
+
       - name: Run pytest
         run: python -m pytest -q
 

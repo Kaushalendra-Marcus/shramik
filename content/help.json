@@ -1,0 +1,94 @@
+{
+  "help_articles": [
+    {
+      "id": "labour-card",
+      "category": "registration",
+      "title_hi": "लेबर कार्ड कैसे बनवाएँ?",
+      "title_en": "How do I get a labour card?",
+      "body_hi": "UPBOCW पोर्टल upbocw.in या नज़दीकी श्रम कार्यालय/CSC पर पंजीकरण करें। आधार, बैंक पासबुक, पता प्रमाण और फोटो ले जाएँ। कार्ड की वैधता और नवीनीकरण जाँचते रहें।",
+      "body_en": "Register at upbocw.in or your nearest labour office/CSC. Carry Aadhaar, bank passbook, address proof and a photo. Check the card validity and renew it on time.",
+      "source_url": "https://upbocw.in/"
+    },
+    {
+      "id": "school-certificate",
+      "category": "documents",
+      "title_hi": "स्कूल प्रमाण पत्र कहाँ से मिलेगा?",
+      "title_en": "Where do I get a school certificate?",
+      "body_hi": "बच्चे के स्कूल से बोनाफाइड या स्टडी सर्टिफिकेट लें जिसमें नाम, कक्षा और सत्र हो। न मिले तो मार्कशीट, एडमिशन रसीद और अभिभावक का स्व-घोषणा पत्र ले जाएँ।",
+      "body_en": "Ask the child's school for a bonafide or study certificate showing name, class and session. If unavailable, carry the marksheet, admission receipt and a parent's self-declaration.",
+      "source_url": ""
+    },
+    {
+      "id": "apply-scheme",
+      "category": "applications",
+      "title_hi": "योजना के लिए आवेदन कैसे करें?",
+      "title_en": "How do I apply for a scheme?",
+      "body_hi": "UPLMIS पोर्टल या नज़दीकी CSC/श्रम कार्यालय से आवेदन करें। ज़रूरी दस्तावेज़ पहले तैयार करें, फॉर्म भरें और जमा करने के बाद रसीद/आवेदन संख्या संभाल कर रखें। श्रमिक साथी स्वयं सरकारी फॉर्म जमा नहीं करता।",
+      "body_en": "Apply on the UPLMIS portal or at a CSC/labour office. Prepare the required documents, fill the form and keep the receipt/application number. Shramik Saathi does not submit government forms itself.",
+      "source_url": "https://www.uplmis.in/"
+    },
+    {
+      "id": "eligibility-meaning",
+      "category": "eligibility",
+      "title_hi": "पात्रता का मतलब क्या है?",
+      "title_en": "What does eligibility mean here?",
+      "body_hi": "हर शर्त तीन में से एक स्थिति में होती है: पूरी, पूरी नहीं, या जानकारी बाकी। जानकारी बाकी को कभी पूरा नहीं माना जाता। यह प्रारंभिक जाँच है; अंतिम स्वीकृति विभाग करता है।",
+      "body_en": "Each condition is met, not met, or unknown. Unknown is never treated as met. This is a preliminary check; the department makes the final decision.",
+      "source_url": ""
+    },
+    {
+      "id": "documents-list",
+      "category": "documents",
+      "title_hi": "कौन-कौन से दस्तावेज़ चाहिए?",
+      "title_en": "Which documents are required?",
+      "body_hi": "योजना के अनुसार आम तौर पर लेबर कार्ड, आधार, बैंक पासबुक, बच्चे का आधार, स्कूल प्रमाण पत्र, मार्कशीट और फोटो चाहिए। ऐप की दस्तावेज़ सूची में हर योजना की पूरी सूची और कहाँ से मिलेगा, देखें।",
+      "body_en": "Depending on the scheme, you usually need a labour card, Aadhaar, bank passbook, child's Aadhaar, school certificate, marksheet and photo. The app's document checklist shows the exact list and where to get each one.",
+      "source_url": ""
+    },
+    {
+      "id": "data-privacy",
+      "category": "privacy",
+      "title_hi": "मेरा डेटा कैसे सुरक्षित है?",
+      "title_en": "How is my data protected?",
+      "body_hi": "आपकी सहमति के बिना WhatsApp संदेश, DigiLocker या analytics नहीं चलते। आप अपना डेटा डाउनलोड, सुधार या मिटाने का अनुरोध कर सकते हैं। हर ज़रूरी कार्रवाई का ऑडिट रिकॉर्ड रहता है।",
+      "body_en": "WhatsApp messages, DigiLocker and analytics do not run without your consent. You can request a data export, correction or erasure. Important actions are recorded in an audit log.",
+      "source_url": ""
+    },
+    {
+      "id": "consent-withdraw",
+      "category": "privacy",
+      "title_hi": "सहमति कैसे वापस लें?",
+      "title_en": "How do I withdraw consent?",
+      "body_hi": "ऐप की सहमति सेटिंग में जाकर संबंधित उद्देश्य के लिए सहमति वापस लें। WhatsApp संदेश तुरंत रुक जाएँगे। सहमति इतिहास डेटा निर्यात में भी दिखता है।",
+      "body_en": "Open the consent settings in the app and withdraw the purpose you no longer want. WhatsApp messages stop immediately. The consent history is included in your data export.",
+      "source_url": ""
+    },
+    {
+      "id": "whatsapp",
+      "category": "channels",
+      "title_hi": "WhatsApp पर सहायता कैसे मिलेगी?",
+      "title_en": "How does WhatsApp support work?",
+      "body_hi": "आप WhatsApp पर वही सवाल पूछ सकते हैं जो ऐप में पूछते हैं। जवाब भेजने के लिए whatsapp_messaging सहमति ज़रूरी है। सहमति न हो तो जवाब तैयार होगा लेकिन भेजा नहीं जाएगा।",
+      "body_en": "You can ask the same questions on WhatsApp as in the app. Sending replies requires whatsapp_messaging consent. Without consent the reply is prepared but not sent.",
+      "source_url": ""
+    },
+    {
+      "id": "voice",
+      "category": "channels",
+      "title_hi": "आवाज़ से बात कैसे करें?",
+      "title_en": "How do I use voice?",
+      "body_hi": "Chrome या Edge में माइक बटन दबाकर बोलें। जवाब सुनने के लिए स्पीकर बटन दबाएँ। शोर कम हो तो पहचान बेहतर होती है।",
+      "body_en": "In Chrome or Edge, press the microphone button and speak. Press the speaker button to hear the reply. Recognition works better in a quiet place.",
+      "source_url": ""
+    },
+    {
+      "id": "staff-casework",
+      "category": "staff",
+      "title_hi": "स्टाफ कंसोल में क्या कर सकते हैं?",
+      "title_en": "What can staff do in the console?",
+      "body_hi": "स्टाफ केस सूची, दस्तावेज़ सत्यापन/अस्वीकृति, केस नोट और आवेदन कदम आगे बढ़ा सकते हैं। भूमिका के अनुसार अनुमति है और हर रिकॉर्ड देखने का ऑडिट होता है।",
+      "body_en": "Staff can view the caseload, verify/reject documents, add case notes and advance application steps. Permissions depend on the role, and every record read is audited.",
+      "source_url": ""
+    }
+  ]
+}

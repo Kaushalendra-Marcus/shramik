@@ -36,9 +36,17 @@ def record_decision(
                 "status": criterion["status"],
                 "reason_code": criterion["reason_code"],
                 "value": criterion["value"],
+                "fact": criterion.get("fact"),
+                "rule": criterion.get("rule"),
             }
             for criterion in result.get("criteria", [])
         ],
+        input_snapshot={
+            criterion["field"]: criterion["value"]
+            for criterion in result.get("criteria", [])
+            if criterion.get("field")
+        },
+        explanation=result.get("explanation", {}),
         status=result["status"],
         reason_codes=result.get("reason_codes", []),
         request_id=request_id,
@@ -92,6 +100,8 @@ def decisions_for_worker(db: Session, worker_id: str, limit: int = 100) -> list[
             "input_hash": row.input_hash,
             "status": row.status,
             "criteria": row.criteria,
+            "input_snapshot": row.input_snapshot,
+            "explanation": row.explanation,
             "reason_codes": row.reason_codes,
             "request_id": row.request_id,
             "created_at": row.created_at.isoformat(timespec="seconds") + "Z",
@@ -100,20 +110,64 @@ def decisions_for_worker(db: Session, worker_id: str, limit: int = 100) -> list[
     ]
 
 
+def decision_by_id(
+    db: Session,
+    decision_id: int,
+    *,
+    worker_id: str | None = None,
+) -> dict[str, Any] | None:
+    query = select(EligibilityDecision).where(EligibilityDecision.id == decision_id)
+    if worker_id:
+        query = query.where(EligibilityDecision.worker_id == worker_id)
+    row = db.scalar(query)
+    if row is None:
+        return None
+    return {
+        "id": row.id,
+        "worker_id": row.worker_id,
+        "scheme_id": row.scheme_id,
+        "scheme_version": row.scheme_version,
+        "engine_version": row.engine_version,
+        "input_hash": row.input_hash,
+        "status": row.status,
+        "criteria": row.criteria,
+        "input_snapshot": row.input_snapshot,
+        "explanation": row.explanation,
+        "reason_codes": row.reason_codes,
+        "request_id": row.request_id,
+        "created_at": row.created_at.isoformat(timespec="seconds") + "Z",
+    }
+
+
 def reproduce(worker: Worker, result: dict[str, Any]) -> dict[str, Any]:
-    """Return the facts needed to re-run a stored decision."""
+    """Re-run the current published rules against the stored input snapshot.
+
+    Historical explanations stay attached to the stored record; this comparison
+    only reports whether the current rules would decide differently.
+    """
 
     from backend.services import eligibility
+    from backend.services.schemes import store
 
+    scheme = store.get(result["scheme_id"], include_inactive=True)
+    if scheme is None:
+        return {
+            "stored_status": result["status"],
+            "current_status": None,
+            "current_available": False,
+            "message": "Scheme is retired; the stored explanation remains authoritative.",
+        }
+    snapshot = result.get("input_snapshot") or {}
     fresh = eligibility.evaluate_scheme(
         worker,
-        {
-            "id": result["scheme_id"],
-            "name_hi": "",
-            "name_en": "",
-            "eligibility": [],
-            "version": result["scheme_version"],
-        },
+        scheme,
         worker.language or "hi",
+        fact_overrides=snapshot,
     )
-    return {"stored_status": result["status"], "current_status": fresh["status"]}
+    return {
+        "stored_status": result["status"],
+        "current_status": fresh["status"],
+        "current_available": True,
+        "same_inputs": fresh["input_hash"] == result["input_hash"],
+        "current_explanation": fresh["explanation"],
+    }

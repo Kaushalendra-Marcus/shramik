@@ -31,6 +31,7 @@ export function ShramikProvider({ children }) {
   const [messages, setMessages] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
   const [demoWorkers, setDemoWorkers] = useState([]);
+  const [capabilities, setCapabilities] = useState(null);
   const [busy, setBusy] = useState(false);
   const [draft, setDraft] = useState("");
 
@@ -141,6 +142,7 @@ export function ShramikProvider({ children }) {
 
       const nextDemoWorkers = data.demo_workers || [];
       setDemoWorkers(nextDemoWorkers);
+      setCapabilities(data.capabilities || null);
       setMessages(nextMessages);
       messagesRef.current = nextMessages;
       setSuggestions(nextSuggestions);
@@ -725,6 +727,7 @@ export function ShramikProvider({ children }) {
     messages,
     suggestions,
     demoWorkers,
+    capabilities,
     busy,
     draft,
     setDraft,

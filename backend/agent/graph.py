@@ -20,6 +20,7 @@ from backend.models import Message, Worker, utcnow
 from backend.services import applications as apps
 from backend.services import documents as docs
 from backend.services import eligibility as elig
+from backend.services import integrations
 from backend.services import memory
 from backend.services.names import display_worker_name
 from backend.services.schemes import store
@@ -1137,6 +1138,7 @@ def bootstrap(
             "show": show_greeting,
         },
         "demo_workers": demo_workers,
+        "capabilities": integrations.ui_capabilities(lang),
         "langgraph": LANGGRAPH_AVAILABLE,
         "returning": memory.is_returning(worker),
     }

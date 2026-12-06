@@ -1,4 +1,4 @@
-.PHONY: help venv install frontend migrate run test reset docker-up docker-down clean
+.PHONY: help venv install frontend migrate run test reset integrations docker-up docker-down clean
 
 PYTHON ?= .venv/bin/python
 PIP ?= .venv/bin/pip
@@ -12,6 +12,7 @@ help:
 	@echo "make migrate      apply Alembic migrations"
 	@echo "make run          migrate, then run the app with reload on $(HOST):$(PORT)"
 	@echo "make test         run the pytest suite"
+	@echo "make integrations validate the integration registry and government tracker"
 	@echo "make reset        reset seeded demo data (app must be running)"
 	@echo "make docker-up    build and start app + PostgreSQL"
 	@echo "make docker-down  stop the Compose stack"
@@ -35,6 +36,9 @@ run: migrate
 
 test:
 	$(PYTHON) -m pytest -q
+
+integrations:
+	$(PYTHON) scripts/check_integrations.py
 
 reset:
 	curl -fsS -X POST http://$(HOST):$(PORT)/api/demo/reset

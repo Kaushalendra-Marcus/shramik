@@ -44,6 +44,7 @@ PERMISSIONS: dict[str, set[str]] = {
         "case.reopen",
         "data.request.manage",
         "pii.reveal",
+        "integration.read",
     },
     "org-admin": {
         "staff.read",
@@ -59,6 +60,7 @@ PERMISSIONS: dict[str, set[str]] = {
         "pii.reveal",
         "staff.manage",
         "export.bulk",
+        "integration.read",
     },
     "platform-admin": {
         "staff.read",
@@ -75,6 +77,8 @@ PERMISSIONS: dict[str, set[str]] = {
         "staff.manage",
         "export.bulk",
         "platform.manage",
+        "integration.read",
+        "integration.submit",
     },
 }
 

@@ -41,6 +41,61 @@ PURPOSES: dict[str, dict[str, Any]] = {
         "hi": "किसी सहायता कर्मी को आपका केस देखने और दस्तावेज़ सत्यापित करने देने के लिए।",
         "en": "Let a support caseworker view your case and verify documents.",
     },
+    "application_submission": {
+        "required": False,
+        "hi": "आपकी पुष्टि के बाद आवेदन जानकारी सरकारी पोर्टल या अधिकृत साझेदार को भेजने के लिए।",
+        "en": "Send your confirmed application details to a government portal or authorised partner.",
+    },
+    "identity_verification": {
+        "required": False,
+        "hi": "आधार, पैन या बैंक जैसी पहचान की जाँच के लिए।",
+        "en": "Verify identity details such as Aadhaar, PAN or bank account.",
+    },
+    "government_verification": {
+        "required": False,
+        "hi": "सरकारी डेटा स्रोत से आपकी पंजीकरण या सदस्यता की पुष्टि के लिए।",
+        "en": "Confirm your registration or membership against an official government source.",
+    },
+    "document_processing": {
+        "required": False,
+        "hi": "अपलोड किए गए दस्तावेज़ को पढ़ने, जाँचने और सुरक्षित रखने के लिए।",
+        "en": "Read, verify and store a document you upload.",
+    },
+    "voice_processing": {
+        "required": False,
+        "hi": "आपकी आवाज़ को पाठ में बदलने और जवाब सुनाने के लिए।",
+        "en": "Convert your voice to text and read replies aloud.",
+    },
+    "bank_verification": {
+        "required": False,
+        "hi": "लाभ भेजने से पहले बैंक खाते की जाँच के लिए।",
+        "en": "Verify the bank account before a benefit is sent.",
+    },
+    "health_verification": {
+        "required": False,
+        "hi": "स्वास्थ्य योजना या स्वास्थ्य आईडी की स्थिति जाँचने के लिए।",
+        "en": "Check health-scheme or health-ID status.",
+    },
+    "notifications": {
+        "required": False,
+        "hi": "आवेदन की स्थिति और समय-सीमा की याद दिलाने के लिए।",
+        "en": "Send application-status and deadline reminders.",
+    },
+    "grievance": {
+        "required": False,
+        "hi": "शिकायत दर्ज करने और उसकी स्थिति देखने के लिए।",
+        "en": "Register a grievance and track its status.",
+    },
+    "esign": {
+        "required": False,
+        "hi": "घोषणा पत्र पर डिजिटल हस्ताक्षर करने के लिए।",
+        "en": "Sign a declaration digitally.",
+    },
+    "partner_access": {
+        "required": False,
+        "hi": "किसी अधिकृत CSC या साझेदार को सीमित केस पहुँच देने के लिए।",
+        "en": "Give an authorised CSC or partner limited case access.",
+    },
     "analytics": {
         "required": False,
         "hi": "गुमनाम उपयोग आँकड़ों से सेवा सुधारने के लिए।",
