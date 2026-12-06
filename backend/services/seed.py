@@ -8,8 +8,9 @@ from datetime import timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from backend.models import Application, CaseNote, Document, Message, Worker, utcnow
+from backend.models import Application, CaseNote, ConsentEvent, Document, Message, Worker, utcnow
 from backend.services import applications as apps
+from backend.services import consent
 from backend.services import documents as docs
 from backend.services import memory
 from backend.services.schemes import store
@@ -330,9 +331,30 @@ def _meena(db: Session) -> Worker:
     return worker
 
 
+def _seed_consents(db: Session) -> None:
+    for worker in db.scalars(select(Worker)).all():
+        exists = db.scalar(
+            select(func.count(ConsentEvent.id)).where(
+                ConsentEvent.worker_id == worker.id,
+                ConsentEvent.purpose == "core_service",
+            )
+        )
+        if not exists:
+            consent.record_event(
+                db,
+                worker,
+                "core_service",
+                "granted",
+                actor_type="system",
+                channel="seed",
+            )
+
+
 def seed(db: Session, force: bool = False) -> None:
     existing = db.scalar(select(func.count(Worker.id)))
     if existing and not force:
+        _seed_consents(db)
+        db.commit()
         return
 
     if force:
@@ -348,6 +370,7 @@ def seed(db: Session, force: bool = False) -> None:
 
     for worker in db.scalars(select(Worker)).all():
         memory.refresh_memory(db, worker)
+    _seed_consents(db)
 
     db.commit()
 

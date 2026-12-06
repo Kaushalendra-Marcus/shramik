@@ -7,14 +7,23 @@ satisfied.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from typing import Any
 
 from backend.models import Worker
 from backend.services.schemes import SchemeStore, store
 
+ENGINE_VERSION = "1.0.0"
 MET = "met"
 UNMET = "unmet"
 UNKNOWN = "unknown"
+
+REASON_CODES = {
+    MET: "ELIG_MET",
+    UNMET: "ELIG_UNMET",
+    UNKNOWN: "ELIG_INFO_MISSING",
+}
 
 STATUS_LABELS = {
     "hi": {
@@ -256,6 +265,7 @@ def evaluate_criterion(worker: Worker, criterion: dict[str, Any], language: str 
         "label_hi": criterion.get("label_hi", label),
         "label_en": criterion.get("label_en", label),
         "status": status,
+        "reason_code": REASON_CODES[status],
         "required": criterion.get("required", True),
         "value": actual,
         "display_value": format_value(actual, criterion.get("format"), language),
@@ -298,6 +308,14 @@ def evaluate_scheme(worker: Worker, scheme: dict[str, Any], language: str = "hi"
         None,
     )
 
+    input_snapshot = {
+        criterion["field"]: criterion["value"]
+        for criterion in criteria
+    }
+    input_hash = hashlib.sha256(
+        json.dumps(input_snapshot, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
+    ).hexdigest()
+
     return {
         "id": scheme["id"],
         "name_hi": scheme["name_hi"],
@@ -317,6 +335,16 @@ def evaluate_scheme(worker: Worker, scheme: dict[str, Any], language: str = "hi"
         "status_hi": STATUS_LABELS["hi"][status],
         "status_en": STATUS_LABELS["en"][status],
         "criteria": criteria,
+        "reason_codes": [
+            {
+                "code": criterion["reason_code"],
+                "field": criterion["field"],
+                "criterion_id": criterion["id"],
+            }
+            for criterion in criteria
+        ],
+        "input_hash": input_hash,
+        "engine_version": ENGINE_VERSION,
         "next_question": next_question,
         "required_documents": scheme.get("required_documents", []),
         "source_url": scheme.get("source_url"),

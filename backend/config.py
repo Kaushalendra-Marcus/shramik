@@ -27,6 +27,35 @@ APP_VERSION = "1.0.0"
 STAFF_KEY = os.getenv("SHRAMIK_STAFF_KEY", "demo-staff")
 # Optional release-manifest guard. When set, startup requires this revision.
 EXPECTED_DB_REVISION = os.getenv("SHRAMIK_EXPECTED_DB_REVISION", "")
+
+# Worker authentication is opt-in so the public demo keeps its zero-friction
+# worker switcher. Production deployments set AUTH_REQUIRED=true.
+AUTH_REQUIRED = os.getenv("AUTH_REQUIRED", "false").lower() in {"1", "true", "yes"}
+STAFF_SESSION_ONLY = os.getenv("STAFF_SESSION_ONLY", "false").lower() in {"1", "true", "yes"}
+STAFF_DEMO_ROLE = os.getenv("STAFF_DEMO_ROLE", "platform-admin")
+OTP_TTL_SECONDS = int(os.getenv("OTP_TTL_SECONDS", "300"))
+OTP_RESEND_SECONDS = int(os.getenv("OTP_RESEND_SECONDS", "60"))
+OTP_MAX_ATTEMPTS = int(os.getenv("OTP_MAX_ATTEMPTS", "6"))
+OTP_LOCK_SECONDS = int(os.getenv("OTP_LOCK_SECONDS", "900"))
+OTP_DEMO_CODE = os.getenv("OTP_DEMO_CODE", "")
+ACCESS_TOKEN_TTL_SECONDS = int(os.getenv("ACCESS_TOKEN_TTL_SECONDS", "1800"))
+REFRESH_TOKEN_TTL_SECONDS = int(os.getenv("REFRESH_TOKEN_TTL_SECONDS", "2592000"))
+SESSION_ABSOLUTE_TTL_SECONDS = int(os.getenv("SESSION_ABSOLUTE_TTL_SECONDS", "7776000"))
+COOKIE_SECURE = os.getenv("COOKIE_SECURE", "true").lower() in {"1", "true", "yes"}
+AUDIT_PEPPER = os.getenv("AUDIT_PEPPER", "demo-audit-pepper")
+TOKEN_PEPPER = os.getenv("TOKEN_PEPPER", "demo-token-pepper")
+RATE_LIMIT_ENABLED = os.getenv("RATE_LIMIT_ENABLED", "true").lower() in {"1", "true", "yes"}
+MAX_JSON_BYTES = int(os.getenv("MAX_JSON_BYTES", str(2 * 1024 * 1024)))
+
+
+def auth_required() -> bool:
+    """Read at request time so tests and operators can toggle enforcement."""
+
+    return os.getenv("AUTH_REQUIRED", str(AUTH_REQUIRED)).lower() in {"1", "true", "yes"}
+
+
+def cookie_secure() -> bool:
+    return os.getenv("COOKIE_SECURE", str(COOKIE_SECURE)).lower() in {"1", "true", "yes"}
 # Browser origins allowed to call the API from another site. The default allows
 # the split Vercel frontend; set this to a comma-separated allowlist to tighten.
 CORS_ORIGINS = [
@@ -34,6 +63,7 @@ CORS_ORIGINS = [
     for origin in os.getenv("CORS_ORIGINS", "*").split(",")
     if origin.strip()
 ]
+TRUSTED_ORIGINS = CORS_ORIGINS
 WHATSAPP_VERIFY_TOKEN = os.getenv("WHATSAPP_VERIFY_TOKEN", "shramik-demo-verify")
 WHATSAPP_TOKEN = os.getenv("WHATSAPP_TOKEN", "")
 WHATSAPP_PHONE_NUMBER_ID = os.getenv("WHATSAPP_PHONE_NUMBER_ID", "")

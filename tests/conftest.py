@@ -17,6 +17,11 @@ os.environ["SHRAMIK_DATA_DIR"] = str(TEST_DIR / "data")
 os.environ["SHRAMIK_STAFF_KEY"] = "test-staff"
 os.environ["WHATSAPP_VERIFY_TOKEN"] = "test-verify"
 os.environ["LLM_ENABLED"] = "false"
+os.environ["AUTH_REQUIRED"] = "false"
+os.environ["STAFF_DEMO_ROLE"] = "platform-admin"
+os.environ["COOKIE_SECURE"] = "false"
+os.environ["RATE_LIMIT_ENABLED"] = "false"
+os.environ["OTP_DEMO_CODE"] = "123456"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

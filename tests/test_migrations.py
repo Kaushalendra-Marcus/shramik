@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from backend.migrations import head_revision
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -61,7 +63,7 @@ def test_legacy_demo_database_is_stamped_without_data_loss(tmp_path):
         ).fetchone()
         revision = connection.execute("select version_num from alembic_version").fetchone()
     assert worker == ("Legacy",)
-    assert revision == ("0001_baseline",)
+    assert revision == (head_revision(),)
 
 
 def test_unmanaged_database_fails_the_startup_check(tmp_path):

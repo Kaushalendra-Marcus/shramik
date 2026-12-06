@@ -55,6 +55,9 @@ def upsert_document(
     ocr_text: str | None = None,
     note: str | None = None,
     verified_by: str | None = None,
+    mime_type: str | None = None,
+    sha256: str | None = None,
+    scan_status: str | None = None,
 ) -> Document:
     document = get_document(worker, doc_type)
     if document is None:
@@ -72,6 +75,12 @@ def upsert_document(
         document.note = note
     if verified_by is not None:
         document.verified_by = verified_by
+    if mime_type is not None:
+        document.mime_type = mime_type
+    if sha256 is not None:
+        document.sha256 = sha256
+    if scan_status is not None:
+        document.scan_status = scan_status
     db.flush()
     return document
 
@@ -172,6 +181,9 @@ def all_document_rows(worker: Worker) -> list[dict[str, Any]]:
                 "status_hi": DOC_STATUS_LABELS["hi"][status],
                 "status_en": DOC_STATUS_LABELS["en"][status],
                 "file_name": document.file_name if document else None,
+                "mime_type": document.mime_type if document else None,
+                "sha256": document.sha256 if document else None,
+                "scan_status": document.scan_status if document else None,
                 "note": document.note if document else None,
                 "where_hi": meta.get("where_hi", ""),
                 "where_en": meta.get("where_en", ""),
